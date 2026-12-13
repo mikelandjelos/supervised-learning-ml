@@ -1,3 +1,3 @@
 # Notebooks
 
-Keep the project's analysis in `.ipynb` files here. Explain execution order in the project README or `PROJECT.md`. Save outputs needed to read the result; avoid large embedded files and generated HTML.
+The analysis lives in `tbilisi-apartment-prices.ipynb`; run its cells in order. Save the outputs needed to read the results, and avoid large embedded files. The self-contained Quarto render `tbilisi-apartment-prices.html` is the only generated HTML committed; see [ENVIRONMENT.md](../ENVIRONMENT.md).

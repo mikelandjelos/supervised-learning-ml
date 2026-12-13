@@ -16,6 +16,7 @@ data/*
 *.keras
 .quarto/
 notebooks/*.html
+!notebooks/tbilisi-apartment-prices.html
 notebooks/*_files/
 
 # Exploratory scripts kept locally, not part of the deliverable

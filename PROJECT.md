@@ -9,7 +9,7 @@
 
 - Dataset: **Tbilisi Apartment Listings + OSM Features (2026)** — chosen 14 December 2026; Kaggle tag `3004-Cities and Urban Areas`, CSV
 - Dataset URL and license/access notes: <https://www.kaggle.com/datasets/loremiiipsum/tbilisi-apartment-listings-osm-features-2026>, CC BY 4.0, version 1; see [data/README.md](data/README.md)
-- Prediction target and exact question: Regression of an apartment's asking price in Tbilisi from its characteristics and location; target `price_usd` or `price_per_m2_usd` still to be decided
+- Prediction target and exact question: Regression of an apartment's asking price per square metre in Tbilisi from its characteristics and location; target `price_per_m2_usd` (USD/m², chosen 14 December 2026); `price_usd` is dropped because it equals target × area
 - Team or individual: TBD
 - Registration status: Pending
 - Project start date: TBD; the professor states a duration of five weeks from start

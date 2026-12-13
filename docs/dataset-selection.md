@@ -6,7 +6,7 @@ Recorded on 14 December 2026. This note keeps the reasoning behind the dataset c
 
 **Tbilisi Apartment Listings + OSM Features (2026)**, Kaggle, by `loremiiipsum`, version 1 (updated 4 June 2026), CC BY 4.0: <https://www.kaggle.com/datasets/loremiiipsum/tbilisi-apartment-listings-osm-features-2026>
 
-One file, `tbilisi_apartments_kaggle.csv`: 4,700 apartment-for-sale listings scraped from myhome.ge in May 2026, enriched by the author with OpenStreetMap distances and counts. One row is one listing. The problem type is regression; the exact target is still open (see [Open decisions](#open-decisions)).
+One file, `tbilisi_apartments_kaggle.csv`: 4,700 apartment-for-sale listings scraped from myhome.ge in May 2026, enriched by the author with OpenStreetMap distances and counts. One row is one listing. The problem type is regression with target `price_per_m2_usd` (see [Decisions](#decisions)).
 
 ## How candidates were found
 
@@ -47,7 +47,7 @@ All numbers are on the full file (before any split), so they guide decisions but
 
 - `price_usd`: median $115,000, range $20,000–$1,386,200, skew 3.5 (0.71 after log). Strongly driven by `area` (Spearman 0.83).
 - `price_per_m2_usd`: median $1,612, range $893–$4,112, skew 1.27; almost unrelated to `area` (Spearman 0.05). **The dataset author calls this the target.**
-- `price_usd` = `price_per_m2_usd` × `area` exactly (median ratio 1.00), so whichever target is chosen, the other price column must be dropped: it reveals the answer.
+- `price_usd` = `price_per_m2_usd` × `area` for every row (ratio 0.9995–1.0005, i.e. rounding only), so whichever target is chosen, the other price column must be dropped: it reveals the answer.
 
 **Data quality:**
 
@@ -66,7 +66,11 @@ All numbers are on the full file (before any split), so they guide decisions but
 - Split: random split after deduplication; consider whether a neighborhood-grouped or spatial split better matches intended use.
 - Limitations to discuss: asking prices, not sale prices; one month of one website; scraped data (myhome.ge terms are the source's, the Kaggle copy is CC BY 4.0).
 
-## Open decisions
+## Decisions
 
-- Target: `price_usd` or `price_per_m2_usd` (decide in the problem definition task).
+- **Target: `price_per_m2_usd`** (14 December 2026). It is the author's stated target, it is far less dominated by `area` than total price (Spearman 0.05 vs 0.83), so the model must learn location and quality effects, which fits the urban theme. MAE is reported in USD/m² and can be multiplied by area to read as a total-price error. `price_usd` is dropped as a direct leak.
+- Duplicates (361 rows) are removed during preprocessing, before the train/test split; the notebook EDA should rediscover them.
+
+## Open
+
 - Registration in the professor's document (team members, dataset link, target, short description) is not done yet.
