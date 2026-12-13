@@ -2,7 +2,7 @@
 
 Course: Machine Learning.
 
-The [updated professor description](requirements/professor.md) requires one classification or regression problem on a Kaggle CSV tagged **Cities and Urban Areas** (`3004`), with individual models, boosting, stacking, dimensionality reduction, and a final paired test comparison. See the [project record](PROJECT.md) and [compiled checklist](requirements/checklist.md) for the full scope. A dataset and exact question have not yet been chosen or registered. This repository adopts the starting conventions from the [research notebook template](https://github.com/mikelandjelos/research-notebook-template) (initial commit `1a0b8f5`); its course requirements and project-specific Poetry dependencies take precedence.
+The [updated professor description](requirements/professor.md) requires one classification or regression problem on a Kaggle CSV tagged **Cities and Urban Areas** (`3004`), with individual models, boosting, stacking, dimensionality reduction, and a final paired test comparison. See the [project record](PROJECT.md) and [compiled checklist](requirements/checklist.md) for the full scope. The chosen dataset is [Tbilisi Apartment Listings + OSM Features (2026)](https://www.kaggle.com/datasets/loremiiipsum/tbilisi-apartment-listings-osm-features-2026): a regression of apartment asking prices in Tbilisi. It is not yet registered, and the exact target is still open; see the [dataset selection notes](docs/dataset-selection.md) and [data/README.md](data/README.md) for how to obtain the file. This repository adopts the starting conventions from the [research notebook template](https://github.com/mikelandjelos/research-notebook-template) (initial commit `1a0b8f5`); its course requirements and project-specific Poetry dependencies take precedence.
 
 ## Environment
 
@@ -20,4 +20,4 @@ Replace `analysis.ipynb` with the actual filename. Quarto reads saved notebook o
 
 ## Other files
 
-Record dataset acquisition and licensing in [data/README.md](data/README.md). Add LaTeX report or presentation files only if required; see [LATEX.md](LATEX.md). The notebook and professor's requirements remain the authority for this project.
+Record dataset acquisition and licensing in [data/README.md](data/README.md). Working notes live in `docs/`. Exploratory scripts live in `scratch/`, which is gitignored: they are kept locally but are not part of the deliverable. Add LaTeX report or presentation files only if required; see [LATEX.md](LATEX.md). The notebook and professor's requirements remain the authority for this project.

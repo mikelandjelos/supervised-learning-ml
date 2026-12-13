@@ -3,12 +3,13 @@
 - Course: Machine Learning
 - Professor requirements: [Updated description](requirements/professor.md)
 - Compiled checklist: [Project checklist](requirements/checklist.md)
+- Dataset selection and first findings: [Dataset selection](docs/dataset-selection.md)
 
 ## Registration
 
-- Dataset: Kaggle CSV tagged `3004-Cities and Urban Areas` — **not selected**
-- Dataset URL and license/access notes: TBD
-- Prediction target and exact question: TBD
+- Dataset: **Tbilisi Apartment Listings + OSM Features (2026)** — chosen 14 December 2026; Kaggle tag `3004-Cities and Urban Areas`, CSV
+- Dataset URL and license/access notes: <https://www.kaggle.com/datasets/loremiiipsum/tbilisi-apartment-listings-osm-features-2026>, CC BY 4.0, version 1; see [data/README.md](data/README.md)
+- Prediction target and exact question: Regression of an apartment's asking price in Tbilisi from its characteristics and location; target `price_usd` or `price_per_m2_usd` still to be decided
 - Team or individual: TBD
 - Registration status: Pending
 - Project start date: TBD; the professor states a duration of five weeks from start
@@ -16,7 +17,7 @@
 ## Scope
 
 - Deliverable: Reproducible Jupyter notebook in this GitHub repository; submit its link in the course forum
-- Problem type: Classification or regression, to be chosen with the dataset
+- Problem type: Regression
 - Baseline: TBD after the target is defined
 - Required comparisons: Two different individual algorithms, at least one boosting model, one stacking ensemble
 - Validation: Same training-validation splits and primary metric; tune selected models; keep learned preprocessing and reduction inside pipelines
@@ -26,7 +27,10 @@
 
 ## Progress
 
-- [ ] Dataset and exact problem selected and registered
+- [x] Dataset selected (14 December 2026)
+- [ ] Topic and dataset registered in the professor's document
+- [ ] Formal problem definition (target, unit, use, features available at prediction time)
+- [ ] Initial EDA on the training set and preprocessing plan
 - [ ] Evaluation design and leakage checks recorded
 - [ ] Baseline, required models, tuning, and reduction compared
 - [ ] Final paired test comparison and interpretation completed
