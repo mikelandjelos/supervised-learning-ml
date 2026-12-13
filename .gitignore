@@ -14,3 +14,6 @@ data/*
 *.ckpt
 *.h5
 *.keras
+.quarto/
+notebooks/*.html
+notebooks/*_files/
