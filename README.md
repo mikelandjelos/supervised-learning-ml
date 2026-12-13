@@ -2,11 +2,11 @@
 
 Course: Machine Learning.
 
-See [the project record](PROJECT.md), [compiled checklist](requirements/checklist.md), and [original professor description](requirements/professor.md). Dataset and reproduction instructions will be added after topic registration. This repository adopts the starting conventions from the [research notebook template](https://github.com/mikelandjelos/research-notebook-template) (initial commit `1a0b8f5`); its course requirements and project-specific Poetry dependencies take precedence.
+The [updated professor description](requirements/professor.md) requires one classification or regression problem on a Kaggle CSV tagged **Cities and Urban Areas** (`3004`), with individual models, boosting, stacking, dimensionality reduction, and a final paired test comparison. See the [project record](PROJECT.md) and [compiled checklist](requirements/checklist.md) for the full scope. A dataset and exact question have not yet been chosen or registered. This repository adopts the starting conventions from the [research notebook template](https://github.com/mikelandjelos/research-notebook-template) (initial commit `1a0b8f5`); its course requirements and project-specific Poetry dependencies take precedence.
 
 ## Environment
 
-Use Python 3.11 and Poetry 2. Run `poetry install`, then `poetry run jupyter lab`. The lockfile records resolved versions. Optional lint tools are available with `poetry install --with dev`. SHAP and LIME are currently declared here as project-specific libraries; add or remove libraries when the actual assignment calls for them.
+Use Python 3.11 and Poetry 2. Run `poetry install`, then `poetry run jupyter lab`. The lockfile records resolved versions. Optional lint tools are available with `poetry install --with dev`. SHAP and LIME remain declared from the earlier assignment, but the updated assignment requires **at least one suitable interpretation method**, which may be something else. Adjust project-specific libraries after choosing the method.
 
 ## Notebook and Quarto preview
 

@@ -1,34 +1,39 @@
 # Project 1 — supervised learning — project record
 
 - Course: Machine Learning
-- Professor requirements: [Original description](requirements/professor.md)
-- Tracker checklist: [Compiled checklist](requirements/checklist.md)
+- Professor requirements: [Updated description](requirements/professor.md)
+- Compiled checklist: [Project checklist](requirements/checklist.md)
 
 ## Registration
 
-- Topic and exact problem: TBD
+- Dataset: Kaggle CSV tagged `3004-Cities and Urban Areas` — **not selected**
 - Dataset URL and license/access notes: TBD
-- Course registration status: Pending
+- Prediction target and exact question: TBD
 - Team or individual: TBD
+- Registration status: Pending
+- Project start date: TBD; the professor states a duration of five weeks from start
 
 ## Scope
 
-- Required deliverables: TBD from the course checklist
-- Baseline and comparison: TBD
-- Evaluation measures: TBD
-- Submission location and deadline: TBD
+- Deliverable: Reproducible Jupyter notebook in this GitHub repository; submit its link in the course forum
+- Problem type: Classification or regression, to be chosen with the dataset
+- Baseline: TBD after the target is defined
+- Required comparisons: Two different individual algorithms, at least one boosting model, one stacking ensemble
+- Validation: Same training-validation splits and primary metric; tune selected models; keep learned preprocessing and reduction inside pipelines
+- Final comparison: Two models chosen before test evaluation; same held-out test examples; metric difference with 95% confidence interval
+- Interpretation: At least one suitable method, plus error analysis and discussion of practical significance
+- Forum submission URL/date: TBD
 
 ## Progress
 
-- [ ] Topic and dataset registered, where required
-- [ ] Data preparation and descriptive analysis documented
-- [ ] Required experiment(s) and comparisons completed
-- [ ] Results, limitations, and reproducibility instructions documented
-- [ ] Final notebook runs from start to finish
-- [ ] Required editable report and matching PDF added, if applicable
-- [ ] Public repository link submitted through the course forum
+- [ ] Dataset and exact problem selected and registered
+- [ ] Evaluation design and leakage checks recorded
+- [ ] Baseline, required models, tuning, and reduction compared
+- [ ] Final paired test comparison and interpretation completed
+- [ ] Notebook runs from start to finish with reproduction instructions
+- [ ] Repository link submitted through the course forum
 
 ## Submission evidence
 
-- Repository URL: TBD
+- Repository URL: https://github.com/mikelandjelos/supervised-learning-ml
 - Forum submission URL/date: TBD
