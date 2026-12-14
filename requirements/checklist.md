@@ -1,6 +1,6 @@
 # Project 1 — supervised learning checklist
 
-Compiled from the updated [professor description](professor.md), provided 13 December 2026. The exact dataset, target, team, registration, and project start date remain open. This checklist is not evidence of completed work.
+Compiled from the updated [professor description](professor.md), provided 13 December 2026. Project-specific choices (dataset, target, registration, dates) are recorded in [PROJECT.md](../PROJECT.md). This checklist is not evidence of completed work.
 
 ## Dataset and registration
 
@@ -24,4 +24,4 @@ Compiled from the updated [professor description](professor.md), provided 13 Dec
 - [ ] Discuss the original question, whether gains justify ensemble complexity, and dataset/experiment limitations.
 - [ ] Deliver a Jupyter notebook with data source, procedure, executable code in order, results table, and discussion. Record setup and rerun steps; publish it in the GitHub repository and submit the repository link through the course forum.
 
-The professor states a duration of **five weeks from project start**. The start date is not yet recorded.
+The professor states a duration of **five weeks from project start**: started 24 November 2026, due **29 December 2026**.

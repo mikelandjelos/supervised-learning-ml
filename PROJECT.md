@@ -12,7 +12,7 @@
 - Prediction target and exact question: Regression of an apartment's asking price per square metre in Tbilisi from its characteristics and location; target `price_per_m2_usd` (USD/m², chosen 14 December 2026); `price_usd` is dropped because it equals target × area
 - Team or individual: Individual — Mihajlo Madić (indeks 2119)
 - Registration status: Registered 14 December 2026 in the professor's document (individual; target `price_per_m2_usd`)
-- Project start date: TBD; the professor states a duration of five weeks from start
+- Project start date: 24 November 2026 (professor's announcement); five weeks from start gives a **deadline of Tuesday, 29 December 2026**
 
 ## Scope
 
