@@ -25,6 +25,20 @@ quarto render notebooks/tbilisi-apartment-prices.ipynb --to html -M embed-resour
 
 Only the rendered deliverable `notebooks/tbilisi-apartment-prices.html` is committed; other generated HTML and `*_files/` folders are gitignored.
 
+## Notebook conventions
+
+- The notebook text is in Serbian (Latin script) using ASCII only; established English ML terms are kept in italics (e.g. *seed*). Column names stay as in the data.
+- The notebook shows the process (observation, check in code, conclusion), not only results.
+- Every technique and choice cites literature in the form `[Autor godina, recept/poglavlje X, str. N]`, listed in the notebook's "Literatura" section; citations are checked against the books themselves.
+- After editing, re-execute and re-render:
+
+```sh
+poetry run jupyter nbconvert --to notebook --execute --inplace notebooks/tbilisi-apartment-prices.ipynb
+quarto render notebooks/tbilisi-apartment-prices.ipynb --to html -M embed-resources:true
+```
+
+The rendered HTML is self-contained except for MathJax, which loads from the web to display formulas.
+
 ## Repository conventions
 
 - `notebooks/`: the analysis notebook, the deliverable.
