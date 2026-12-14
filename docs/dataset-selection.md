@@ -70,7 +70,4 @@ All numbers are on the full file (before any split), so they guide decisions but
 
 - **Target: `price_per_m2_usd`** (14 December 2026). It is the author's stated target, it is far less dominated by `area` than total price (Spearman 0.05 vs 0.83), so the model must learn location and quality effects, which fits the urban theme. MAE is reported in USD/m² and can be multiplied by area to read as a total-price error. `price_usd` is dropped as a direct leak.
 - Duplicates (361 rows) are removed during preprocessing, before the train/test split; the notebook EDA should rediscover them.
-
-## Open
-
-- Registration in the professor's document (team members, dataset link, target, short description) is not done yet.
+- Registered in the professor's document on 14 December 2026 (individual).
