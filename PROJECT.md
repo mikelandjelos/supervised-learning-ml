@@ -29,7 +29,7 @@
 
 - [x] Dataset selected (14 December 2026)
 - [x] Topic and dataset registered in the professor's document (14 December 2026)
-- [ ] Formal problem definition (target, unit, use, features available at prediction time)
+- [x] Formal problem definition (target, unit, use, features available at prediction time) — notebook section 1
 - [ ] Initial EDA on the training set and preprocessing plan
 - [ ] Evaluation design and leakage checks recorded
 - [ ] Baseline, required models, tuning, and reduction compared
