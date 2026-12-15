@@ -18,7 +18,8 @@
 
 - Deliverable: Reproducible Jupyter notebook in this GitHub repository; submit its link in the course forum
 - Problem type: Regression
-- Baseline: median of the training target (planned; metric not yet chosen, MAE in USD/m² is the leading candidate)
+- Baseline: median of the training target (`DummyRegressor`), CV MAE 400 USD/m²
+- Primary metric: MAE in USD/m²; 5-fold CV on the training set, stratified by target deciles, fixed in `CV_SPLITS`
 - Required comparisons: Two different individual algorithms, at least one boosting model, one stacking ensemble
 - Validation: Same training-validation splits and primary metric; tune selected models; keep learned preprocessing and reduction inside pipelines
 - Final comparison: Two models chosen before test evaluation; same held-out test examples; metric difference with 95% confidence interval
@@ -31,17 +32,17 @@
 - [x] Topic and dataset registered in the professor's document (14 December 2026)
 - [x] Formal problem definition (target, unit, use, features available at prediction time) — notebook section 1
 - [x] Initial EDA on the training set and preprocessing plan — notebook sections 2–4 (test split, EDA, plan)
-- [ ] Evaluation design and leakage checks recorded — test split and leakage checks done (notebook sections 1–2); CV scheme and primary metric still open
-- [ ] Baseline, required models, tuning, and reduction compared
+- [x] Evaluation design and leakage checks recorded — notebook sections 1, 2 and 5.1–5.2
+- [ ] Baseline, required models, tuning, and reduction compared — baseline, ridge, random forest, gradient boosting and stacking done with default hyperparameters (sections 5.3–5.7); tuning and reduction open
 - [ ] Final paired test comparison and interpretation completed
 - [ ] Notebook runs from start to finish with reproduction instructions
 - [ ] Repository link submitted through the course forum
 
 ## Current state and next step
 
-As of 14 December 2026, notebook sections 1–4 are done and pushed: problem definition, data split (432 repeated listings removed, stratified 80/20 split by target deciles, 3,414 train / 854 test), training-set EDA, and a preprocessing plan with a literature column. The user wants to review and refine these sections before modelling starts.
+As of 15 December 2026, notebook sections 1–5.7 are done: problem definition, split, EDA, preprocessing plan, and modelling with default hyperparameters. Cross-validated MAE (USD/m²): baseline 400, ridge 251 (243 with log target), random forest 205 (203 log), gradient boosting 211 (209 log), stacking of all three 203 (about 20 times slower; same mean as the best single model, better in 2 of 5 folds).
 
-Next: section 5 (modelling): choose and justify the primary metric, set up a shared CV scheme on the training set, build the `Pipeline` from the section 4 plan, then baseline, two individual models, boosting, stacking (out-of-fold meta-learner), tuning before/after, and the with/without reduction comparison. The test set stays untouched until the final paired comparison.
+Next: tune hyperparameters on the same `CV_SPLITS` (show before/after), compare with and without dimensionality reduction for at least one model, choose two models from validation results, then the final test comparison with a 95% CI for the MAE difference, interpretation (permutation importance) and residual analysis.
 
 ## Submission evidence
 
