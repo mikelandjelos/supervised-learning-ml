@@ -21,3 +21,4 @@ notebooks/*_files/
 
 # Exploratory scripts kept locally, not part of the deliverable
 scratch/
+.archive/
