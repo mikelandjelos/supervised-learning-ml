@@ -1,6 +1,6 @@
 # Dataset selection and first findings
 
-Recorded on 14 December 2026. This note keeps the reasoning behind the dataset choice and the facts found while checking candidates, so later tasks (problem definition, EDA, preprocessing) can build on them. It is a working record, not part of the graded notebook; findings worth showing belong in the notebook.
+This note keeps the reasoning behind the dataset choice and the facts found while checking candidates, so later tasks (problem definition, EDA, preprocessing) can build on them. It is a working record, not part of the graded notebook; findings worth showing belong in the notebook.
 
 ## Choice
 
@@ -11,7 +11,7 @@ One file, `tbilisi_apartments_kaggle.csv`: 4,700 apartment-for-sale listings scr
 ## How candidates were found
 
 - Kaggle's public API lists 604 CSV datasets tagged *Cities and Urban Areas*. The listing is kept locally in `scratch/kaggle_cities_tag_listing.json` (gitignored).
-- Excluded: every dataset already registered by other students (list provided on 13 December 2026), and near-duplicates of them, e.g. *NYC Property Sales* (2016–17) against the taken *Current NYC Property Sales*.
+- Excluded: every dataset already registered by other students (list provided by the course), and near-duplicates of them, e.g. *NYC Property Sales* (2016–17) against the taken *Current NYC Property Sales*.
 - 13 candidates were downloaded and profiled (rows, columns, types, missing values). Five were shortlisted:
 
 | Candidate | Problem | Why not chosen |
@@ -60,7 +60,7 @@ All numbers are on the full file (before any split), so they guide decisions but
 
 **Signal (Spearman with log `price_usd`):** `area` 0.83, `bathroom_type_id` 0.52, `cafes_500m` 0.42, `balconies` 0.38, `shops_500m` 0.28, `balcony_area` 0.22; distances are negative (`dist_to_center` −0.41, `dist_to_hospital` −0.32, `dist_to_metro`/`dist_to_school` −0.23, `dist_to_park` −0.22); `floor` and `total_floors` near 0.
 
-**Ideas for later tasks (status as of 14 December 2026):**
+**Ideas for later tasks:**
 
 - Dimensionality reduction: the OSM distance and count features are mutually correlated, so PCA on that block or feature selection over all features is a natural experiment. One-hot encoding of 49 neighborhoods also gives selection something to do.
 - Split: **decided** — random 80/20 split after deduplication, stratified by target deciles (notebook section 2, with a variance check over 300 simulated splits). A neighborhood-grouped split was rejected because the model is meant for neighborhoods already on the market.
@@ -68,7 +68,7 @@ All numbers are on the full file (before any split), so they guide decisions but
 
 ## Decisions
 
-- **Target: `price_per_m2_usd`** (14 December 2026). It is the author's stated target, it is far less dominated by `area` than total price (Spearman 0.05 vs 0.83), so the model must learn location and quality effects, which fits the urban theme. MAE is reported in USD/m² and can be multiplied by area to read as a total-price error. `price_usd` is dropped as a direct leak.
+- **Target: `price_per_m2_usd`.** It is the author's stated target, it is far less dominated by `area` than total price (Spearman 0.05 vs 0.83), so the model must learn location and quality effects, which fits the urban theme. MAE is reported in USD/m² and can be multiplied by area to read as a total-price error. `price_usd` is dropped as a direct leak.
 - Duplicates are removed before the train/test split: 361 exact repeats plus 71 listings with identical attributes and a slightly different price (432 rows, keep first); done in notebook section 2.
-- Registered in the professor's document on 14 December 2026 (individual).
+- Registered in the professor's document (individual).
 - `balcony_area` has entry errors (11,111 and 1,111 m²; 7 rows larger than the flat in the full file); the plan treats balcony area larger than `area` as missing.

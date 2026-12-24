@@ -7,12 +7,12 @@
 
 ## Registration
 
-- Dataset: **Tbilisi Apartment Listings + OSM Features (2026)** — chosen 14 December 2026; Kaggle tag `3004-Cities and Urban Areas`, CSV
+- Dataset: **Tbilisi Apartment Listings + OSM Features (2026)**; Kaggle tag `3004-Cities and Urban Areas`, CSV
 - Dataset URL and license/access notes: <https://www.kaggle.com/datasets/loremiiipsum/tbilisi-apartment-listings-osm-features-2026>, CC BY 4.0, version 1; see [data/README.md](data/README.md)
-- Prediction target and exact question: Regression of an apartment's asking price per square metre in Tbilisi from its characteristics and location; target `price_per_m2_usd` (USD/m², chosen 14 December 2026); `price_usd` is dropped because it equals target × area
+- Prediction target and exact question: Regression of an apartment's asking price per square metre in Tbilisi from its characteristics and location; target `price_per_m2_usd` (USD/m²); `price_usd` is dropped because it equals target × area
 - Team or individual: Individual — Mihajlo Madić (indeks 2119)
-- Registration status: Registered 14 December 2026 in the professor's document (individual; target `price_per_m2_usd`)
-- Project start date: 24 November 2026 (professor's announcement); five weeks from start gives a **deadline of Tuesday, 29 December 2026**
+- Registration status: Registered in the professor's document (individual; target `price_per_m2_usd`)
+- Duration: five weeks from the professor's announcement
 
 ## Scope
 
@@ -20,7 +20,7 @@
 - Problem type: Regression
 - Baseline: median of the training target (`DummyRegressor`), CV MAE 400 USD/m²
 - Primary metric: MAE in USD/m²; 5-fold CV on the training set, stratified by target deciles, fixed in `CV_SPLITS`
-- Required comparisons: Two different individual algorithms, at least one boosting model, one stacking ensemble
+- Required comparisons: Screen several algorithms, then carry at least two best individual models with different algorithms forward; at least one boosting model; one stacking ensemble
 - Validation: Same training-validation splits and primary metric; tune selected models; keep learned preprocessing and reduction inside pipelines
 - Final comparison: Two models chosen before test evaluation; same held-out test examples; metric difference with 95% confidence interval
 - Interpretation: At least one suitable method, plus error analysis and discussion of practical significance
@@ -28,21 +28,32 @@
 
 ## Progress
 
-- [x] Dataset selected (14 December 2026)
-- [x] Topic and dataset registered in the professor's document (14 December 2026)
+- [x] Dataset selected
+- [x] Topic and dataset registered in the professor's document
 - [x] Formal problem definition (target, unit, use, features available at prediction time) — notebook section 1
 - [x] Initial EDA on the training set and preprocessing plan — notebook sections 2–4 (test split, EDA, plan)
 - [x] Evaluation design and leakage checks recorded — notebook sections 1, 2 and 5.1–5.2
-- [ ] Baseline, required models, tuning, and reduction compared — baseline, ridge, random forest, gradient boosting and stacking done with default hyperparameters (sections 5.3–5.7); tuning and reduction open
-- [ ] Final paired test comparison and interpretation completed
+- [ ] Professor task 4 (models and metric) — metric, baseline, ridge, random forest, gradient boosting, stacking done (5.1–5.7); algorithm screening and more ensembles missing
+- [ ] Professor task 5 (validation and tuning) — shared splits, pipeline and out-of-fold stacking done; tuning before/after missing
+- [ ] Professor task 6 (dimensionality reduction) — not started
+- [ ] Professor task 7 (final test comparison with 95% CI) — not started
+- [ ] Professor task 8 (interpretation, residuals, discussion) — not started
 - [ ] Notebook runs from start to finish with reproduction instructions
 - [ ] Repository link submitted through the course forum
 
 ## Current state and next step
 
-As of 15 December 2026, notebook sections 1–5.7 are done: problem definition, split, EDA, preprocessing plan, and modelling with default hyperparameters. Cross-validated MAE (USD/m²): baseline 400, ridge 251 (243 with log target), random forest 205 (203 log), gradient boosting 211 (209 log), stacking of all three 203 (about 20 times slower; same mean as the best single model, better in 2 of 5 folds).
+Notebook sections 1–5.7 are done: problem definition, split, EDA, preprocessing plan, and modelling with default hyperparameters. Cross-validated MAE (USD/m²): baseline 400, ridge 251 (243 with log target), random forest 205 (203 log), gradient boosting 211 (209 log), stacking of all three 203 (about 20 times slower; same mean as the best single model, better in 2 of 5 folds).
 
-Next: tune hyperparameters on the same `CV_SPLITS` (show before/after), compare with and without dimensionality reduction for at least one model, choose two models from validation results, then the final test comparison with a 95% CI for the MAE difference, interpretation (permutation importance) and residual analysis.
+Agreed plan for the remaining work:
+
+1. **Algorithm screening** (professor task 4): keep the current models and add more on the same splits (e.g. linear regression, lasso, k-NN, decision tree, SVR, Extra Trees), plus more ensembles (e.g. simple averaging/voting, stacking variants), and discuss them.
+2. **Pipeline review** before choosing models: check what could have been done better (candidates: floor features, rotated coordinates, neighborhood target encoding, neighbor-price feature).
+3. **Choose at least two individual models** from the screening, with a short justification.
+4. **Tuning** on the same `CV_SPLITS`, results before and after (task 5).
+5. **Dimensionality reduction** with and without, for at least one algorithm (task 6).
+6. **Final test comparison** of two models chosen before using the test set, with a 95% CI for the MAE difference (task 7).
+7. **Interpretation, residual analysis and discussion** (task 8), then a final run of all cells and the forum submission.
 
 ## Submission evidence
 
