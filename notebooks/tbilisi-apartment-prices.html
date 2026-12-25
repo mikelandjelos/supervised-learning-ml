@@ -4511,8 +4511,8 @@ Tezine meta-modela: {&#39;ridge&#39;: 0.197, &#39;random_forest&#39;: 0.387, &#3
 </div>
 </div>
 </section>
-<section id="rezultati-pre-podesavanja-hiperparametara" class="level3">
-<h3 class="anchored" data-anchor-id="rezultati-pre-podesavanja-hiperparametara">5.7 Rezultati pre podesavanja hiperparametara</h3>
+<section id="rezultati-pre-podesavanja-hiperparametara-i-dodatnog-feature-engineering-a" class="level3">
+<h3 class="anchored" data-anchor-id="rezultati-pre-podesavanja-hiperparametara-i-dodatnog-feature-engineering-a">5.7 Rezultati pre podesavanja hiperparametara i dodatnog feature engineering-a</h3>
 <div id="04e5dff2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:25:37.631137Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:25:37.630949Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:25:37.809528Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:25:37.809082Z&quot;}}" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>display(results_table())</span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -4769,8 +4769,8 @@ Unakrsna validacija stacking-a traje 11 puta duze nego za &#39;random forest, lo
 <p><strong>Upareno poredjenje.</strong> Standardne devijacije po delovima (oko 2 do 5 USD po m2) uporedive su sa razlikama izmedju najboljih modela, ali su neki delovi tezi za sve modele, pa je tacnije porediti modele deo po deo. Tako se vidi da je prednost stabala nad ridge regresijom dosledna, a da je <em>stacking</em> bolji od <em>random forest</em>-a u 4 od 5 delova, uz malu razliku.</p>
 <p><strong>Sledeci koraci:</strong> provera novih atributa i varijanti pipeline-a (5.8), poredjenje vise algoritama, podesavanje hiperparametara na istim podelama (rezultati pre i posle), poredjenje sa i bez redukcije dimenzionalnosti, izbor dva modela pre koriscenja test skupa i njihovo zavrsno poredjenje na test skupu.</p>
 </section>
-<section id="novi-atributi-i-varijante-pipeline-a" class="level3">
-<h3 class="anchored" data-anchor-id="novi-atributi-i-varijante-pipeline-a">5.8 Novi atributi i varijante pipeline-a</h3>
+<section id="dodatni-feature-engineering---novi-atributi-i-varijante-pipeline-a" class="level3">
+<h3 class="anchored" data-anchor-id="dodatni-feature-engineering---novi-atributi-i-varijante-pipeline-a">5.8 Dodatni feature engineering - novi atributi i varijante pipeline-a</h3>
 <p>Pre poredjenja vise algoritama proverava se da li bolja priprema podataka smanjuje gresku. Svaka promena se dodaje posebno na pipeline iz 5.3 i ocenjuje na istim <code>CV_SPLITS</code>, sa podrazumevanim hiperparametrima i log cenom, pa je razlika u MAE posledica samo te promene (ablacija). Proveravaju se tri modela iz 5.4-5.5; ansambl se ne proverava posebno, jer koristi iste osnovne modele.</p>
 <p><strong>Novi atributi.</strong> Racunaju se pravilima nad jednim redom, kao <code>clean</code>, pa nista ne uce iz podataka [Galli 2020, pogl. 9, recept “Combining pairs of features with mathematical functions”, str. 266]:</p>
 <ul>
@@ -5032,7 +5032,7 @@ Unakrsna validacija stacking-a traje 11 puta duze nego za &#39;random forest, lo
 <span id="cb53-33"><a href="#cb53-33" aria-hidden="true" tabindex="-1"></a>run(<span class="st">&quot;ridge&quot;</span>, <span class="st">&quot;+ sve&quot;</span>, ridge_v2(groups<span class="op">=</span>ALL, splines<span class="op">=</span><span class="va">True</span>, neighbor<span class="op">=</span><span class="va">True</span>))</span>
 <span id="cb53-34"><a href="#cb53-34" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb53-35"><a href="#cb53-35" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> family, make <span class="kw">in</span> [(<span class="st">&quot;random forest&quot;</span>, forest_v2), (<span class="st">&quot;boosting&quot;</span>, boosting_v2)]:</span>
-<span id="cb53-36"><a href="#cb53-36" aria-hidden="true" tabindex="-1"></a>    run(family, <span class="st">&quot;pipeline iz 5.3&quot;</span>, make())</span>
+<span id="cb53-36"><a href="#cb53-36" aria-hidden="true" tabindex="-1"></a>    run(family, <span class="st">&quot;pipeline iz 5.3&quot;</span>, make())je</span>
 <span id="cb53-37"><a href="#cb53-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> group <span class="kw">in</span> FEATURE_GROUPS:</span>
 <span id="cb53-38"><a href="#cb53-38" aria-hidden="true" tabindex="-1"></a>        run(family, <span class="ss">f&quot;+ </span><span class="sc">{</span>group<span class="sc">}</span><span class="ss">&quot;</span>, make(groups<span class="op">=</span>(group,)))</span>
 <span id="cb53-39"><a href="#cb53-39" aria-hidden="true" tabindex="-1"></a>    run(family, <span class="st">&quot;+ sve tri grupe&quot;</span>, make(groups<span class="op">=</span>ALL))</span>
