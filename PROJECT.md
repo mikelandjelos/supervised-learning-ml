@@ -43,7 +43,7 @@
 
 ## Current state and next step
 
-Notebook sections 1–5.7 are done: problem definition, deduplication (including repeated listings of the same flat) and the split, EDA, preprocessing plan, modelling with default hyperparameters, and a feature ablation. Cross-validated MAE (USD/m², 5 folds on 3,101 training listings): baseline 405, ridge 247 with log target, random forest 217, gradient boosting 218. With pipeline v2 (5.7: floor features, splines with rotated coordinates and a cross-fitted neighbor price for linear models; native categorical splits plus floor and shape features for boosting), ridge drops to 242 and boosting to 214; random forest is unchanged.
+Notebook sections 1–5.7 are done: problem definition, deduplication (including repeated listings of the same flat) and the split, EDA, preprocessing plan, modelling with default hyperparameters, and a feature ablation. Cross-validated MAE (USD/m², 5 folds on 3,101 training listings): baseline 405, ridge 247 with log target, random forest 217, gradient boosting 218. With pipeline v2 (5.7: floor features, splines with rotated coordinates and a cross-fitted neighbor price for linear models; native categorical splits, floor and shape features and native missing-value handling for boosting), ridge drops to 242 and boosting to 211; random forest is unchanged.
 
 Remaining plan (each step is reviewed and committed separately):
 
