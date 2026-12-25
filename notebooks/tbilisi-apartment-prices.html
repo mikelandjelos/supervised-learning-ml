@@ -5525,7 +5525,7 @@ boosting: v2 (kategorije bez one-hot + sprat + oblik stana, bez zamene nedostaju
 </tr>
 <tr class="odd">
 <td>lasso</td>
-<td>kazna <span class="math inline">\(\lambda \sum_j \lvert\beta_j\rvert\)</span>, neke koeficijente postavlja tacno na nulu; <code>alpha=0.001</code>, jer podrazumevana vrednost 1 na log skali cene postavlja sve koeficijente na nulu</td>
+<td>kazna <span class="math inline">\(\lambda \sum_j \lvert\beta_j\rvert\)</span>, neke koeficijente postavlja tacno na nulu; <code>alpha=0.001</code>, jer podrazumevana vrednost 1 na log skali cene postavlja sve koeficijente na nulu, i <code>max_iter=10000</code> radi konvergencije</td>
 <td>linearni v2</td>
 <td>James et al. 2023, odelj. 6.2.2, str. 244-245</td>
 </tr>
@@ -5537,7 +5537,7 @@ boosting: v2 (kategorije bez one-hot + sprat + oblik stana, bez zamene nedostaju
 </tr>
 <tr class="odd">
 <td>k najblizih suseda</td>
-<td>prosek cena 5 najslicnijih oglasa</td>
+<td>geometrijska sredina cena 5 najslicnijih oglasa (prosek log cena)</td>
 <td>standardizovani + sprat</td>
 <td>James et al. 2023, odelj. 3.5, str. 111-115</td>
 </tr>
@@ -5567,7 +5567,7 @@ boosting: v2 (kategorije bez one-hot + sprat + oblik stana, bez zamene nedostaju
 </tr>
 </tbody>
 </table>
-<p><strong>Pipeline po vrsti algoritma.</strong> Linearni v2 (splajnovi i cena okoline, 5.7) izabran je za regularizovani linearni model. Linearna regresija i Huber nemaju dovoljno jaku kaznu, a baza splajnova je kolinearna (zbir baznih funkcija svakog atributa jednak je 1, kao i slobodni clan). Linearna regresija bez kazne na takvim atributima daje nestabilne koeficijente i u probi je u jednom delu davala besmislena predvidjanja, pa ova dva modela koriste standardizovane atribute iz 5.3 sa atributima sprata. Isti pipeline koriste i modeli zasnovani na rastojanju (k najblizih suseda, SVR): splajnovi bi im samo povecali broj dimenzija, a cena okoline je kod k najblizih suseda vec sadrzana u samom modelu. Radi poredjenja, i ridge se ocenjuje i na ovom pipeline-u. Modeli zasnovani na stablima koriste pipeline za <em>random forest</em> iz 5.7.</p>
+<p><strong>Pipeline po vrsti algoritma.</strong> Linearni v2 (splajnovi i cena okoline, 5.7) izabran je za regularizovani linearni model. Linearna regresija i Huber nemaju dovoljno jaku kaznu, a baza splajnova je kolinearna (zbir baznih funkcija svakog atributa jednak je 1, kao i slobodni clan). Linearna regresija bez kazne na takvim atributima daje nestabilne koeficijente i u probi je u jednom delu davala besmislena predvidjanja, pa ova dva modela koriste standardizovane atribute iz 5.3 sa atributima sprata. Isti pipeline koriste i modeli zasnovani na rastojanju (k najblizih suseda, SVR): splajnovi bi im samo povecali broj dimenzija. Cena okoline za njih nije proveravana, jer je u 5.7 izabrana za linearni model; moguce je da bi im pomogla. Radi poredjenja, i ridge se ocenjuje i na ovom pipeline-u. Modeli zasnovani na stablima koriste pipeline za <em>random forest</em> iz 5.7.</p>
 <p><em>Random forest</em> i <em>extra trees</em> su po konstrukciji ansambli (usrednjavanje mnogo stabala). Prikazuju se u istoj tabeli jer ih scikit-learn i literatura tretiraju kao zasebne algoritme, ali su u tabeli oznaceni, a boosting iz 5.7 dodat je samo kao referenca.</p>
 <div id="f5475486" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:39:46.647375Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:39:46.647237Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:39:55.610172Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:39:55.609560Z&quot;}}" data-execution_count="35">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> ExtraTreesRegressor</span>
@@ -5798,7 +5798,7 @@ extra trees [stabla v2]: MAE = 213.2 (SD 4.9), R2 = 0.628</code></pre>
 </div>
 <p><strong>Zapazanja:</strong></p>
 <ul>
-<li><strong>Modeli usrednjavanja stabala su najbolji:</strong> <em>extra trees</em> (213 USD po m2) i <em>random forest</em> (216) bolji su od ridge v2 u svih 5 delova i blizu boosting-a (211). Sve tri metode zasnovane na mnogo stabala grese oko 12% stvarne cene.</li>
+<li><strong>Ansambli stabala daju najbolje rezultate:</strong> <em>extra trees</em> (213 USD po m2) i <em>random forest</em> (216) bolji su od ridge v2 u svih 5 delova i blizu boosting-a (211). Sve tri metode zasnovane na mnogo stabala grese oko 12% stvarne cene.</li>
 <li><strong>SVR je najbolji model koji nije zasnovan na stablima</strong> (238 USD po m2, bolji od ridge v2 u 4 od 5 delova), iako koristi jednostavniji pipeline bez splajnova i cene okoline: RBF jezgro samo opisuje nelinearnu zavisnost koju ridge dobija tek kroz splajnove.</li>
 <li><strong>Linearni modeli</strong> su medjusobno bliski. Na istom jednostavnom pipeline-u ridge i linearna regresija daju isti rezultat (246), pa sa oko 3.100 oglasa i 70-ak kolona kazna malo menja model; prednost ridge v2 (242) potice od splajnova i cene okoline (5.7). Huber je malo bolji od linearne regresije na istom pipeline-u (244), sto je u skladu sa manjim uticajem netipicnih oglasa, a lasso nije bolji od ridge regresije.</li>
 <li><strong>Jedno stablo i k najblizih suseda su najslabiji</strong> (oko 297). Jedno duboko stablo ima veliku varijansu, sto je upravo problem koji usrednjavanje stabala resava [James et al. 2023, odelj. 8.2.1, str. 343]. K najblizih suseda racuna rastojanje u 70-ak dimenzija, od kojih su vecina <em>one-hot</em> kolone, pa “najblizi” oglasi nisu nuzno slicni (<em>curse of dimensionality</em>) [James et al. 2023, odelj. 3.5, str. 115].</li>
@@ -5829,7 +5829,7 @@ extra trees [stabla v2]: MAE = 213.2 (SD 4.9), R2 = 0.628</code></pre>
 <td>SVR (RBF jezgro)</td>
 <td>zasnovan na rastojanju</td>
 <td>238</td>
-<td>najbolji model koji nije ansambl; nelinearnu zavisnost opisuje samo jezgro, bez rucno pravljenih atributa</td>
+<td>najbolji model koji nije ansambl; nelinearnu zavisnost opisuje RBF jezgro, bez splajnova</td>
 </tr>
 <tr class="even">
 <td>ridge v2</td>
@@ -6038,7 +6038,7 @@ Stvarna cena: 1615 USD po m2, ukupno 104,975 USD
 </div>
 </div>
 <p>Stan od 65 m2 u naselju Didube, novorenoviran, u novogradnji, na poslednjem (8.) spratu, ima trazenu cenu od 1.615 USD po m2, ukupno oko 105.000 USD. Sva cetiri modela ga malo potcenjuju: boosting za 81 USD po m2 (5%), sto je za ceo stan oko 5.300 USD, a ridge za 179 USD po m2 (11%), oko 11.700 USD.</p>
-<p>Poslednja kolona pokazuje sta MAE znaci za stan ove velicine: model u proseku gresi za MAE puta povrsina, oko 14.000 USD kod boosting-a i <em>extra trees</em>, odnosno oko 15.500 USD kod SVR i ridge regresije, na stan od oko 105.000 USD. Jedan primer ne govori o kvalitetu modela (ovde je SVR najtacniji, iako u proseku gresi vise od stabala), ali pokazuje sta brojevi iz tabela znace za prodavca ili kupca. Greska je u USD po m2; za ukupnu cenu mnozi se povrsinom, pa ista greska po m2 kod veceg stana znaci vise dolara.</p>
+<p>Poslednja kolona ilustruje koliko bi iznosila greska u ukupnoj ceni ovog stana kada bi greska po m2 bila jednaka prosecnom MAE modela: oko 14.000 USD kod boosting-a i <em>extra trees</em>, odnosno oko 15.500 USD kod SVR i ridge regresije, na stan od oko 105.000 USD. To je ilustracija, a ne procena greske za stanove ove velicine. Jedan primer ne govori o kvalitetu modela (ovde je SVR najtacniji, iako u proseku gresi vise od stabala), ali pokazuje sta brojevi iz tabela znace za prodavca ili kupca. Greska je u USD po m2; za ukupnu cenu mnozi se povrsinom, pa ista greska po m2 kod veceg stana znaci vise dolara.</p>
 </section>
 </section>
 <section id="literatura" class="level2">
