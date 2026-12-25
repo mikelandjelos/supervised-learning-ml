@@ -2382,7 +2382,7 @@ window.Quarto = {
 <p><strong>Masinsko ucenje, 1. projekat: nadgledano ucenje (regresija)</strong></p>
 <p>Autor: Mihajlo Madic (MAS Vestacka Inteligencija i Masinsko Ucenje indeks 2119)</p>
 <p>Uputstvo za pokretanje nalazi se u <a href="../ENVIRONMENT.md">ENVIRONMENT.md</a>, a skup podataka postavljen je na nacin opisan u <a href="../data/README.md">data/README.md</a>.</p>
-<div id="84e5f17f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:45.254697Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:45.254510Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:46.155663Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:46.154793Z&quot;}}" data-execution_count="1">
+<div id="84e5f17f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:37.278056Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:37.277836Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:38.154256Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:38.153586Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> platform</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
@@ -2420,7 +2420,7 @@ window.Quarto = {
 <li><strong>Jedan primer:</strong> jedan red predstavlja <strong>jedan stan oglasen za prodaju</strong> u Tbilisiju, opisan atributima oglasa i lokacijom.</li>
 </ul>
 <p>Fajl se ucitava u nastavku i proverava se njegov hes (SHA-256) zabelezen pri preuzimanju, tako da se svi rezultati odnose upravo na ovu verziju podataka.</p>
-<div id="562e38a2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:46.157355Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:46.157133Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:46.181082Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:46.180464Z&quot;}}" data-execution_count="2">
+<div id="562e38a2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:38.156118Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:38.155909Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:38.178419Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:38.177745Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>digest <span class="op">=</span> hashlib.sha256(DATA_PATH.read_bytes()).hexdigest()</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> digest <span class="op">==</span> DATA_SHA256, <span class="ss">f&quot;Neocekivan sadrzaj fajla: </span><span class="sc">{</span>digest<span class="sc">}</span><span class="ss">&quot;</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2700,7 +2700,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="provera-curenja-ciljne-promenljive-data-leakage">Provera curenja ciljne promenljive (data leakage)</h3>
 <p>Curenje podataka nastaje kada model pri obucavanju ili proceni koristi informaciju koja mu u stvarnoj upotrebi ne bi bila dostupna; posledica je previse optimisticna ocena kvaliteta modela [Brownlee 2018, pogl. 18, str. 143-149; Albon 2018, recept 11.1, str. 179-182].</p>
 <p>Ciljna promenljiva je data direktno u skupu, a ne izvedena iz drugih kolona, ali skup sadrzi i ukupnu cenu. Ako je ukupna cena jednaka proizvodu cene po m2 i povrsine, onda <code>price_usd</code> zajedno sa <code>area</code> tacno otkriva ciljnu promenljivu i ne sme da se koristi kao ulazni atribut.</p>
-<div id="5dd9cb69" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:46.182864Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:46.182723Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:46.188603Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:46.187974Z&quot;}}" data-execution_count="3">
+<div id="5dd9cb69" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:38.180218Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:38.180068Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:38.186032Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:38.185367Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>ratio <span class="op">=</span> df[<span class="st">&quot;price_usd&quot;</span>] <span class="op">/</span> (df[<span class="st">&quot;price_per_m2_usd&quot;</span>] <span class="op">*</span> df[<span class="st">&quot;area&quot;</span>])</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ratio.describe()[[<span class="st">&quot;min&quot;</span>, <span class="st">&quot;50%&quot;</span>, <span class="st">&quot;max&quot;</span>]].<span class="bu">round</span>(<span class="dv">4</span>).to_string())</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Udeo redova sa odstupanjem manjim od 0.1%: </span><span class="sc">{</span>(ratio.sub(<span class="dv">1</span>).<span class="bu">abs</span>() <span class="op">&lt;</span> <span class="fl">0.001</span>)<span class="sc">.</span>mean()<span class="sc">:.1%}</span><span class="ss">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2713,7 +2713,7 @@ Udeo redova sa odstupanjem manjim od 0.1%: 100.0%</code></pre>
 </div>
 <p>Odnos je jednak 1 za svaki oglas, do na zaokruzivanje, pa vazi <code>price_usd</code> = <code>price_per_m2_usd</code> x <code>area</code>. Kada bi <code>price_usd</code> ostao medju ulaznim atributima, model bi mogao da izracuna odgovor umesto da ga nauci, pa se ova kolona uklanja zajedno sa identifikatorom. Atributi iz OpenStreetMap-a izracunati su iz koordinata i ne sadrze informaciju o ceni, pa kod njih ovakvog curenja nema.</p>
 <p>Podela na ciljnu promenljivu i ulazne atribute utvrdjuje se ovde i koristi u ostatku notebook-a.</p>
-<div id="96b04ad7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:46.190087Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:46.189949Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:46.199360Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:46.198819Z&quot;}}" data-execution_count="4">
+<div id="96b04ad7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:38.187460Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:38.187315Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:38.197194Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:38.196587Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>TARGET <span class="op">=</span> <span class="st">&quot;price_per_m2_usd&quot;</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>DROP_COLUMNS <span class="op">=</span> [<span class="st">&quot;listing_id&quot;</span>, <span class="st">&quot;price_usd&quot;</span>]  <span class="co"># identifikator; ukupna cena otkriva ciljnu promenljivu</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>FEATURES <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> df.columns <span class="cf">if</span> c <span class="kw">not</span> <span class="kw">in</span> DROP_COLUMNS <span class="op">+</span> [TARGET]]</span>
@@ -2859,7 +2859,7 @@ Broj ulaznih atributa: 21</code></pre>
 <section id="ponovljeni-oglasi" class="level3">
 <h3 class="anchored" data-anchor-id="ponovljeni-oglasi">Ponovljeni oglasi</h3>
 <p>Prvo se proveravaju potpuni duplikati: redovi koji se poklapaju u svim kolonama osim identifikatora <code>listing_id</code> [Albon 2018, recept 3.12, str. 48-50].</p>
-<div id="9d525554" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:46.201028Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:46.200886Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:46.208980Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:46.208281Z&quot;}}" data-execution_count="5">
+<div id="9d525554" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:38.198961Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:38.198804Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:38.207519Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:38.206819Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>exact_dup <span class="op">=</span> df.drop(columns<span class="op">=</span><span class="st">&quot;listing_id&quot;</span>).duplicated()</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Potpuni duplikati (razlikuje se samo listing_id): </span><span class="sc">{</span>exact_dup<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -2867,7 +2867,7 @@ Broj ulaznih atributa: 21</code></pre>
 </div>
 </div>
 <p>Postoji 361 takav red, verovatno ponovo postavljeni oglasi. Prirodno je pitanje da li postoje i oglasi za isti stan koji se razlikuju samo po ceni (na primer, prodavac je u medjuvremenu promenio cenu). Zato se provera ponavlja samo nad ulaznim atributima, bez cene.</p>
-<div id="7f5462d5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:46.210500Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:46.210348Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:46.249008Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:46.248376Z&quot;}}" data-execution_count="6">
+<div id="7f5462d5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:38.208951Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:38.208784Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:38.245933Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:38.245241Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>same_attrs <span class="op">=</span> df.duplicated(subset<span class="op">=</span>FEATURES)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>near_dup <span class="op">=</span> same_attrs <span class="op">&amp;</span> <span class="op">~</span>exact_dup</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Isti svi atributi stana (cena moze da se razlikuje): </span><span class="sc">{</span>same_attrs<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span>
@@ -3006,7 +3006,7 @@ Grupa sa razlicitom cenom: 66, medijana relativne razlike u ceni: 1.6%</code></p
 <h3 class="anchored" data-anchor-id="isti-stan-sa-drugacije-popunjenim-opisom">Isti stan sa drugacije popunjenim opisom</h3>
 <p>Provera po svim atributima pronalazi samo oglase koji su popunjeni identicno. Prodavac koji ponovo postavi isti stan moze, medjutim, drugacije da popuni neobavezna polja (broj i povrsinu terasa, tip kupatila, stanje), pa takvi oglasi prolaze kroz prethodnu proveru, a i dalje opisuju istu nekretninu.</p>
 <p>Zato se ponavljanje trazi i po <strong>kljucu koji opisuje sam stan</strong>: koordinate (<code>lat</code>, <code>lng</code>), sprat, ukupan broj spratova, povrsina, broj soba i broj spavacih soba. Dva razlicita stana mogu da se poklope u svim ovim poljima samo ako su na istom spratu iste zgrade i imaju isti raspored i povrsinu do na deseti deo kvadratnog metra, sto je moguce, ali retko. Da li je u pitanju isti stan proverava se na dva nacina: da li grupe imaju istu cenu i koja se polja razlikuju. Atributi iz OpenStreetMap-a racunaju se iz koordinata, pa su unutar grupe uvek isti.</p>
-<div id="c9c4b259" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:46.250969Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:46.250805Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:46.317995Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:46.317321Z&quot;}}" data-execution_count="7">
+<div id="c9c4b259" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:38.247402Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:38.247254Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:38.311997Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:38.311318Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>STAY_KEY <span class="op">=</span> [<span class="st">&quot;lat&quot;</span>, <span class="st">&quot;lng&quot;</span>, <span class="st">&quot;floor&quot;</span>, <span class="st">&quot;total_floors&quot;</span>, <span class="st">&quot;area&quot;</span>, <span class="st">&quot;rooms&quot;</span>, <span class="st">&quot;bedrooms&quot;</span>]  <span class="co"># opis samog stana</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>first_pass <span class="op">=</span> df.loc[<span class="op">~</span>same_attrs]  <span class="co"># nakon prethodne provere</span></span>
@@ -3104,7 +3104,7 @@ Grupa sa potpuno istom cenom: 58%, medijana relativne razlike: 0.0%, razlika vec
 </div>
 <p>U vise od polovine grupa cena je potpuno ista, a razlika veca od 10% je retka. Polja koja se unutar grupe razlikuju su upravo neobavezna polja koja prodavac popunjava po zelji (terase, kupatilo, prilagodjenost osobama sa invaliditetom), dok se naselje gotovo nikad ne razlikuje, a OpenStreetMap atributi nikad. Ta slika je u skladu sa pretpostavkom da je u pitanju isti stan oglasen vise puta. Kljuc nije dokaz (iste koordinate ne garantuju ni istu zgradu, a dva stana na istom spratu mogu imati isti raspored), vec razumna heuristika koju podrzavaju ova zapazanja; zato se iz svake grupe zadrzava jedan oglas. Ako je ponegde ipak rec o razlicitim stanovima, gubi se deo stvarnih primera, sto je prihvatljiva cena za uklanjanje istog stana iz trening i test skupa istovremeno.</p>
 <p>Iz grupe se zadrzava oglas sa najmanjim <code>listing_id</code>, tj. prvi u skupu, kao i u prethodnoj proveri. Izbor ne koristi cenu, ali to ne garantuje da je raspodela ciljne promenljive ostala ista, jer se uklanjaju samo oglasi iz grupa; raspodela trening i test skupa prikazuje se posle podele. Nakon uklanjanja istovremeno se izbacuju identifikator i ukupna cena (videti odeljak 1).</p>
-<div id="2d9dec89" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:46.319357Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:46.319211Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:46.328794Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:46.328144Z&quot;}}" data-execution_count="8">
+<div id="2d9dec89" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:38.313466Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:38.313314Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:38.322991Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:38.322297Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>same_stay <span class="op">=</span> first_pass.duplicated(subset<span class="op">=</span>STAY_KEY)  <span class="co"># zadrzava se prvi, tj. najmanji listing_id</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> first_pass[<span class="st">&quot;listing_id&quot;</span>].is_monotonic_increasing</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> first_pass.loc[<span class="op">~</span>same_stay, FEATURES <span class="op">+</span> [TARGET]].reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
@@ -3159,7 +3159,7 @@ Grupa sa potpuno istom cenom: 58%, medijana relativne razlike: 0.0%, razlika vec
 <p>Model bi se koristio za procenu novih oglasa u istom gradu i periodu, u naseljima koja su vec zastupljena na trzistu, pa je odgovarajuca <strong>slucajna podela</strong> (<em>validation set approach</em>) [James et al. 2023, odelj. 5.1.1, str. 202-204]. Podela po vremenu nije moguca (skup nema datum oglasa), a podela po naseljima simulirala bi procenu u nepoznatim delovima grada, sto nije nacin upotrebe modela. Test skup cini 20% oglasa, a <em>seed</em> (<code>RANDOM_STATE</code>) je fiksiran, pa je podela ista pri svakom izvrsavanju [Brownlee 2018, odelj. 6.6, str. 54].</p>
 <p><strong>Stratifikacija po decilima.</strong> Kod stratifikovanog uzorkovanja primeri se biraju unutar unapred zadatih grupa (stratuma), tako da svaka grupa ima isti udeo kao u celom skupu [Brownlee 2018, odelj. 16.2, str. 132; Albon 2018, recept 11.1, str. 181]. Ciljna promenljiva je neprekidna, pa su stratumi njeni decili: svaki cenovni razred, ukljucujuci najjeftinije i najskuplje stanove, ima isti udeo u trening i test skupu.</p>
 <p>Zasto to pomaze, objasnjava zakon totalne varijanse [Blitzstein i Hwang 2019, teorema 9.5.5, str. 434]: varijansa cene je zbir varijanse <em>unutar</em> decila i varijanse <em>izmedju</em> decila. Kod stratifikovane podele svaki decil daje priblizno 10% test skupa, pa deo varijanse koji potice od razlika izmedju decila vise ne zavisi od slucaja i ostaje samo varijansa unutar decila. Posledica je stabilnija prosecna cena u test skupu od podele do podele; to je ono sto se ovde meri, dok je stabilnost same procene greske srodna, ali ne i ista stvar. Sledeca celija to proverava na 300 slucajnih podela sa razlicitim brojem stratuma.</p>
-<div id="099f535f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:46.330179Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:46.330021Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:50.047890Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:50.047261Z&quot;}}" data-execution_count="9">
+<div id="099f535f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:38.324450Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:38.324302Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:41.784816Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:41.784065Z&quot;}}" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>y_all <span class="op">=</span> data[TARGET]</span>
@@ -3246,7 +3246,7 @@ Grupa sa potpuno istom cenom: 58%, medijana relativne razlike: 0.0%, razlika vec
 </div>
 <p>Teorijska vrednost i simulacija se slazu. Bez stratifikacije prosecna cena u test skupu varira oko 17 USD/m2 od podele do podele, a sa decilima oko 4,6 USD/m2, jer na razlike unutar decila otpada samo oko 7,4% ukupne varijanse. Dvadeset stratuma donosi malo vise (oko 3 USD/m2), ali sa samo oko 38 test primera po stratumu, pa su decili razuman izbor.</p>
 <p>Cak i bez stratifikacije razlika je mala u odnosu na prosecnu cenu (oko 1.740 USD/m2); stratifikacija je jeftina zastita koja garantuje da su retki skupi i jeftini stanovi zastupljeni u test skupu u ocekivanom udelu.</p>
-<div id="ae42b889" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:50.049274Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:50.049140Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:50.068742Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:50.068051Z&quot;}}" data-execution_count="10">
+<div id="ae42b889" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:41.786212Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:41.786070Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:41.804802Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:41.804126Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>price_deciles <span class="op">=</span> pd.qcut(data[TARGET], q<span class="op">=</span><span class="dv">10</span>, labels<span class="op">=</span><span class="va">False</span>)</span>
@@ -3305,7 +3305,7 @@ Grupa sa potpuno istom cenom: 58%, medijana relativne razlike: 0.0%, razlika vec
 <h2 class="anchored" data-anchor-id="eksplorativna-analiza-trening-skup">3. Eksplorativna analiza (trening skup)</h2>
 <p>Analiza ima tri cilja: razumeti raspodelu ciljne promenljive, proveriti kvalitet podataka i ispitati odnose izmedju atributa i cene. Redosled provera prati probleme koje Galli navodi kao one koje treba uociti pre modelovanja: nedostajuce vrednosti, kardinalnost i retke kategorije, oblik raspodele, netipicne vrednosti i razlike u skali atributa [Galli 2020, pogl. 1, str. 7-44]. Statisticke metode u ovoj fazi sluze za razumevanje i ciscenje podataka [Brownlee 2018, odelj. 3.3-3.4, str. 13-14]. Svako zapazanje se na kraju preslikava u korak pripreme podataka (odeljak 4).</p>
 <p>Za grafike se koriste histogram, <em>box plot</em> i <em>scatter plot</em> [Brownlee 2018, pogl. 5, str. 31-43], sa jednom plavom bojom za pojedinacne serije, jednobojnom plavom skalom za intenzitet (cenu) i divergentnom skalom crveno-sivo-plavo za korelacije.</p>
-<div id="f506103b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:50.070425Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:50.070286Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:50.363841Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:50.362873Z&quot;}}" data-execution_count="11">
+<div id="f506103b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:41.806222Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:41.806082Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:42.074887Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:42.074099Z&quot;}}" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.colors <span class="im">import</span> LinearSegmentedColormap</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -3325,7 +3325,7 @@ Grupa sa potpuno istom cenom: 58%, medijana relativne razlike: 0.0%, razlika vec
 </div>
 <section id="ciljna-promenljiva" class="level3">
 <h3 class="anchored" data-anchor-id="ciljna-promenljiva">3.1 Ciljna promenljiva</h3>
-<div id="0dea7eb5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:50.365561Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:50.365343Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:50.742525Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:50.741851Z&quot;}}" data-execution_count="12">
+<div id="0dea7eb5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:42.076634Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:42.076382Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:42.410220Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:42.409460Z&quot;}}" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">3.4</span>))</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].hist(y_train, bins<span class="op">=</span><span class="dv">40</span>, color<span class="op">=</span>BLUE, edgecolor<span class="op">=</span><span class="st">&quot;white&quot;</span>, linewidth<span class="op">=</span><span class="fl">0.6</span>)</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].<span class="bu">set</span>(title<span class="op">=</span><span class="st">&quot;Trazena cena po m2&quot;</span>, xlabel<span class="op">=</span><span class="st">&quot;USD po m2&quot;</span>, ylabel<span class="op">=</span><span class="st">&quot;broj oglasa&quot;</span>)</span>
@@ -3369,7 +3369,7 @@ Oglasa na minimumu (893): 2, na maksimumu (4112): 1</code></pre>
 <section id="nedostajuce-vrednosti-i-tipovi" class="level4">
 <h4 class="anchored" data-anchor-id="nedostajuce-vrednosti-i-tipovi">Nedostajuce vrednosti i tipovi</h4>
 <p>Za svaki atribut se racuna broj i udeo nedostajucih vrednosti [Galli 2020, pogl. 1, recept “Quantifying missing data”, str. 15].</p>
-<div id="edadf18e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:50.744181Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:50.744029Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:50.757218Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:50.756645Z&quot;}}" data-execution_count="13">
+<div id="edadf18e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:42.411648Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:42.411499Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:42.423984Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:42.423346Z&quot;}}" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>quality <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;tip&quot;</span>: eda[FEATURES].dtypes.astype(<span class="bu">str</span>),</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;nedostaje&quot;</span>: eda[FEATURES].isna().<span class="bu">sum</span>(),</span>
@@ -3440,7 +3440,7 @@ Oglasa na minimumu (893): 2, na maksimumu (4112): 1</code></pre>
 </div>
 </div>
 </div>
-<div id="cf7c22a5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:50.758508Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:50.758378Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:50.763020Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:50.762384Z&quot;}}" data-execution_count="14">
+<div id="cf7c22a5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:42.425294Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:42.425156Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:42.429513Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:42.428885Z&quot;}}" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;rooms:&quot;</span>, eda[<span class="st">&quot;rooms&quot;</span>].value_counts().sort_index().to_dict())</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;bedrooms:&quot;</span>, eda[<span class="st">&quot;bedrooms&quot;</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>).sort_index().to_dict())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -3452,7 +3452,7 @@ bedrooms: {&#39;1&#39;: 1221, &#39;10+&#39;: 1, &#39;2&#39;: 1163, &#39;3&#39;: 
 <li><code>rooms</code> i <code>bedrooms</code> su ucitani kao tekst jer sadrze vrednost <code>&quot;10+&quot;</code>. Po smislu su brojevi, pa ih treba pretvoriti u broj (<code>&quot;10+&quot;</code> u 10).</li>
 <li><code>balconies</code> i <code>balcony_area</code> nedostaju u oko 49% oglasa, i to gotovo uvek zajedno. Sledi provera da li “nedostaje” znaci “nema terasu”.</li>
 </ul>
-<div id="412c4800" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:50.764254Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:50.764122Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:50.770343Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:50.769699Z&quot;}}" data-execution_count="15">
+<div id="412c4800" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:42.430721Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:42.430588Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:42.436783Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:42.436102Z&quot;}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;balconies = 0 (eksplicitno bez terase): </span><span class="sc">{</span>(eda[<span class="st">&#39;balconies&#39;</span>] <span class="op">==</span> <span class="dv">0</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Oba </span><span class="ch">\&quot;</span><span class="ss">balkonska</span><span class="ch">\&quot;</span><span class="ss"> atributa nedostaju: </span><span class="sc">{</span>(eda[<span class="st">&#39;balconies&#39;</span>].isna() <span class="op">&amp;</span> eda[<span class="st">&#39;balcony_area&#39;</span>].isna())<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">, &quot;</span></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f&quot;nedostaje samo jedan: </span><span class="sc">{</span>(eda[<span class="st">&#39;balconies&#39;</span>].isna() <span class="op">^</span> eda[<span class="st">&#39;balcony_area&#39;</span>].isna())<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span>
@@ -3470,7 +3470,7 @@ nedostaje    1605.0</code></pre>
 <p>Vrednost 0 postoji (24 oglasa), pa nedostajuca vrednost ne znaci nuzno “nema terasu”, vec “nije navedeno”.</p>
 <p>Vrednost moze nedostajati potpuno slucajno (MCAR), slucajno u zavisnosti od drugih poznatih atributa (MAR) ili ne slucajno, u zavisnosti od informacije koju nemamo (MNAR) [Albon 2018, recept 4.10, str. 76-77]. Za terase je MNAR verovatna pretpostavka (prodavac mozda ne navodi terasu koje nema ili koju smatra nevaznom), ali se iz podataka ne moze dokazati; medijana cene se malo razlikuje izmedju dve grupe. Zato se nedostajuca vrednost menja medijanom uz indikator da je nedostajala: ako podatak nedostaje slucajno, dovoljna je zamena, a ako ne, informaciju nosi indikator [Galli 2020, pogl. 2, recept “Adding a missing value indicator variable”, str. 75]. Medijana se koristi umesto proseka jer raspodele nisu normalne [Galli 2020, pogl. 2, recept “Performing mean or median imputation”, str. 51].</p>
 <p><code>bathroom_type_id</code> nedostaje u oko 21% oglasa. Po smislu je kategorija (1 kombinovano, 2 odvojeno, 3 vise kupatila), pa nedostajuca vrednost postaje posebna kategorija “nepoznato” [Galli 2020, pogl. 2, recept “Capturing missing values in a bespoke category”, str. 65].</p>
-<div id="1405a52a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:50.771556Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:50.771416Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:50.778826Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:50.778215Z&quot;}}" data-execution_count="16">
+<div id="1405a52a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:42.438101Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:42.437962Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:42.445582Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:42.444973Z&quot;}}" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>bath <span class="op">=</span> eda[<span class="st">&quot;bathroom_type_id&quot;</span>].<span class="bu">map</span>({<span class="dv">1</span>: <span class="st">&quot;1 kombinovano&quot;</span>, <span class="dv">2</span>: <span class="st">&quot;2 odvojeno&quot;</span>, <span class="dv">3</span>: <span class="st">&quot;3 vise&quot;</span>}).fillna(<span class="st">&quot;nepoznato&quot;</span>)</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>eda.groupby(bath)[TARGET].agg([<span class="st">&quot;median&quot;</span>, <span class="st">&quot;size&quot;</span>]).rename(columns<span class="op">=</span>{<span class="st">&quot;median&quot;</span>: <span class="st">&quot;medijana cene po m2&quot;</span>, <span class="st">&quot;size&quot;</span>: <span class="st">&quot;broj oglasa&quot;</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="16">
@@ -3522,7 +3522,7 @@ nedostaje    1605.0</code></pre>
 <section id="netipicne-vrednosti" class="level4">
 <h4 class="anchored" data-anchor-id="netipicne-vrednosti">Netipicne vrednosti</h4>
 <p>Netipicna vrednost (<em>outlier</em>) je ona koja se toliko razlikuje od ostalih da izaziva sumnju da je nastala drugacijim mehanizmom [Galli 2020, pogl. 1, recept “Highlighting outliers”, str. 37, prema Hawkins 1980]. Asimetrija numerickih atributa daje brz pregled gde takve vrednosti mogu biti.</p>
-<div id="27eea045" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:50.780353Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:50.780221Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:50.807478Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:50.806875Z&quot;}}" data-execution_count="17">
+<div id="27eea045" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:42.447299Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:42.447160Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:42.473819Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:42.473183Z&quot;}}" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>numeric <span class="op">=</span> [<span class="st">&quot;area&quot;</span>, <span class="st">&quot;floor&quot;</span>, <span class="st">&quot;total_floors&quot;</span>, <span class="st">&quot;lat&quot;</span>, <span class="st">&quot;lng&quot;</span>, <span class="st">&quot;balconies&quot;</span>, <span class="st">&quot;balcony_area&quot;</span>,</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>           <span class="st">&quot;dist_to_metro&quot;</span>, <span class="st">&quot;dist_to_park&quot;</span>, <span class="st">&quot;dist_to_school&quot;</span>, <span class="st">&quot;dist_to_hospital&quot;</span>, <span class="st">&quot;dist_to_center&quot;</span>,</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>           <span class="st">&quot;cafes_500m&quot;</span>, <span class="st">&quot;shops_500m&quot;</span>]</span>
@@ -3722,7 +3722,7 @@ nedostaje    1605.0</code></pre>
 </div>
 </div>
 <p>Vecina atributa udaljenosti je asimetricna udesno (vecina stanova je blizu sadrzaja, a manji broj na periferiji), sto je ocekivano. Iskace <code>balcony_area</code> sa asimetrijom 31 i maksimumom od 1.111 m2, sto ne moze biti stvarna povrsina terase za stan od 140 m2. Pogledajmo najvece vrednosti:</p>
-<div id="3ed62e5b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:50.809699Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:50.809526Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:50.817191Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:50.816552Z&quot;}}" data-execution_count="18">
+<div id="3ed62e5b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:42.475666Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:42.475501Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:42.482897Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:42.482244Z&quot;}}" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>eda.nlargest(<span class="dv">5</span>, <span class="st">&quot;balcony_area&quot;</span>)[[<span class="st">&quot;area&quot;</span>, <span class="st">&quot;balconies&quot;</span>, <span class="st">&quot;balcony_area&quot;</span>, TARGET]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="18">
 <div>
@@ -3780,7 +3780,7 @@ nedostaje    1605.0</code></pre>
 </div>
 </div>
 </div>
-<div id="8aee60af" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:50.818511Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:50.818362Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:50.822843Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:50.821802Z&quot;}}" data-execution_count="19">
+<div id="8aee60af" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:42.484154Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:42.484017Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:42.487870Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:42.487226Z&quot;}}" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>bad_balcony <span class="op">=</span> eda[<span class="st">&quot;balcony_area&quot;</span>] <span class="op">&gt;</span> eda[<span class="st">&quot;area&quot;</span>]</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Oglasa u kojima je terasa veca od stana: </span><span class="sc">{</span>bad_balcony<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Sprat &lt;= 0 (prizemlje/suteren): </span><span class="sc">{</span>(eda[<span class="st">&#39;floor&#39;</span>] <span class="op">&lt;=</span> <span class="dv">0</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">, sprat veci od broja spratova zgrade: </span><span class="sc">{</span>(eda[<span class="st">&#39;floor&#39;</span>] <span class="op">&gt;</span> eda[<span class="st">&#39;total_floors&#39;</span>])<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span>
@@ -3800,7 +3800,7 @@ Povrsina stana: od 16.0 do 488.6 m2</code></pre>
 </section>
 <section id="kategoricki-atributi-i-cena" class="level3">
 <h3 class="anchored" data-anchor-id="kategoricki-atributi-i-cena">3.3 Kategoricki atributi i cena</h3>
-<div id="bb2194a7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:50.824562Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:50.824224Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:51.046721Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:51.045933Z&quot;}}" data-execution_count="20">
+<div id="bb2194a7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:42.489156Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:42.489027Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:42.710382Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:42.709763Z&quot;}}" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> boxplot_by(ax, column, title):</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    order <span class="op">=</span> eda.groupby(column)[TARGET].median().sort_values().index</span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    groups <span class="op">=</span> [eda.loc[eda[column] <span class="op">==</span> level, TARGET] <span class="cf">for</span> level <span class="kw">in</span> order]</span>
@@ -3831,7 +3831,7 @@ Povrsina stana: od 16.0 do 488.6 m2</code></pre>
 <li><strong>Tip gradnje:</strong> zgrade u izgradnji su najjeftinije po m2, a starogradnja je skuplja od novogradnje. To je verovatno zato sto je starogradnja vise zastupljena u centralnim naseljima, dok se nove zgrade grade na periferiji; tip gradnje i lokacija su povezani.</li>
 </ul>
 <p>Naselje (<code>urban_name</code>) ima mnogo nivoa, pa se umesto grafika gleda broj razlicitih vrednosti (kardinalnost) i koliko su pojedine vrednosti retke [Galli 2020, pogl. 1, recepti “Determining cardinality in categorical variables” i “Pinpointing rare categories in categorical variables”, str. 18-24]:</p>
-<div id="9d6de507" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:51.048519Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:51.048376Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:51.059274Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:51.058586Z&quot;}}" data-execution_count="21">
+<div id="9d6de507" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:42.711828Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:42.711682Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:42.722014Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:42.721434Z&quot;}}" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> eda[<span class="st">&quot;urban_name&quot;</span>].value_counts()</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Broj naselja: </span><span class="sc">{</span><span class="bu">len</span>(counts)<span class="sc">}</span><span class="ss">, nedostaje: </span><span class="sc">{</span>eda[<span class="st">&#39;urban_name&#39;</span>]<span class="sc">.</span>isna()<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Naselja sa manje od 10 oglasa: </span><span class="sc">{</span>(counts <span class="op">&lt;</span> <span class="dv">10</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> (ukupno </span><span class="sc">{</span>counts[counts <span class="op">&lt;</span> <span class="dv">10</span>]<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> oglasa)&quot;</span>)</span>
@@ -3910,7 +3910,7 @@ Naselja sa manje od 10 oglasa: 19 (ukupno 72 oglasa)</code></pre>
 </section>
 <section id="prostorni-raspored-cene" class="level3">
 <h3 class="anchored" data-anchor-id="prostorni-raspored-cene">3.4 Prostorni raspored cene</h3>
-<div id="739aef4e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:51.060806Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:51.060672Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:51.244822Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:51.244228Z&quot;}}" data-execution_count="22">
+<div id="739aef4e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:42.723347Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:42.723222Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:42.912100Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:42.911422Z&quot;}}" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>FREEDOM_SQUARE <span class="op">=</span> (<span class="fl">44.8015</span>, <span class="fl">41.6934</span>)  <span class="co"># (lng, lat)</span></span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="co"># skuplji oglasi se crtaju poslednji, da ih ne prekriju jeftiniji; prikaz je ogranicen na</span></span>
@@ -3945,7 +3945,7 @@ Naselja sa manje od 10 oglasa: 19 (ukupno 72 oglasa)</code></pre>
 <section id="numericki-atributi-i-cena" class="level3">
 <h3 class="anchored" data-anchor-id="numericki-atributi-i-cena">3.5 Numericki atributi i cena</h3>
 <p>Za odnose se koristi Spirmanova korelacija rangova. Pirsonov koeficijent meri samo linearnu vezu i osetljiv je na ekstremne vrednosti, kojih zbog asimetricnih raspodela (3.1, 3.2) ovde ima; Spirmanov meri bilo kakvu monotonu (rastucu ili opadajucu) vezu, ukljucujuci nelinearne, i ne pretpostavlja oblik raspodele [Brownlee 2018, odelj. 27.2, str. 225-226 i odelj. 27.4, str. 228]. To je Pirsonov koeficijent izracunat na rangovima umesto na vrednostima, pa ne zavisi od asimetrije, a ekstremne vrednosti uticu na njega samo kroz svoj rang. <code>rooms</code> i <code>bedrooms</code> se za ovu analizu pretvaraju u brojeve.</p>
-<div id="0d98e20e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:51.246589Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:51.246442Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:51.443315Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:51.442655Z&quot;}}" data-execution_count="23">
+<div id="0d98e20e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:42.913676Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:42.913515Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:43.111263Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:43.110649Z&quot;}}" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>eda[<span class="st">&quot;rooms_n&quot;</span>] <span class="op">=</span> to_count(eda[<span class="st">&quot;rooms&quot;</span>])</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>eda[<span class="st">&quot;bedrooms_n&quot;</span>] <span class="op">=</span> to_count(eda[<span class="st">&quot;bedrooms&quot;</span>])</span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>numeric_all <span class="op">=</span> numeric <span class="op">+</span> [<span class="st">&quot;rooms_n&quot;</span>, <span class="st">&quot;bedrooms_n&quot;</span>]</span>
@@ -3974,7 +3974,7 @@ Naselja sa manje od 10 oglasa: 19 (ukupno 72 oglasa)</code></pre>
 <li>Atributi velicine stana (<code>area</code>, <code>rooms_n</code>, <code>bedrooms_n</code>) i sprat gotovo nisu povezani sa cenom po m2. To potvrdjuje izbor ciljne promenljive: cena po m2 zaista meri lokaciju i kvalitet, a ne velicinu stana.</li>
 <li>Slaba monotona korelacija ne znaci da atribut nije koristan (npr. uticaj sprata moze biti nelinearan), sto ce pokazati modeli.</li>
 </ul>
-<div id="067a4d86" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:51.444890Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:51.444752Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:51.751436Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:51.750721Z&quot;}}" data-execution_count="24">
+<div id="067a4d86" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:43.112679Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:43.112533Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:43.408365Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:43.407741Z&quot;}}" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>corr <span class="op">=</span> eda[numeric_all].corr(method<span class="op">=</span><span class="st">&quot;spearman&quot;</span>)</span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">8.5</span>, <span class="dv">7</span>))</span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> ax.imshow(corr, cmap<span class="op">=</span>DIVERGING, vmin<span class="op">=-</span><span class="dv">1</span>, vmax<span class="op">=</span><span class="dv">1</span>)</span>
@@ -4288,7 +4288,7 @@ Naselja sa manje od 10 oglasa: 19 (ukupno 72 oglasa)</code></pre>
 <h3 class="anchored" data-anchor-id="nacin-validacije">5.2 Nacin validacije</h3>
 <p>Modeli se porede <strong>unakrsnom validacijom sa 5 delova</strong> (<em>k-fold cross-validation</em>) na trening skupu: model se 5 puta obucava na 4 dela i ocenjuje na preostalom, a rezultat je prosek ocena [James et al. 2023, odelj. 5.1.3, str. 206; Albon 2018, recept 11.1, str. 179-181]. Uobicajeno je <span class="math inline">\(k = 5\)</span> ili <span class="math inline">\(k = 10\)</span> [Brownlee 2018, odelj. 18.3, str. 145; James et al. 2023, odelj. 5.1.4, str. 208]; izabrano je 5 jer <em>stacking</em> u sebi ima jos jednu unakrsnu validaciju (5.10), a svaki validacioni deo i dalje ima oko 620 oglasa.</p>
 <p>Delovi su stratifikovani po decilima cene (kao u odeljku 2), izracunati jednom i sacuvani u <code>CV_SPLITS</code>, pa se <strong>svi modeli i sve kombinacije hiperparametara ocenjuju na istim podelama i istom metrikom</strong>. Uz prosek se prikazuje i standardna devijacija ocena po delovima [Brownlee 2018, odelj. 18.2, str. 144]. Za svaki model cuvaju se i predvidjanja van delova (<em>out-of-fold</em>), svako dobijeno od modela koji taj oglas nije video pri obucavanju; ona sluze za kasniju analizu gresaka.</p>
-<div id="a2650e56" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:51.753137Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:51.752975Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:51.763951Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:51.763309Z&quot;}}" data-execution_count="25">
+<div id="a2650e56" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:43.410382Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:43.410201Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:43.420765Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:43.420166Z&quot;}}" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.base <span class="im">import</span> clone</span>
@@ -4353,7 +4353,7 @@ Naselja sa manje od 10 oglasa: 19 (ukupno 72 oglasa)</code></pre>
 </ul></li>
 </ol>
 <p>Zato postoje dve varijante: <code>preprocessing(&quot;linear&quot;)</code> za linearne modele i <code>preprocessing(&quot;tree&quot;)</code> za modele zasnovane na stablima, kojima skaliranje i logaritam ne menjaju moguce podele (odeljak 4).</p>
-<div id="7a91e18f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:51.765813Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:51.765661Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:51.929864Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:51.929013Z&quot;}}" data-execution_count="26">
+<div id="7a91e18f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:43.422058Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:43.421922Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:43.565851Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:43.565171Z&quot;}}" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.compose <span class="im">import</span> ColumnTransformer</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.impute <span class="im">import</span> SimpleImputer</span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> make_pipeline</span>
@@ -4429,7 +4429,7 @@ Spojeno u zajednicku kolonu (urban_name): 19 kategorija</code></pre>
 </ul>
 <p><strong>Logaritmovana ciljna promenljiva.</strong> Svaki model se ocenjuje i u varijanti koja uci <span class="math inline">\(\log(y)\)</span>, a predvidjanje vraca funkcijom <span class="math inline">\(\exp\)</span> (<code>TransformedTargetRegressor</code>). Model sa kvadratnom greskom na log skali predvidja uslovni prosek od <span class="math inline">\(\log Y\)</span>; <span class="math inline">\(\exp\)</span> tog proseka je geometrijska sredina cene, koja je jednaka uslovnoj medijani ako su greske na log skali simetricne (npr. kod log-normalne raspodele). Tada je predvidjanje uskladjeno sa MAE (5.1), dok bi po MSE bilo pristrasno nanize, jer je <span class="math inline">\(\exp(E[\log Y]) \le E[Y]\)</span> (Jensenova nejednakost).</p>
 <p>Hiperparametri su u ovom koraku podrazumevani; podesavanje sledi u narednom koraku, na istim podelama.</p>
-<div id="fd74ad0d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:51.931705Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:51.931549Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:55.820404Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:55.819816Z&quot;}}" data-execution_count="27">
+<div id="fd74ad0d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:43.567213Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:43.567077Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:47.047852Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:47.047112Z&quot;}}" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.compose <span class="im">import</span> TransformedTargetRegressor</span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.dummy <span class="im">import</span> DummyRegressor</span>
 <span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> RandomForestRegressor</span>
@@ -4466,7 +4466,7 @@ random forest, log cena: MAE = 217.3 (SD 2.5), R2 = 0.628</code></pre>
 <h3 class="anchored" data-anchor-id="boosting">5.5 Boosting</h3>
 <p><em>Gradient boosting</em> gradi stabla jedno za drugim: svako novo, malo stablo uci na rezidualima (greskama) dosadasnjeg modela, pa se model postepeno popravlja tamo gde najvise gresi, a stopa ucenja (<em>learning rate</em>) usporava taj proces i smanjuje preprilagodjavanje [James et al. 2023, odelj. 8.2.3, str. 347-349; Albon 2018, recept 14.10, str. 247-248]. Dok <em>random forest</em> prvenstveno smanjuje varijansu usrednjavanjem nezavisnih stabala, boosting prvenstveno smanjuje pristrasnost, pa je prirodna dopuna.</p>
 <p>Koristi se <code>HistGradientBoostingRegressor</code>, varijanta koja numericke atribute pre ucenja deli u najvise 255 intervala (histogram), sto ubrzava trazenje podela na velikim skupovima i radi brzo na procesoru bez graficke kartice [scikit-learn, “Histogram-Based Gradient Boosting”]. Koristi isti pipeline za stabla kao i <em>random forest</em>.</p>
-<div id="5acd07c0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:55.822114Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:55.821955Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:58.385465Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:58.384691Z&quot;}}" data-execution_count="28">
+<div id="5acd07c0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:47.049505Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:47.049307Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:49.435313Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:49.434678Z&quot;}}" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> HistGradientBoostingRegressor</span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -4484,7 +4484,7 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 </section>
 <section id="rezultati-pre-podesavanja-hiperparametara-i-dodatnog-feature-engineering-a" class="level3">
 <h3 class="anchored" data-anchor-id="rezultati-pre-podesavanja-hiperparametara-i-dodatnog-feature-engineering-a">5.6 Rezultati pre podesavanja hiperparametara i dodatnog feature engineering-a</h3>
-<div id="04e5dff2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:58.387599Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:58.387426Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:58.544938Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:58.544279Z&quot;}}" data-execution_count="29">
+<div id="04e5dff2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:49.437199Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:49.437046Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:49.590071Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:49.589284Z&quot;}}" data-execution_count="29">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>display(results_table())</span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>RF, RIDGE <span class="op">=</span> <span class="st">&quot;random forest, log cena&quot;</span>, <span class="st">&quot;ridge, log cena&quot;</span></span>
@@ -4528,7 +4528,7 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 <td>12.1</td>
 <td>46.4</td>
 <td>0.628</td>
-<td>1.8</td>
+<td>1.5</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">gradient boosting, log cena</th>
@@ -4537,7 +4537,7 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 <td>12.1</td>
 <td>46.1</td>
 <td>0.641</td>
-<td>1.3</td>
+<td>1.2</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">gradient boosting</th>
@@ -4546,7 +4546,7 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 <td>12.5</td>
 <td>45.9</td>
 <td>0.649</td>
-<td>1.3</td>
+<td>1.2</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">random forest</th>
@@ -4555,7 +4555,7 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 <td>12.6</td>
 <td>45.9</td>
 <td>0.634</td>
-<td>1.6</td>
+<td>1.5</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">ridge, log cena</th>
@@ -4600,7 +4600,7 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 </div>
 </div>
 </div>
-<div id="8f802c80" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:58.546431Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:58.546295Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:58.561034Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:58.560327Z&quot;}}" data-execution_count="30">
+<div id="8f802c80" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:49.591635Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:49.591491Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:49.604727Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:49.604150Z&quot;}}" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># poredjenje po istim delovima: razlika MAE svakog modela i najboljeg pojedinacnog modela</span></span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>reference <span class="op">=</span> <span class="st">&quot;random forest, log cena&quot;</span></span>
 <span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>paired <span class="op">=</span> pd.DataFrame({name: cv_results[name][<span class="st">&quot;MAE po delovima&quot;</span>] <span class="op">-</span> cv_results[reference][<span class="st">&quot;MAE po delovima&quot;</span>]</span>
@@ -4721,9 +4721,9 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 <p>Pre poredjenja vise algoritama proverava se da li bolja priprema podataka smanjuje gresku. Svaka promena se dodaje posebno na pipeline iz 5.3 i ocenjuje na istim <code>CV_SPLITS</code>, sa podrazumevanim hiperparametrima i log cenom, pa je razlika u MAE posledica samo te promene (ablacija). Proveravaju se tri modela iz 5.4-5.5; ansambli se porede kasnije (5.10), vec sa izabranim pipeline-om.</p>
 <p><strong>Novi atributi.</strong> Racunaju se pravilima nad jednim redom, kao <code>clean</code>, pa nista ne uce iz podataka [Galli 2020, pogl. 9, recept “Combining pairs of features with mathematical functions”, str. 266]:</p>
 <ul>
-<li><strong>sprat:</strong> relativni sprat <code>floor / total_floors</code>, prizemlje (<code>floor</code> &lt;= 1) i poslednji sprat. Spratovi se u ovom skupu broje od 1: prizemlje je 1, samo 4 oglasa imaju sprat 0, a 10 jednospratnih zgrada ima sprat 1 od 1. Poslednji sprat ima nizu medijanu cene (oko 1.540 prema 1.640 USD po m2), a srednji spratovi su najskuplji. Veza je dakle nelinearna, sto objasnjava Spirmanovu korelaciju sprata i cene blizu nule (3.5);</li>
+<li><strong>sprat:</strong> relativni sprat <code>floor / total_floors</code>, nizak sprat (<code>floor</code> &lt;= 1) i poslednji sprat. Spratovi se u ovom skupu verovatno broje od 1 (samo 4 oglasa imaju sprat 0, a 10 jednospratnih zgrada ima sprat 1 od 1), ali podaci to ne potvrdjuju, pa se atribut zove “nizak sprat”, a ne “prizemlje”. Jednospratne zgrade se ne racunaju kao poslednji sprat, jer je kod njih isti sprat i najnizi. Poslednji i nizak sprat imaju nizu medijanu cene (1.531 i 1.600 prema 1.640 USD po m2 za ostale; ispis ispod), a srednji spratovi su najskuplji. Veza je dakle nelinearna, sto objasnjava Spirmanovu korelaciju sprata i cene blizu nule (3.5);</li>
 <li><strong>oblik stana:</strong> povrsina po sobi, broj soba koje nisu spavace (<code>rooms - bedrooms</code>, npr. dnevni boravak) i udeo terase u povrsini stana;</li>
-<li><strong>rotirane koordinate:</strong> stablo deli prostor pravilima po jednom atributu, tj. na pravougaonike paralelne osama [James et al. 2023, odelj. 8.1.1, str. 335], pa dijagonalnu granicu (npr. reku ili granicu naselja) moze da opise samo “stepenicama”. Koordinate u km od centra, projektovane na pravce pod uglom od 15, 30, 45, 60 i 75 stepeni, omogucavaju i kose podele. Za linearni model to su samo linearne kombinacije <code>lat</code> i <code>lng</code>, pa ne menjaju model; zato se kod njega koriste samo kroz splajnove.</li>
+<li><strong>rotirane koordinate:</strong> stablo deli prostor pravilima po jednom atributu, tj. na pravougaonike paralelne osama [James et al. 2023, odelj. 8.1.1, str. 334-335], pa dijagonalnu granicu (npr. reku ili granicu naselja) moze da opise samo “stepenicama”. Koordinate u km od centra, projektovane na pravce pod uglom od 15, 30, 45, 60 i 75 stepeni, omogucavaju i kose podele. Za linearni model rotirane koordinate ne donose novu linearnu informaciju (linearne su kombinacije <code>lat</code> i <code>lng</code>), pa se kod njega ispituju samo njihove nelinearne transformacije, splajnovi.</li>
 </ul>
 <p><strong>Samo za linearni model:</strong></p>
 <ul>
@@ -4733,9 +4733,9 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 <ul>
 <li><strong>cena okoline:</strong> prosecna log cena 20 najblizih oglasa po koordinatama, tj. KNN regresija [James et al. 2023, odelj. 3.5, str. 111-112] kao jedan atribut. To je oblik kodiranja ciljnom promenljivom [Galli 2020, pogl. 3, recept “Encoding with the mean of the target”, str. 122], pa se uci samo na trening delu. Pored toga, oglas iz trening dela ne sme da vidi sopstvenu cenu, jer bi atribut na treningu bio tacniji nego na novim oglasima i model bi mu previse verovao. Zato se za trening deo atribut racuna van 5 unutrasnjih delova (<em>cross-fitting</em>), kao kod <code>TargetEncoder</code> u scikit-learn [scikit-learn, “Target Encoder”], a za validacioni deo iz celog trening dela.</li>
 </ul>
-<p><strong>Samo za boosting:</strong> <code>HistGradientBoostingRegressor</code> moze da deli direktno po kategorijama, tako sto pri jednoj podeli kategorije rasporedi u dve grupe [scikit-learn, “Categorical Features Support”]. Kod <em>one-hot</em> kodiranja jedna podela moze da odvoji samo jedno naselje od svih ostalih. Kategorije se tada samo numerisu (<code>OrdinalEncoder</code>), a retke se spajaju kao i ranije.</p>
+<p><strong>Samo za boosting:</strong> <code>HistGradientBoostingRegressor</code> moze da deli direktno po kategorijama, tako sto pri jednoj podeli kategorije rasporedi u dve grupe [scikit-learn, “Categorical Features Support”]. Kod <em>one-hot</em> kodiranja jedna podela moze da odvoji samo jedno naselje od svih ostalih. Kategorije se tada samo numerisu (<code>OrdinalEncoder</code>), a retke se spajaju kao i ranije; numericki atributi se i dalje dopunjavaju medijanom uz indikator, pa se menja samo kodiranje kategorija. Posebno se proverava i druga promena: boosting moze sam da obradi nedostajuce vrednosti, tako sto pri svakoj podeli uci na koju stranu one idu [scikit-learn, “Missing values support”], pa zamena medijanom nije potrebna.</p>
 <p><strong>Pravilo odluke.</strong> Promena se zadrzava za dati model ako smanjuje prosecan MAE i bolja je u bar 4 od 5 delova. Razlike od 1 do 2 USD po m2 manje su od standardne devijacije po delovima (5.6), pa sam prosek nije dovoljan; uslov po delovima koristi uparenost poredjenja.</p>
-<div id="89b8f416" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:58.562619Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:58.562466Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:46:58.611522Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:46:58.610784Z&quot;}}" data-execution_count="31">
+<div id="89b8f416" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:49.606527Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:49.606368Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:00:49.652422Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:00:49.651587Z&quot;}}" data-execution_count="31">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.base <span class="im">import</span> BaseEstimator, TransformerMixin</span>
 <span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> KFold, cross_val_predict</span>
 <span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.neighbors <span class="im">import</span> KNeighborsRegressor</span>
@@ -4744,7 +4744,7 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 <span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>CENTER <span class="op">=</span> (<span class="fl">41.6934</span>, <span class="fl">44.8015</span>)  <span class="co"># Trg slobode, isti centar kao za dist_to_center</span></span>
 <span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>ANGLES <span class="op">=</span> [<span class="dv">15</span>, <span class="dv">30</span>, <span class="dv">45</span>, <span class="dv">60</span>, <span class="dv">75</span>]</span>
 <span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>FEATURE_GROUPS <span class="op">=</span> {</span>
-<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;sprat&quot;</span>: [<span class="st">&quot;floor_rel&quot;</span>, <span class="st">&quot;ground_floor&quot;</span>, <span class="st">&quot;top_floor&quot;</span>],</span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;sprat&quot;</span>: [<span class="st">&quot;floor_rel&quot;</span>, <span class="st">&quot;low_floor&quot;</span>, <span class="st">&quot;top_floor&quot;</span>],</span>
 <span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;oblik stana&quot;</span>: [<span class="st">&quot;area_per_room&quot;</span>, <span class="st">&quot;living_rooms&quot;</span>, <span class="st">&quot;balcony_share&quot;</span>],</span>
 <span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;rotirane koordinate&quot;</span>: [<span class="ss">f&quot;rot_</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> a <span class="kw">in</span> ANGLES],</span>
 <span id="cb49-12"><a href="#cb49-12" aria-hidden="true" tabindex="-1"></a>}</span>
@@ -4755,8 +4755,8 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 <span id="cb49-17"><a href="#cb49-17" aria-hidden="true" tabindex="-1"></a>    out <span class="op">=</span> clean(frame)</span>
 <span id="cb49-18"><a href="#cb49-18" aria-hidden="true" tabindex="-1"></a>    floors <span class="op">=</span> out[<span class="st">&quot;total_floors&quot;</span>].clip(lower<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb49-19"><a href="#cb49-19" aria-hidden="true" tabindex="-1"></a>    out[<span class="st">&quot;floor_rel&quot;</span>] <span class="op">=</span> out[<span class="st">&quot;floor&quot;</span>] <span class="op">/</span> floors</span>
-<span id="cb49-20"><a href="#cb49-20" aria-hidden="true" tabindex="-1"></a>    out[<span class="st">&quot;ground_floor&quot;</span>] <span class="op">=</span> (out[<span class="st">&quot;floor&quot;</span>] <span class="op">&lt;=</span> <span class="dv">1</span>).astype(<span class="bu">float</span>)</span>
-<span id="cb49-21"><a href="#cb49-21" aria-hidden="true" tabindex="-1"></a>    out[<span class="st">&quot;top_floor&quot;</span>] <span class="op">=</span> ((out[<span class="st">&quot;floor&quot;</span>] <span class="op">==</span> floors) <span class="op">&amp;</span> (floors <span class="op">&gt;</span> <span class="dv">1</span>)).astype(<span class="bu">float</span>)</span>
+<span id="cb49-20"><a href="#cb49-20" aria-hidden="true" tabindex="-1"></a>    out[<span class="st">&quot;low_floor&quot;</span>] <span class="op">=</span> (out[<span class="st">&quot;floor&quot;</span>] <span class="op">&lt;=</span> <span class="dv">1</span>).astype(<span class="bu">float</span>)</span>
+<span id="cb49-21"><a href="#cb49-21" aria-hidden="true" tabindex="-1"></a>    out[<span class="st">&quot;top_floor&quot;</span>] <span class="op">=</span> ((out[<span class="st">&quot;floor&quot;</span>] <span class="op">==</span> floors) <span class="op">&amp;</span> (floors <span class="op">&gt;</span> <span class="dv">1</span>)).astype(<span class="bu">float</span>)  <span class="co"># bez jednospratnih zgrada</span></span>
 <span id="cb49-22"><a href="#cb49-22" aria-hidden="true" tabindex="-1"></a>    out[<span class="st">&quot;area_per_room&quot;</span>] <span class="op">=</span> out[<span class="st">&quot;area&quot;</span>] <span class="op">/</span> out[<span class="st">&quot;rooms&quot;</span>]</span>
 <span id="cb49-23"><a href="#cb49-23" aria-hidden="true" tabindex="-1"></a>    out[<span class="st">&quot;living_rooms&quot;</span>] <span class="op">=</span> out[<span class="st">&quot;rooms&quot;</span>] <span class="op">-</span> out[<span class="st">&quot;bedrooms&quot;</span>]   <span class="co"># sobe koje nisu spavace (dnevni boravak)</span></span>
 <span id="cb49-24"><a href="#cb49-24" aria-hidden="true" tabindex="-1"></a>    out[<span class="st">&quot;balcony_share&quot;</span>] <span class="op">=</span> out[<span class="st">&quot;balcony_area&quot;</span>] <span class="op">/</span> out[<span class="st">&quot;area&quot;</span>]</span>
@@ -4769,81 +4769,89 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 <span id="cb49-31"><a href="#cb49-31" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb49-32"><a href="#cb49-32" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb49-33"><a href="#cb49-33" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> NeighborPrice(BaseEstimator, TransformerMixin):</span>
-<span id="cb49-34"><a href="#cb49-34" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Prosecna log cena k najblizih oglasa iz trening dela (po koordinatama).</span></span>
+<span id="cb49-34"><a href="#cb49-34" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Prosek ciljne promenljive k najblizih oglasa iz trening dela (po koordinatama).</span></span>
 <span id="cb49-35"><a href="#cb49-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-36"><a href="#cb49-36" aria-hidden="true" tabindex="-1"></a><span class="co">    Za trening deo vrednost se racuna van delova (cross-fitting): oglas nikad ne vidi svoju cenu.</span></span>
-<span id="cb49-37"><a href="#cb49-37" aria-hidden="true" tabindex="-1"></a><span class="co">    Za nove oglase koristi se model obucen na celom trening delu.&quot;&quot;&quot;</span></span>
-<span id="cb49-38"><a href="#cb49-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-39"><a href="#cb49-39" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, k<span class="op">=</span><span class="dv">20</span>):</span>
-<span id="cb49-40"><a href="#cb49-40" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.k <span class="op">=</span> k</span>
-<span id="cb49-41"><a href="#cb49-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-42"><a href="#cb49-42" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> _knn(<span class="va">self</span>):</span>
-<span id="cb49-43"><a href="#cb49-43" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> KNeighborsRegressor(n_neighbors<span class="op">=</span><span class="va">self</span>.k)</span>
-<span id="cb49-44"><a href="#cb49-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-45"><a href="#cb49-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">@staticmethod</span></span>
-<span id="cb49-46"><a href="#cb49-46" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> _km(X):</span>
-<span id="cb49-47"><a href="#cb49-47" aria-hidden="true" tabindex="-1"></a>        X <span class="op">=</span> np.asarray(X, dtype<span class="op">=</span><span class="bu">float</span>)</span>
-<span id="cb49-48"><a href="#cb49-48" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> np.column_stack([X[:, <span class="dv">0</span>] <span class="op">*</span> <span class="fl">111.0</span>, X[:, <span class="dv">1</span>] <span class="op">*</span> <span class="fl">111.0</span> <span class="op">*</span> np.cos(np.radians(CENTER[<span class="dv">0</span>]))])</span>
-<span id="cb49-49"><a href="#cb49-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-50"><a href="#cb49-50" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> fit(<span class="va">self</span>, X, y):</span>
-<span id="cb49-51"><a href="#cb49-51" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.knn_ <span class="op">=</span> <span class="va">self</span>._knn().fit(<span class="va">self</span>._km(X), np.log(y))</span>
-<span id="cb49-52"><a href="#cb49-52" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span></span>
-<span id="cb49-53"><a href="#cb49-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-54"><a href="#cb49-54" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> fit_transform(<span class="va">self</span>, X, y):</span>
-<span id="cb49-55"><a href="#cb49-55" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.fit(X, y)</span>
-<span id="cb49-56"><a href="#cb49-56" aria-hidden="true" tabindex="-1"></a>        inner <span class="op">=</span> KFold(n_splits<span class="op">=</span><span class="dv">5</span>, shuffle<span class="op">=</span><span class="va">True</span>, random_state<span class="op">=</span>RANDOM_STATE)</span>
-<span id="cb49-57"><a href="#cb49-57" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> cross_val_predict(<span class="va">self</span>._knn(), <span class="va">self</span>._km(X), np.log(y), cv<span class="op">=</span>inner).reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb49-58"><a href="#cb49-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-59"><a href="#cb49-59" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> transform(<span class="va">self</span>, X):</span>
-<span id="cb49-60"><a href="#cb49-60" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.knn_.predict(<span class="va">self</span>._km(X)).reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb49-61"><a href="#cb49-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-62"><a href="#cb49-62" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> get_feature_names_out(<span class="va">self</span>, input_features<span class="op">=</span><span class="va">None</span>):</span>
-<span id="cb49-63"><a href="#cb49-63" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> np.array([<span class="st">&quot;neighbor_price&quot;</span>])</span>
-<span id="cb49-64"><a href="#cb49-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-65"><a href="#cb49-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-66"><a href="#cb49-66" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> preprocessing_v2(kind, groups<span class="op">=</span>(), splines<span class="op">=</span><span class="va">False</span>, neighbor<span class="op">=</span><span class="va">False</span>):</span>
-<span id="cb49-67"><a href="#cb49-67" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Pipeline iz 5.3 uz izabrane grupe novih atributa i dodatke za linearne modele / boosting.&quot;&quot;&quot;</span></span>
-<span id="cb49-68"><a href="#cb49-68" aria-hidden="true" tabindex="-1"></a>    extra <span class="op">=</span> [c <span class="cf">for</span> g <span class="kw">in</span> groups <span class="cf">for</span> c <span class="kw">in</span> FEATURE_GROUPS[g]]</span>
-<span id="cb49-69"><a href="#cb49-69" aria-hidden="true" tabindex="-1"></a>    numeric <span class="op">=</span> NUMERIC <span class="op">+</span> extra</span>
-<span id="cb49-70"><a href="#cb49-70" aria-hidden="true" tabindex="-1"></a>    impute <span class="op">=</span> <span class="kw">lambda</span>: SimpleImputer(strategy<span class="op">=</span><span class="st">&quot;median&quot;</span>, add_indicator<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb49-71"><a href="#cb49-71" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> kind <span class="op">==</span> <span class="st">&quot;linear&quot;</span>:</span>
-<span id="cb49-72"><a href="#cb49-72" aria-hidden="true" tabindex="-1"></a>        skewed <span class="op">=</span> SKEWED <span class="op">+</span> ([<span class="st">&quot;area_per_room&quot;</span>] <span class="cf">if</span> <span class="st">&quot;area_per_room&quot;</span> <span class="kw">in</span> extra <span class="cf">else</span> [])</span>
-<span id="cb49-73"><a href="#cb49-73" aria-hidden="true" tabindex="-1"></a>        other <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> numeric <span class="cf">if</span> c <span class="kw">not</span> <span class="kw">in</span> skewed]</span>
-<span id="cb49-74"><a href="#cb49-74" aria-hidden="true" tabindex="-1"></a>        blocks <span class="op">=</span> [(<span class="st">&quot;log&quot;</span>, make_pipeline(impute(), FunctionTransformer(np.log1p, feature_names_out<span class="op">=</span><span class="st">&quot;one-to-one&quot;</span>),</span>
-<span id="cb49-75"><a href="#cb49-75" aria-hidden="true" tabindex="-1"></a>                                        StandardScaler()), skewed),</span>
-<span id="cb49-76"><a href="#cb49-76" aria-hidden="true" tabindex="-1"></a>                  (<span class="st">&quot;num&quot;</span>, make_pipeline(impute(), StandardScaler()), other)]</span>
-<span id="cb49-77"><a href="#cb49-77" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> splines:</span>
-<span id="cb49-78"><a href="#cb49-78" aria-hidden="true" tabindex="-1"></a>            geo <span class="op">=</span> [<span class="st">&quot;lat&quot;</span>, <span class="st">&quot;lng&quot;</span>] <span class="op">+</span> [c <span class="cf">for</span> c <span class="kw">in</span> extra <span class="cf">if</span> c.startswith(<span class="st">&quot;rot_&quot;</span>)]</span>
-<span id="cb49-79"><a href="#cb49-79" aria-hidden="true" tabindex="-1"></a>            blocks <span class="op">+=</span> [(<span class="st">&quot;spline_geo&quot;</span>, SplineTransformer(n_knots<span class="op">=</span><span class="dv">8</span>, degree<span class="op">=</span><span class="dv">3</span>), geo),</span>
-<span id="cb49-80"><a href="#cb49-80" aria-hidden="true" tabindex="-1"></a>                       (<span class="st">&quot;spline_num&quot;</span>, make_pipeline(SimpleImputer(strategy<span class="op">=</span><span class="st">&quot;median&quot;</span>),</span>
-<span id="cb49-81"><a href="#cb49-81" aria-hidden="true" tabindex="-1"></a>                                                    FunctionTransformer(np.log1p, feature_names_out<span class="op">=</span><span class="st">&quot;one-to-one&quot;</span>),</span>
-<span id="cb49-82"><a href="#cb49-82" aria-hidden="true" tabindex="-1"></a>                                                    SplineTransformer(n_knots<span class="op">=</span><span class="dv">6</span>, degree<span class="op">=</span><span class="dv">3</span>)), SKEWED)]</span>
-<span id="cb49-83"><a href="#cb49-83" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> neighbor:</span>
-<span id="cb49-84"><a href="#cb49-84" aria-hidden="true" tabindex="-1"></a>            blocks.append((<span class="st">&quot;neighbor&quot;</span>, make_pipeline(NeighborPrice(), StandardScaler()), [<span class="st">&quot;lat&quot;</span>, <span class="st">&quot;lng&quot;</span>]))</span>
-<span id="cb49-85"><a href="#cb49-85" aria-hidden="true" tabindex="-1"></a>        blocks.append((<span class="st">&quot;cat&quot;</span>, OneHotEncoder(min_frequency<span class="op">=</span>RARE_CATEGORY_MIN, handle_unknown<span class="op">=</span><span class="st">&quot;infrequent_if_exist&quot;</span>,</span>
-<span id="cb49-86"><a href="#cb49-86" aria-hidden="true" tabindex="-1"></a>                                            sparse_output<span class="op">=</span><span class="va">False</span>), CATEGORICAL))</span>
-<span id="cb49-87"><a href="#cb49-87" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> kind <span class="op">==</span> <span class="st">&quot;tree&quot;</span>:</span>
-<span id="cb49-88"><a href="#cb49-88" aria-hidden="true" tabindex="-1"></a>        blocks <span class="op">=</span> [(<span class="st">&quot;num&quot;</span>, impute(), numeric),</span>
-<span id="cb49-89"><a href="#cb49-89" aria-hidden="true" tabindex="-1"></a>                  (<span class="st">&quot;cat&quot;</span>, OneHotEncoder(min_frequency<span class="op">=</span>RARE_CATEGORY_MIN, handle_unknown<span class="op">=</span><span class="st">&quot;infrequent_if_exist&quot;</span>,</span>
-<span id="cb49-90"><a href="#cb49-90" aria-hidden="true" tabindex="-1"></a>                                        sparse_output<span class="op">=</span><span class="va">False</span>), CATEGORICAL)]</span>
-<span id="cb49-91"><a href="#cb49-91" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> neighbor:</span>
-<span id="cb49-92"><a href="#cb49-92" aria-hidden="true" tabindex="-1"></a>            blocks.append((<span class="st">&quot;neighbor&quot;</span>, NeighborPrice(), [<span class="st">&quot;lat&quot;</span>, <span class="st">&quot;lng&quot;</span>]))</span>
-<span id="cb49-93"><a href="#cb49-93" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> kind <span class="op">==</span> <span class="st">&quot;native&quot;</span>:  <span class="co"># boosting sa sopstvenim kategorickim podelama, bez one-hot kodiranja</span></span>
-<span id="cb49-94"><a href="#cb49-94" aria-hidden="true" tabindex="-1"></a>        blocks <span class="op">=</span> [(<span class="st">&quot;num&quot;</span>, <span class="st">&quot;passthrough&quot;</span>, numeric),</span>
-<span id="cb49-95"><a href="#cb49-95" aria-hidden="true" tabindex="-1"></a>                  (<span class="st">&quot;cat&quot;</span>, OrdinalEncoder(min_frequency<span class="op">=</span>RARE_CATEGORY_MIN, handle_unknown<span class="op">=</span><span class="st">&quot;use_encoded_value&quot;</span>,</span>
-<span id="cb49-96"><a href="#cb49-96" aria-hidden="true" tabindex="-1"></a>                                         unknown_value<span class="op">=</span>np.nan), CATEGORICAL)]</span>
-<span id="cb49-97"><a href="#cb49-97" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
-<span id="cb49-98"><a href="#cb49-98" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f&quot;Nepoznata vrsta pipeline-a: </span><span class="sc">{</span>kind<span class="sc">!r}</span><span class="ss">&quot;</span>)</span>
-<span id="cb49-99"><a href="#cb49-99" aria-hidden="true" tabindex="-1"></a>    columns <span class="op">=</span> ColumnTransformer(blocks, verbose_feature_names_out<span class="op">=</span><span class="va">False</span>).set_output(transform<span class="op">=</span><span class="st">&quot;pandas&quot;</span>)</span>
-<span id="cb49-100"><a href="#cb49-100" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> make_pipeline(FunctionTransformer(add_features), columns)</span>
-<span id="cb49-101"><a href="#cb49-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-102"><a href="#cb49-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-103"><a href="#cb49-103" aria-hidden="true" tabindex="-1"></a><span class="co"># provera: svi novi atributi su konacni brojevi ili nedostajuce vrednosti koje pipeline popunjava</span></span>
-<span id="cb49-104"><a href="#cb49-104" aria-hidden="true" tabindex="-1"></a>check <span class="op">=</span> add_features(X_train)[[c <span class="cf">for</span> g <span class="kw">in</span> FEATURE_GROUPS.values() <span class="cf">for</span> c <span class="kw">in</span> g]]</span>
-<span id="cb49-105"><a href="#cb49-105" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Novi atributi: </span><span class="sc">{</span>check<span class="sc">.</span>shape[<span class="dv">1</span>]<span class="sc">}</span><span class="ss">, beskonacnih vrednosti: </span><span class="sc">{</span>np<span class="sc">.</span>isinf(check)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span>
-<span id="cb49-106"><a href="#cb49-106" aria-hidden="true" tabindex="-1"></a>check.describe().T[[<span class="st">&quot;mean&quot;</span>, <span class="st">&quot;min&quot;</span>, <span class="st">&quot;50%&quot;</span>, <span class="st">&quot;max&quot;</span>]].<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb49-36"><a href="#cb49-36" aria-hidden="true" tabindex="-1"></a><span class="co">    Modeli su obuhvaceni log transformacijom (log_target), pa transformer vec dobija log cenu.</span></span>
+<span id="cb49-37"><a href="#cb49-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-38"><a href="#cb49-38" aria-hidden="true" tabindex="-1"></a><span class="co">    Za trening deo vrednost se racuna van delova (cross-fitting): oglas nikad ne vidi svoju cenu.</span></span>
+<span id="cb49-39"><a href="#cb49-39" aria-hidden="true" tabindex="-1"></a><span class="co">    Za nove oglase koristi se model obucen na celom trening delu.&quot;&quot;&quot;</span></span>
+<span id="cb49-40"><a href="#cb49-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-41"><a href="#cb49-41" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, k<span class="op">=</span><span class="dv">20</span>):</span>
+<span id="cb49-42"><a href="#cb49-42" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.k <span class="op">=</span> k</span>
+<span id="cb49-43"><a href="#cb49-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-44"><a href="#cb49-44" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> _knn(<span class="va">self</span>):</span>
+<span id="cb49-45"><a href="#cb49-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> KNeighborsRegressor(n_neighbors<span class="op">=</span><span class="va">self</span>.k)</span>
+<span id="cb49-46"><a href="#cb49-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-47"><a href="#cb49-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">@staticmethod</span></span>
+<span id="cb49-48"><a href="#cb49-48" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> _km(X):</span>
+<span id="cb49-49"><a href="#cb49-49" aria-hidden="true" tabindex="-1"></a>        X <span class="op">=</span> np.asarray(X, dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb49-50"><a href="#cb49-50" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> np.column_stack([X[:, <span class="dv">0</span>] <span class="op">*</span> <span class="fl">111.0</span>, X[:, <span class="dv">1</span>] <span class="op">*</span> <span class="fl">111.0</span> <span class="op">*</span> np.cos(np.radians(CENTER[<span class="dv">0</span>]))])</span>
+<span id="cb49-51"><a href="#cb49-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-52"><a href="#cb49-52" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> fit(<span class="va">self</span>, X, y):</span>
+<span id="cb49-53"><a href="#cb49-53" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.knn_ <span class="op">=</span> <span class="va">self</span>._knn().fit(<span class="va">self</span>._km(X), y)</span>
+<span id="cb49-54"><a href="#cb49-54" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span></span>
+<span id="cb49-55"><a href="#cb49-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-56"><a href="#cb49-56" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> fit_transform(<span class="va">self</span>, X, y):</span>
+<span id="cb49-57"><a href="#cb49-57" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.fit(X, y)</span>
+<span id="cb49-58"><a href="#cb49-58" aria-hidden="true" tabindex="-1"></a>        inner <span class="op">=</span> KFold(n_splits<span class="op">=</span><span class="dv">5</span>, shuffle<span class="op">=</span><span class="va">True</span>, random_state<span class="op">=</span>RANDOM_STATE)</span>
+<span id="cb49-59"><a href="#cb49-59" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> cross_val_predict(<span class="va">self</span>._knn(), <span class="va">self</span>._km(X), y, cv<span class="op">=</span>inner).reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb49-60"><a href="#cb49-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-61"><a href="#cb49-61" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> transform(<span class="va">self</span>, X):</span>
+<span id="cb49-62"><a href="#cb49-62" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.knn_.predict(<span class="va">self</span>._km(X)).reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb49-63"><a href="#cb49-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-64"><a href="#cb49-64" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> get_feature_names_out(<span class="va">self</span>, input_features<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb49-65"><a href="#cb49-65" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> np.array([<span class="st">&quot;neighbor_price&quot;</span>])</span>
+<span id="cb49-66"><a href="#cb49-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-67"><a href="#cb49-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-68"><a href="#cb49-68" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> preprocessing_v2(kind, groups<span class="op">=</span>(), splines<span class="op">=</span><span class="va">False</span>, neighbor<span class="op">=</span><span class="va">False</span>, native_missing<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb49-69"><a href="#cb49-69" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Pipeline iz 5.3 uz izabrane grupe novih atributa i dodatke za linearne modele / boosting.&quot;&quot;&quot;</span></span>
+<span id="cb49-70"><a href="#cb49-70" aria-hidden="true" tabindex="-1"></a>    extra <span class="op">=</span> [c <span class="cf">for</span> g <span class="kw">in</span> groups <span class="cf">for</span> c <span class="kw">in</span> FEATURE_GROUPS[g]]</span>
+<span id="cb49-71"><a href="#cb49-71" aria-hidden="true" tabindex="-1"></a>    numeric <span class="op">=</span> NUMERIC <span class="op">+</span> extra</span>
+<span id="cb49-72"><a href="#cb49-72" aria-hidden="true" tabindex="-1"></a>    impute <span class="op">=</span> <span class="kw">lambda</span>: SimpleImputer(strategy<span class="op">=</span><span class="st">&quot;median&quot;</span>, add_indicator<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb49-73"><a href="#cb49-73" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> kind <span class="op">==</span> <span class="st">&quot;linear&quot;</span>:</span>
+<span id="cb49-74"><a href="#cb49-74" aria-hidden="true" tabindex="-1"></a>        skewed <span class="op">=</span> SKEWED <span class="op">+</span> ([<span class="st">&quot;area_per_room&quot;</span>] <span class="cf">if</span> <span class="st">&quot;area_per_room&quot;</span> <span class="kw">in</span> extra <span class="cf">else</span> [])</span>
+<span id="cb49-75"><a href="#cb49-75" aria-hidden="true" tabindex="-1"></a>        other <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> numeric <span class="cf">if</span> c <span class="kw">not</span> <span class="kw">in</span> skewed]</span>
+<span id="cb49-76"><a href="#cb49-76" aria-hidden="true" tabindex="-1"></a>        blocks <span class="op">=</span> [(<span class="st">&quot;log&quot;</span>, make_pipeline(impute(), FunctionTransformer(np.log1p, feature_names_out<span class="op">=</span><span class="st">&quot;one-to-one&quot;</span>),</span>
+<span id="cb49-77"><a href="#cb49-77" aria-hidden="true" tabindex="-1"></a>                                        StandardScaler()), skewed),</span>
+<span id="cb49-78"><a href="#cb49-78" aria-hidden="true" tabindex="-1"></a>                  (<span class="st">&quot;num&quot;</span>, make_pipeline(impute(), StandardScaler()), other)]</span>
+<span id="cb49-79"><a href="#cb49-79" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> splines:</span>
+<span id="cb49-80"><a href="#cb49-80" aria-hidden="true" tabindex="-1"></a>            geo <span class="op">=</span> [<span class="st">&quot;lat&quot;</span>, <span class="st">&quot;lng&quot;</span>] <span class="op">+</span> [c <span class="cf">for</span> c <span class="kw">in</span> extra <span class="cf">if</span> c.startswith(<span class="st">&quot;rot_&quot;</span>)]</span>
+<span id="cb49-81"><a href="#cb49-81" aria-hidden="true" tabindex="-1"></a>            blocks <span class="op">+=</span> [(<span class="st">&quot;spline_geo&quot;</span>, SplineTransformer(n_knots<span class="op">=</span><span class="dv">8</span>, degree<span class="op">=</span><span class="dv">3</span>), geo),</span>
+<span id="cb49-82"><a href="#cb49-82" aria-hidden="true" tabindex="-1"></a>                       (<span class="st">&quot;spline_num&quot;</span>, make_pipeline(SimpleImputer(strategy<span class="op">=</span><span class="st">&quot;median&quot;</span>),</span>
+<span id="cb49-83"><a href="#cb49-83" aria-hidden="true" tabindex="-1"></a>                                                    FunctionTransformer(np.log1p, feature_names_out<span class="op">=</span><span class="st">&quot;one-to-one&quot;</span>),</span>
+<span id="cb49-84"><a href="#cb49-84" aria-hidden="true" tabindex="-1"></a>                                                    SplineTransformer(n_knots<span class="op">=</span><span class="dv">6</span>, degree<span class="op">=</span><span class="dv">3</span>)), SKEWED)]</span>
+<span id="cb49-85"><a href="#cb49-85" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> neighbor:</span>
+<span id="cb49-86"><a href="#cb49-86" aria-hidden="true" tabindex="-1"></a>            blocks.append((<span class="st">&quot;neighbor&quot;</span>, make_pipeline(NeighborPrice(), StandardScaler()), [<span class="st">&quot;lat&quot;</span>, <span class="st">&quot;lng&quot;</span>]))</span>
+<span id="cb49-87"><a href="#cb49-87" aria-hidden="true" tabindex="-1"></a>        blocks.append((<span class="st">&quot;cat&quot;</span>, OneHotEncoder(min_frequency<span class="op">=</span>RARE_CATEGORY_MIN, handle_unknown<span class="op">=</span><span class="st">&quot;infrequent_if_exist&quot;</span>,</span>
+<span id="cb49-88"><a href="#cb49-88" aria-hidden="true" tabindex="-1"></a>                                            sparse_output<span class="op">=</span><span class="va">False</span>), CATEGORICAL))</span>
+<span id="cb49-89"><a href="#cb49-89" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> kind <span class="op">==</span> <span class="st">&quot;tree&quot;</span>:</span>
+<span id="cb49-90"><a href="#cb49-90" aria-hidden="true" tabindex="-1"></a>        blocks <span class="op">=</span> [(<span class="st">&quot;num&quot;</span>, impute(), numeric),</span>
+<span id="cb49-91"><a href="#cb49-91" aria-hidden="true" tabindex="-1"></a>                  (<span class="st">&quot;cat&quot;</span>, OneHotEncoder(min_frequency<span class="op">=</span>RARE_CATEGORY_MIN, handle_unknown<span class="op">=</span><span class="st">&quot;infrequent_if_exist&quot;</span>,</span>
+<span id="cb49-92"><a href="#cb49-92" aria-hidden="true" tabindex="-1"></a>                                        sparse_output<span class="op">=</span><span class="va">False</span>), CATEGORICAL)]</span>
+<span id="cb49-93"><a href="#cb49-93" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> neighbor:</span>
+<span id="cb49-94"><a href="#cb49-94" aria-hidden="true" tabindex="-1"></a>            blocks.append((<span class="st">&quot;neighbor&quot;</span>, NeighborPrice(), [<span class="st">&quot;lat&quot;</span>, <span class="st">&quot;lng&quot;</span>]))</span>
+<span id="cb49-95"><a href="#cb49-95" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> kind <span class="op">==</span> <span class="st">&quot;native&quot;</span>:  <span class="co"># boosting sa sopstvenim kategorickim podelama, bez one-hot kodiranja</span></span>
+<span id="cb49-96"><a href="#cb49-96" aria-hidden="true" tabindex="-1"></a>        <span class="co"># native_missing: boosting sam obradjuje nedostajuce vrednosti umesto zamene medijanom uz indikator</span></span>
+<span id="cb49-97"><a href="#cb49-97" aria-hidden="true" tabindex="-1"></a>        blocks <span class="op">=</span> [(<span class="st">&quot;num&quot;</span>, <span class="st">&quot;passthrough&quot;</span> <span class="cf">if</span> native_missing <span class="cf">else</span> impute(), numeric),</span>
+<span id="cb49-98"><a href="#cb49-98" aria-hidden="true" tabindex="-1"></a>                  (<span class="st">&quot;cat&quot;</span>, OrdinalEncoder(min_frequency<span class="op">=</span>RARE_CATEGORY_MIN, handle_unknown<span class="op">=</span><span class="st">&quot;use_encoded_value&quot;</span>,</span>
+<span id="cb49-99"><a href="#cb49-99" aria-hidden="true" tabindex="-1"></a>                                         unknown_value<span class="op">=</span>np.nan), CATEGORICAL)]</span>
+<span id="cb49-100"><a href="#cb49-100" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb49-101"><a href="#cb49-101" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f&quot;Nepoznata vrsta pipeline-a: </span><span class="sc">{</span>kind<span class="sc">!r}</span><span class="ss">&quot;</span>)</span>
+<span id="cb49-102"><a href="#cb49-102" aria-hidden="true" tabindex="-1"></a>    columns <span class="op">=</span> ColumnTransformer(blocks, verbose_feature_names_out<span class="op">=</span><span class="va">False</span>).set_output(transform<span class="op">=</span><span class="st">&quot;pandas&quot;</span>)</span>
+<span id="cb49-103"><a href="#cb49-103" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> make_pipeline(FunctionTransformer(add_features), columns)</span>
+<span id="cb49-104"><a href="#cb49-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-105"><a href="#cb49-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-106"><a href="#cb49-106" aria-hidden="true" tabindex="-1"></a><span class="co"># provera: svi novi atributi su konacni brojevi ili nedostajuce vrednosti koje pipeline popunjava</span></span>
+<span id="cb49-107"><a href="#cb49-107" aria-hidden="true" tabindex="-1"></a>check <span class="op">=</span> add_features(X_train)[[c <span class="cf">for</span> g <span class="kw">in</span> FEATURE_GROUPS.values() <span class="cf">for</span> c <span class="kw">in</span> g]]</span>
+<span id="cb49-108"><a href="#cb49-108" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Novi atributi: </span><span class="sc">{</span>check<span class="sc">.</span>shape[<span class="dv">1</span>]<span class="sc">}</span><span class="ss">, beskonacnih vrednosti: </span><span class="sc">{</span>np<span class="sc">.</span>isinf(check)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb49-109"><a href="#cb49-109" aria-hidden="true" tabindex="-1"></a>floors <span class="op">=</span> check[[<span class="st">&quot;low_floor&quot;</span>, <span class="st">&quot;top_floor&quot;</span>]].astype(<span class="bu">bool</span>)</span>
+<span id="cb49-110"><a href="#cb49-110" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Medijana cene po m2: nizak sprat&quot;</span>, y_train[floors[<span class="st">&quot;low_floor&quot;</span>]].median(),</span>
+<span id="cb49-111"><a href="#cb49-111" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;| poslednji sprat&quot;</span>, y_train[floors[<span class="st">&quot;top_floor&quot;</span>]].median(),</span>
+<span id="cb49-112"><a href="#cb49-112" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;| ostali&quot;</span>, y_train[<span class="op">~</span>floors.<span class="bu">any</span>(axis<span class="op">=</span><span class="dv">1</span>)].median())</span>
+<span id="cb49-113"><a href="#cb49-113" aria-hidden="true" tabindex="-1"></a>check.describe().T[[<span class="st">&quot;mean&quot;</span>, <span class="st">&quot;min&quot;</span>, <span class="st">&quot;50%&quot;</span>, <span class="st">&quot;max&quot;</span>]].<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Novi atributi: 11, beskonacnih vrednosti: 0</code></pre>
+<pre><code>Novi atributi: 11, beskonacnih vrednosti: 0
+Medijana cene po m2: nizak sprat 1600.0 | poslednji sprat 1531.0 | ostali 1640.0</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="31">
 <div>
@@ -4868,7 +4876,7 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 <td>1.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">ground_floor</th>
+<th data-quarto-table-cell-role="th">low_floor</th>
 <td>0.080942</td>
 <td>0.0</td>
 <td>0.0</td>
@@ -4943,7 +4951,7 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 </div>
 </div>
 </div>
-<div id="b08b640d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:46:58.612919Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:46:58.612785Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:47:23.997795Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:47:23.997094Z&quot;}}" data-execution_count="32">
+<div id="b08b640d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:00:49.654004Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:00:49.653858Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:01:14.589756Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:01:14.589046Z&quot;}}" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>ALL <span class="op">=</span> <span class="bu">tuple</span>(FEATURE_GROUPS)</span>
 <span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>ablation <span class="op">=</span> {}  <span class="co"># model -&gt; lista (varijanta, naziv u cv_results)</span></span>
 <span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -4985,33 +4993,34 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 <span id="cb51-39"><a href="#cb51-39" aria-hidden="true" tabindex="-1"></a>    run(family, <span class="st">&quot;+ sve tri grupe&quot;</span>, make(groups<span class="op">=</span>ALL))</span>
 <span id="cb51-40"><a href="#cb51-40" aria-hidden="true" tabindex="-1"></a>    run(family, <span class="st">&quot;+ cena okoline&quot;</span>, make(neighbor<span class="op">=</span><span class="va">True</span>))</span>
 <span id="cb51-41"><a href="#cb51-41" aria-hidden="true" tabindex="-1"></a>run(<span class="st">&quot;boosting&quot;</span>, <span class="st">&quot;kategorije bez one-hot kodiranja&quot;</span>, boosting_v2(<span class="st">&quot;native&quot;</span>))</span>
-<span id="cb51-42"><a href="#cb51-42" aria-hidden="true" tabindex="-1"></a>run(<span class="st">&quot;boosting&quot;</span>, <span class="st">&quot;kategorije bez one-hot kodiranja + sve tri grupe&quot;</span>, boosting_v2(<span class="st">&quot;native&quot;</span>, groups<span class="op">=</span>ALL))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb51-42"><a href="#cb51-42" aria-hidden="true" tabindex="-1"></a>run(<span class="st">&quot;boosting&quot;</span>, <span class="st">&quot;kategorije bez one-hot kodiranja + nedostajuce vrednosti bez zamene&quot;</span>,</span>
+<span id="cb51-43"><a href="#cb51-43" aria-hidden="true" tabindex="-1"></a>    boosting_v2(<span class="st">&quot;native&quot;</span>, native_missing<span class="op">=</span><span class="va">True</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>ridge: pipeline iz 5.3: MAE = 246.9 (SD 3.2), R2 = 0.535
 ridge: + sprat: MAE = 246.4 (SD 3.1), R2 = 0.539
 ridge: + oblik stana: MAE = 247.0 (SD 3.3), R2 = 0.535
 ridge: + splajnovi: MAE = 245.0 (SD 4.0), R2 = 0.546
 ridge: + splajnovi sa rotiranim koordinatama: MAE = 243.8 (SD 3.8), R2 = 0.549
-ridge: + cena okoline: MAE = 242.5 (SD 3.7), R2 = 0.553
+ridge: + cena okoline: MAE = 242.4 (SD 3.7), R2 = 0.553
 ridge: + sve: MAE = 241.7 (SD 3.4), R2 = 0.561
 random forest: pipeline iz 5.3: MAE = 217.3 (SD 2.5), R2 = 0.628
 random forest: + sprat: MAE = 216.8 (SD 2.5), R2 = 0.631
 random forest: + oblik stana: MAE = 217.2 (SD 3.1), R2 = 0.631
 random forest: + rotirane koordinate: MAE = 217.5 (SD 4.6), R2 = 0.631
 random forest: + sve tri grupe: MAE = 216.9 (SD 4.1), R2 = 0.633
-random forest: + cena okoline: MAE = 225.2 (SD 3.5), R2 = 0.602
+random forest: + cena okoline: MAE = 225.5 (SD 4.3), R2 = 0.602
 boosting: pipeline iz 5.3: MAE = 218.4 (SD 5.2), R2 = 0.641
 boosting: + sprat: MAE = 216.6 (SD 4.4), R2 = 0.649
 boosting: + oblik stana: MAE = 216.9 (SD 4.6), R2 = 0.643
 boosting: + rotirane koordinate: MAE = 218.8 (SD 3.8), R2 = 0.644
 boosting: + sve tri grupe: MAE = 217.2 (SD 4.3), R2 = 0.652
-boosting: + cena okoline: MAE = 221.9 (SD 4.9), R2 = 0.636
-boosting: kategorije bez one-hot kodiranja: MAE = 214.3 (SD 4.6), R2 = 0.648
-boosting: kategorije bez one-hot kodiranja + sve tri grupe: MAE = 211.7 (SD 4.6), R2 = 0.659</code></pre>
+boosting: + cena okoline: MAE = 220.3 (SD 5.7), R2 = 0.639
+boosting: kategorije bez one-hot kodiranja: MAE = 214.0 (SD 4.7), R2 = 0.651
+boosting: kategorije bez one-hot kodiranja + nedostajuce vrednosti bez zamene: MAE = 214.3 (SD 4.6), R2 = 0.648</code></pre>
 </div>
 </div>
 <p>Ispod je pregled: MAE svake varijante, promena u odnosu na pipeline iz 5.3 (negativno = bolje) i u koliko delova je varijanta bolja.</p>
-<div id="e23ece0a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:47:23.999361Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:47:23.999226Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:47:24.015984Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:47:24.015358Z&quot;}}" data-execution_count="33">
+<div id="e23ece0a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:01:14.591296Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:01:14.591149Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:01:14.607000Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:01:14.606305Z&quot;}}" data-execution_count="33">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
 <span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> family, variants <span class="kw">in</span> ablation.items():</span>
 <span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>    base <span class="op">=</span> cv_results[variants[<span class="dv">0</span>][<span class="dv">1</span>]][<span class="st">&quot;MAE po delovima&quot;</span>]</span>
@@ -5081,7 +5090,7 @@ boosting: kategorije bez one-hot kodiranja + sve tri grupe: MAE = 211.7 (SD 4.6)
 <td>-1.8</td>
 <td>-0.7</td>
 <td>4.0</td>
-<td>0.6</td>
+<td>0.5</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">+ splajnovi sa rotiranim koordinatama</th>
@@ -5089,12 +5098,12 @@ boosting: kategorije bez one-hot kodiranja + sve tri grupe: MAE = 211.7 (SD 4.6)
 <td>-3.0</td>
 <td>-1.2</td>
 <td>5.0</td>
-<td>0.8</td>
+<td>0.6</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">+ cena okoline</th>
-<td>242.5</td>
-<td>-4.4</td>
+<td>242.4</td>
+<td>-4.5</td>
 <td>-1.8</td>
 <td>5.0</td>
 <td>0.4</td>
@@ -5102,10 +5111,10 @@ boosting: kategorije bez one-hot kodiranja + sve tri grupe: MAE = 211.7 (SD 4.6)
 <tr class="odd">
 <th data-quarto-table-cell-role="th">+ sve</th>
 <td>241.7</td>
-<td>-5.1</td>
+<td>-5.2</td>
 <td>-2.1</td>
 <td>5.0</td>
-<td>0.8</td>
+<td>0.7</td>
 </tr>
 <tr class="even">
 <th rowspan="6" data-quarto-table-cell-role="th" data-valign="top">random forest</th>
@@ -5130,7 +5139,7 @@ boosting: kategorije bez one-hot kodiranja + sve tri grupe: MAE = 211.7 (SD 4.6)
 <td>-0.1</td>
 <td>-0.1</td>
 <td>3.0</td>
-<td>2.0</td>
+<td>1.9</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">+ rotirane koordinate</th>
@@ -5138,7 +5147,7 @@ boosting: kategorije bez one-hot kodiranja + sve tri grupe: MAE = 211.7 (SD 4.6)
 <td>0.2</td>
 <td>0.1</td>
 <td>3.0</td>
-<td>2.1</td>
+<td>2.0</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">+ sve tri grupe</th>
@@ -5146,15 +5155,15 @@ boosting: kategorije bez one-hot kodiranja + sve tri grupe: MAE = 211.7 (SD 4.6)
 <td>-0.4</td>
 <td>-0.2</td>
 <td>3.0</td>
-<td>2.3</td>
+<td>2.2</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">+ cena okoline</th>
-<td>225.2</td>
-<td>7.9</td>
-<td>3.6</td>
+<td>225.5</td>
+<td>8.2</td>
+<td>3.8</td>
 <td>0.0</td>
-<td>1.8</td>
+<td>1.9</td>
 </tr>
 <tr class="even">
 <th rowspan="8" data-quarto-table-cell-role="th" data-valign="top">boosting</th>
@@ -5163,7 +5172,7 @@ boosting: kategorije bez one-hot kodiranja + sve tri grupe: MAE = 211.7 (SD 4.6)
 <td>0.0</td>
 <td>0.0</td>
 <td>NaN</td>
-<td>1.3</td>
+<td>1.2</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">+ sprat</th>
@@ -5187,7 +5196,7 @@ boosting: kategorije bez one-hot kodiranja + sve tri grupe: MAE = 211.7 (SD 4.6)
 <td>0.4</td>
 <td>0.2</td>
 <td>3.0</td>
-<td>1.3</td>
+<td>1.4</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">+ sve tri grupe</th>
@@ -5199,25 +5208,25 @@ boosting: kategorije bez one-hot kodiranja + sve tri grupe: MAE = 211.7 (SD 4.6)
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">+ cena okoline</th>
-<td>221.9</td>
-<td>3.5</td>
-<td>1.6</td>
-<td>0.0</td>
-<td>1.3</td>
+<td>220.3</td>
+<td>1.9</td>
+<td>0.9</td>
+<td>2.0</td>
+<td>1.4</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">kategorije bez one-hot kodiranja</th>
-<td>214.3</td>
-<td>-4.1</td>
-<td>-1.9</td>
+<td>214.0</td>
+<td>-4.3</td>
+<td>-2.0</td>
 <td>4.0</td>
 <td>1.1</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">kategorije bez one-hot kodiranja + sve tri grupe</th>
-<td>211.7</td>
-<td>-6.6</td>
-<td>-3.0</td>
+<th data-quarto-table-cell-role="th">kategorije bez one-hot kodiranja + nedostajuce vrednosti bez zamene</th>
+<td>214.3</td>
+<td>-4.1</td>
+<td>-1.9</td>
 <td>4.0</td>
 <td>1.1</td>
 </tr>
@@ -5232,7 +5241,7 @@ boosting: kategorije bez one-hot kodiranja + sve tri grupe: MAE = 211.7 (SD 4.6)
 <li><strong>Ridge</strong> dobija najvise od splajnova sa rotiranim koordinatama i od cene okoline (bolje u svih 5 delova): oba dodatka linearnom modelu daju ono sto stabla vec imaju, nelinearan i lokalan uticaj lokacije. Atributi sprata pomazu malo (4 od 5 delova), a atributi oblika stana ne pomazu.</li>
 <li><strong><em>Random forest</em></strong> ne dobija nista: nijedna grupa ne zadovoljava pravilo (3 od 5 delova, promene ispod 1 USD po m2). Stabla vec sama kombinuju povrsinu, broj soba i sprat, a rotirane koordinate verovatno ne pomazu jer su oglasi gusto rasporedjeni, pa je i granica od “stepenica” dovoljno fina.</li>
 <li><strong>Cena okoline</strong> pogorsava oba modela zasnovana na stablima. Stabla lokaciju vec opisuju sama, a atribut izracunat van delova je na treningu verovatno sumovitiji nego na validaciji, pa se stablima vise isplati da dele po koordinatama.</li>
-<li><strong>Boosting</strong> najvise dobija od deljenja direktno po kategorijama, a manje od atributa sprata i oblika stana; rotirane koordinate ne pomazu.</li>
+<li><strong>Boosting</strong> najvise dobija od deljenja direktno po kategorijama (oko 4 USD po m2), a manje od atributa sprata i oblika stana; rotirane koordinate ne pomazu. Kada boosting sam obradjuje nedostajuce vrednosti, rezultat je malo losiji nego uz zamenu medijanom (214,3 prema 214,0), pa se zamena zadrzava.</li>
 </ul>
 <p><strong>Odluka (pipeline v2):</strong></p>
 <table class="caption-top table">
@@ -5257,12 +5266,12 @@ boosting: kategorije bez one-hot kodiranja + sve tri grupe: MAE = 211.7 (SD 4.6)
 </tr>
 <tr class="odd">
 <td>boosting</td>
-<td>kategorije bez <em>one-hot</em> kodiranja + atributi sprata + atributi oblika stana</td>
+<td>kategorije bez <em>one-hot</em> kodiranja (uz zamenu nedostajucih vrednosti medijanom) + atributi sprata + atributi oblika stana</td>
 </tr>
 </tbody>
 </table>
 <p>Kombinacija promena nije nuzno zbir pojedinacnih efekata, pa se izabrane varijante proveravaju jos jednom zajedno (sledeca celija).</p>
-<div id="5ff7c7f8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T01:47:24.017591Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T01:47:24.017447Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T01:47:25.968249Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T01:47:25.967564Z&quot;}}" data-execution_count="34">
+<div id="5ff7c7f8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-25T02:01:14.608342Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-25T02:01:14.608208Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-25T02:01:16.554934Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-25T02:01:16.554207Z&quot;}}" data-execution_count="34">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co"># pipeline v2: za svaki model zadrzavaju se promene koje zadovoljavaju pravilo odluke (tabela iznad)</span></span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>evaluate(<span class="st">&quot;ridge: v2 (sprat + splajnovi sa rotiranim koordinatama + cena okoline)&quot;</span>,</span>
 <span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>         ridge_v2(groups<span class="op">=</span>(<span class="st">&quot;sprat&quot;</span>, <span class="st">&quot;rotirane koordinate&quot;</span>), splines<span class="op">=</span><span class="va">True</span>, neighbor<span class="op">=</span><span class="va">True</span>))</span>
@@ -5283,7 +5292,7 @@ boosting: kategorije bez one-hot kodiranja + sve tri grupe: MAE = 211.7 (SD 4.6)
 <span id="cb54-18"><a href="#cb54-18" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(summary).set_index(<span class="st">&quot;model&quot;</span>).<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>ridge: v2 (sprat + splajnovi sa rotiranim koordinatama + cena okoline): MAE = 241.6 (SD 3.4), R2 = 0.562
-boosting: v2 (kategorije bez one-hot + sprat + oblik stana): MAE = 211.3 (SD 4.5), R2 = 0.662</code></pre>
+boosting: v2 (kategorije bez one-hot + sprat + oblik stana): MAE = 213.9 (SD 3.4), R2 = 0.655</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="34">
 <div>
@@ -5328,10 +5337,10 @@ boosting: v2 (kategorije bez one-hot + sprat + oblik stana): MAE = 211.3 (SD 4.5
 <tr class="odd">
 <th data-quarto-table-cell-role="th">boosting</th>
 <td>218.4</td>
-<td>211.3</td>
-<td>-3.2</td>
-<td>5.0</td>
-<td>47.8</td>
+<td>213.9</td>
+<td>-2.0</td>
+<td>4.0</td>
+<td>47.2</td>
 </tr>
 </tbody>
 </table>
@@ -5339,8 +5348,8 @@ boosting: v2 (kategorije bez one-hot + sprat + oblik stana): MAE = 211.3 (SD 4.5
 </div>
 </div>
 </div>
-<p>Zajedno, izabrane promene smanjuju gresku ridge regresije za oko 2% i boosting-a za oko 3%, oba u svih 5 delova; boosting je tako najbolji pojedinacni model (211 USD po m2, prema 217 kod <em>random forest</em>-a). Dobici su mali u odnosu na razliku izmedju linearnog modela i stabala, sto znaci da je priprema iz 5.3 vec bila dobra osnova i da veci deo preostale greske potice od informacija kojih nema u skupu (5.6).</p>
-<p>Dve napomene o pouzdanosti. Prvo, promene su birane na istim delovima na kojima su i ocenjene, pa su dobici verovatno malo precenjeni; nepristrasnu ocenu daje tek test skup. Drugo, pravilo odluke trazi doslednost po delovima, sto smanjuje rizik da se zadrzi promena koja je bolja samo slucajno. Pipeline v2 se koristi u poredjenju vise algoritama i u podesavanju hiperparametara.</p>
+<p>Zajedno, izabrane promene smanjuju gresku ridge regresije i boosting-a za oko 2%, u svih 5, odnosno 4 od 5 delova; boosting je tako najbolji pojedinacni model (214 USD po m2, prema 217 kod <em>random forest</em>-a). Dobici su mali u odnosu na razliku izmedju linearnog modela i stabala, pa je priprema iz 5.3 vec bila dobra osnova. Deo preostale greske moze poticati od informacija kojih nema u skupu (5.6).</p>
+<p>Dve napomene o pouzdanosti. Prvo, promene su birane na istim delovima na kojima su i ocenjene, pa prikazani dobici mogu biti precenjeni; zavrsna procena dobija se na izdvojenom test skupu. Drugo, pravilo odluke trazi doslednost po delovima, sto smanjuje rizik da se zadrzi promena koja je bolja samo slucajno. Pipeline v2 se koristi u poredjenju vise algoritama i u podesavanju hiperparametara.</p>
 </section>
 </section>
 <section id="literatura" class="level2">
@@ -5353,7 +5362,7 @@ boosting: v2 (kategorije bez one-hot + sprat + oblik stana): MAE = 211.3 (SD 4.5
 <li><strong>[Brownlee 2018]</strong> Brownlee, J. (2018). <em>Statistical Methods for Machine Learning: Discover How to Transform Data into Knowledge with Python</em>. Machine Learning Mastery. (Korisceno izdanje v1.4, 2019.)</li>
 <li><strong>[Galli 2020]</strong> Galli, S. (2020). <em>Python Feature Engineering Cookbook: Over 70 recipes for creating, engineering, and transforming features to build machine learning models</em> (1. izdanje). Packt Publishing.</li>
 <li><strong>[James et al. 2023]</strong> James, G., Witten, D., Hastie, T., Tibshirani, R., i Taylor, J. (2023). <em>An Introduction to Statistical Learning: with Applications in Python</em>. Springer.</li>
-<li><strong>[scikit-learn]</strong> Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python. <em>Journal of Machine Learning Research</em>, 12, 2825-2830. Korisnicki vodic (verzija 1.9): <a href="https://scikit-learn.org/stable/modules/ensemble.html#histogram-based-gradient-boosting">“Histogram-Based Gradient Boosting”</a>, <a href="https://scikit-learn.org/stable/modules/ensemble.html#stacked-generalization">“Stacked generalization”</a>, <a href="https://scikit-learn.org/stable/modules/model_evaluation.html#mean-absolute-percentage-error">“Mean absolute percentage error”</a>, <a href="https://scikit-learn.org/stable/modules/preprocessing.html#target-encoder">“Target Encoder”</a>, <a href="https://scikit-learn.org/stable/modules/ensemble.html#categorical-features-support">“Categorical Features Support”</a>.</li>
+<li><strong>[scikit-learn]</strong> Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python. <em>Journal of Machine Learning Research</em>, 12, 2825-2830. Korisnicki vodic (verzija 1.9): <a href="https://scikit-learn.org/stable/modules/ensemble.html#histogram-based-gradient-boosting">“Histogram-Based Gradient Boosting”</a>, <a href="https://scikit-learn.org/stable/modules/ensemble.html#stacked-generalization">“Stacked generalization”</a>, <a href="https://scikit-learn.org/stable/modules/model_evaluation.html#mean-absolute-percentage-error">“Mean absolute percentage error”</a>, <a href="https://scikit-learn.org/stable/modules/preprocessing.html#target-encoder">“Target Encoder”</a>, <a href="https://scikit-learn.org/stable/modules/ensemble.html#categorical-features-support">“Categorical Features Support”</a>, <a href="https://scikit-learn.org/stable/modules/ensemble.html#missing-values-support">“Missing values support”</a>.</li>
 <li><strong>[Wolpert 1992]</strong> Wolpert, D. H. (1992). Stacked generalization. <em>Neural Networks</em>, 5(2), 241-259.</li>
 </ul>
 </section>

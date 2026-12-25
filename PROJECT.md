@@ -18,7 +18,7 @@
 
 - Deliverable: Reproducible Jupyter notebook in this GitHub repository; submit its link in the course forum
 - Problem type: Regression
-- Baseline: median of the training target (`DummyRegressor`), CV MAE 400 USD/m²
+- Baseline: median of the training target (`DummyRegressor`), CV MAE 405 USD/m²
 - Primary metric: MAE in USD/m²; 5-fold CV on the training set, stratified by target deciles, fixed in `CV_SPLITS`
 - Required comparisons: Screen several algorithms, then carry at least two best individual models with different algorithms forward; at least one boosting model; one stacking ensemble
 - Validation: Same training-validation splits and primary metric; tune selected models; keep learned preprocessing and reduction inside pipelines
@@ -33,8 +33,8 @@
 - [x] Formal problem definition (target, unit, use, features available at prediction time) — notebook section 1
 - [x] Initial EDA on the training set and preprocessing plan — notebook sections 2–4 (test split, EDA, plan)
 - [x] Evaluation design and leakage checks recorded — notebook sections 1, 2 and 5.1–5.2
-- [ ] Professor task 4 (models and metric) — metric, baseline, ridge, random forest, gradient boosting, stacking done (5.1–5.7); algorithm screening and more ensembles missing
-- [ ] Professor task 5 (validation and tuning) — shared splits, pipeline and out-of-fold stacking done; tuning before/after missing
+- [ ] Professor task 4 (models and metric) — metric, baseline, ridge, random forest, gradient boosting and feature ablation done (5.1–5.7); algorithm screening (5.8), choice of two individual models (5.9) and ensembles including stacking (5.10) missing
+- [ ] Professor task 5 (validation and tuning) — shared splits and pipelines done; out-of-fold stacking (5.10) and tuning before/after missing
 - [ ] Professor task 6 (dimensionality reduction) — not started
 - [ ] Professor task 7 (final test comparison with 95% CI) — not started
 - [ ] Professor task 8 (interpretation, residuals, discussion) — not started
@@ -43,12 +43,12 @@
 
 ## Current state and next step
 
-Notebook sections 1–5.8 are done: problem definition, deduplication (including repeated listings of the same flat) and the split, EDA, preprocessing plan, modelling with default hyperparameters, and a feature ablation. Cross-validated MAE (USD/m², 5 folds on 3,101 training listings): baseline 405, ridge 247 with log target, random forest 217, gradient boosting 218, stacking of all three 214. With pipeline v2 (5.8: floor features, splines with rotated coordinates and a cross-fitted neighbor price for linear models; native categorical splits plus floor and shape features for boosting), ridge drops to 242 and boosting to 211; random forest is unchanged.
+Notebook sections 1–5.7 are done: problem definition, deduplication (including repeated listings of the same flat) and the split, EDA, preprocessing plan, modelling with default hyperparameters, and a feature ablation. Cross-validated MAE (USD/m², 5 folds on 3,101 training listings): baseline 405, ridge 247 with log target, random forest 217, gradient boosting 218. With pipeline v2 (5.7: floor features, splines with rotated coordinates and a cross-fitted neighbor price for linear models; native categorical splits plus floor and shape features for boosting), ridge drops to 242 and boosting to 214; random forest is unchanged.
 
 Remaining plan (each step is reviewed and committed separately):
 
 2. ~~**Validation fix:**~~ (done) listings matching on seven core fields (`lat, lng, floor, area, rooms, bedrooms, total_floors`) are very likely the same flat posted again (318 groups, 709 listings; 58% with identical price). Deduplicate on this key, keeping the lowest `listing_id` (never chosen by price), report removals, check that no key crosses the split, then make a fresh split with the same seed and decile stratification and rerun everything. Location-grouped CV only as a sensitivity analysis.
-3. ~~**Pipeline v2 and feature ablation:**~~ (done, notebook 5.8) floor features, area per room, rooms minus bedrooms, balcony share, rotated coordinates; splines for linear models; native categorical handling for boosting.
+3. ~~**Pipeline v2 and feature ablation:**~~ (done, notebook 5.7) floor features, area per room, rooms minus bedrooms, balcony share, rotated coordinates; splines for linear models; native categorical handling for boosting.
 4. **Screening:** individual algorithms (linear regression, ridge, lasso, Huber, k-NN, SVR, decision tree, spline ridge; random forest and Extra Trees shown with a note that they are internally ensembles) and ensembles (gradient boosting, simple averaging, stacking variants). Choose at least two non-ensemble individual models with justification (professor task 4).
 5. **Tuning** on the same folds, results before and after (task 5).
 6. **Dimensionality reduction** with and without, for at least one algorithm (task 6); then freeze two finalists.
