@@ -43,17 +43,17 @@
 
 ## Current state and next step
 
-Notebook sections 1–5.7 are done: problem definition, split, EDA, preprocessing plan, and modelling with default hyperparameters. Cross-validated MAE (USD/m²): baseline 400, ridge 251 (243 with log target), random forest 205 (203 log), gradient boosting 211 (209 log), stacking of all three 203 (about 20 times slower; same mean as the best single model, better in 2 of 5 folds).
+Notebook sections 1–5.7 are done: problem definition, split, EDA, preprocessing plan, and modelling with default hyperparameters. The theory passages are shortened, factual corrections from an independent review are applied, and evaluation keeps out-of-fold predictions. Cross-validated MAE (USD/m²) on the current split: baseline 400, ridge 251 (243 with log target), random forest 205 (203 log), gradient boosting 211 (209 log), stacking of all three 203 (about 10 times slower; same mean as the best single model, better in 2 of 5 folds). These numbers will change after step 2.
 
-Agreed plan for the remaining work:
+Remaining plan (each step is reviewed and committed separately):
 
-1. **Algorithm screening** (professor task 4): keep the current models and add more on the same splits (e.g. linear regression, lasso, k-NN, decision tree, SVR, Extra Trees), plus more ensembles (e.g. simple averaging/voting, stacking variants), and discuss them.
-2. **Pipeline review** before choosing models: check what could have been done better (candidates: floor features, rotated coordinates, neighborhood target encoding, neighbor-price feature).
-3. **Choose at least two individual models** from the screening, with a short justification.
-4. **Tuning** on the same `CV_SPLITS`, results before and after (task 5).
-5. **Dimensionality reduction** with and without, for at least one algorithm (task 6).
-6. **Final test comparison** of two models chosen before using the test set, with a 95% CI for the MAE difference (task 7).
-7. **Interpretation, residual analysis and discussion** (task 8), then a final run of all cells and the forum submission.
+2. **Validation fix:** listings matching on seven core fields (`lat, lng, floor, area, rooms, bedrooms, total_floors`) are very likely the same flat posted again (318 groups, 709 listings; 58% with identical price). Deduplicate on this key, keeping the lowest `listing_id` (never chosen by price), report removals, check that no key crosses the split, then make a fresh split with the same seed and decile stratification and rerun everything. Location-grouped CV only as a sensitivity analysis.
+3. **Pipeline v2 and feature ablation:** floor features, area per room, rooms minus bedrooms, balcony share, rotated coordinates; splines for linear models; native categorical handling for boosting.
+4. **Screening:** individual algorithms (linear regression, ridge, lasso, Huber, k-NN, SVR, decision tree, spline ridge; random forest and Extra Trees shown with a note that they are internally ensembles) and ensembles (gradient boosting, simple averaging, stacking variants). Choose at least two non-ensemble individual models with justification (professor task 4).
+5. **Tuning** on the same folds, results before and after (task 5).
+6. **Dimensionality reduction** with and without, for at least one algorithm (task 6); then freeze two finalists.
+7. **Final test comparison** of the two finalists with a 95% CI for the MAE difference (task 7).
+8. **Interpretation, residual analysis and discussion** (task 8), a task-to-section map at the top of the notebook, a final run of all cells, and the forum submission.
 
 ## Submission evidence
 
