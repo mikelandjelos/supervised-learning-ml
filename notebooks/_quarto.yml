@@ -1,0 +1,15 @@
+# Quarto HTML options for the rendered notebook (see ../render.sh)
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    toc: true
+    toc-depth: 3
+    toc-location: left
+    code-overflow: wrap
+    grid:
+      sidebar-width: 280px
+      body-width: 1100px
+      margin-width: 150px
+    css: notebook.css

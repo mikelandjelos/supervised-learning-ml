@@ -1,0 +1,6 @@
+/* wrap long code lines instead of scrolling horizontally (code-overflow: wrap does not reach ipynb cells) */
+div.sourceCode pre.sourceCode,
+div.sourceCode pre.sourceCode code {
+  white-space: pre-wrap;
+  overflow-x: visible;
+}
