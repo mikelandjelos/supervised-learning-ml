@@ -33,8 +33,8 @@
 - [x] Formal problem definition (target, unit, use, features available at prediction time) — notebook section 1
 - [x] Initial EDA on the training set and preprocessing plan — notebook sections 2–4 (test split, EDA, plan)
 - [x] Evaluation design and leakage checks recorded — notebook sections 1, 2 and 5.1–5.2
-- [ ] Professor task 4 (models and metric) — metric, baseline, ridge, random forest, gradient boosting and feature ablation done (5.1–5.7); algorithm screening (5.8), choice of two individual models (5.9) and ensembles including stacking (5.10) missing
-- [ ] Professor task 5 (validation and tuning) — shared splits and pipelines done; out-of-fold stacking (5.10) and tuning before/after missing
+- [x] Professor task 4 (models and metric) — metric, baseline, feature ablation, algorithm screening, choice of SVR and ridge v2 plus Extra Trees and boosting, ensembles including stacking with justified base models and meta-models (5.1–5.10)
+- [ ] Professor task 5 (validation and tuning) — shared splits, pipelines and out-of-fold stacking done (5.2–5.10); tuning before/after missing
 - [ ] Professor task 6 (dimensionality reduction) — not started
 - [ ] Professor task 7 (final test comparison with 95% CI) — not started
 - [ ] Professor task 8 (interpretation, residuals, discussion) — not started
@@ -43,13 +43,13 @@
 
 ## Current state and next step
 
-Notebook sections 1–5.7 are done: problem definition, deduplication (including repeated listings of the same flat) and the split, EDA, preprocessing plan, modelling with default hyperparameters, and a feature ablation. Cross-validated MAE (USD/m², 5 folds on 3,101 training listings): baseline 405, ridge 247 with log target, random forest 217, gradient boosting 218. With pipeline v2 (5.7: floor features, splines with rotated coordinates and a cross-fitted neighbor price for linear models; native categorical splits, floor and shape features and native missing-value handling for boosting), ridge drops to 242, boosting to 211 and random forest (floor and shape features) to 216.
+Notebook sections 1–5.10 are done: problem definition, deduplication (including repeated listings of the same flat) and the split, EDA, preprocessing plan, modelling with default hyperparameters, a feature ablation (pipeline v2), a screening of individual algorithms, the choice of models, and ensembles. Cross-validated MAE (USD/m², 5 folds on 3,101 training listings, default hyperparameters): baseline 405; chosen models SVR 238 and ridge v2 242 (individual, different algorithms), Extra Trees 213 and boosting v2 211 (ensembles). Ensembles built from complementary models: the simple average of Extra Trees and boosting is best (205, better than boosting in 5 of 5 folds); stacking of all four 208, with three linear meta-models giving nearly identical weights and a non-linear meta-model worse.
 
 Remaining plan (each step is reviewed and committed separately):
 
 2. ~~**Validation fix:**~~ (done) listings matching on seven core fields (`lat, lng, floor, area, rooms, bedrooms, total_floors`) are very likely the same flat posted again (318 groups, 709 listings; 58% with identical price). Deduplicate on this key, keeping the lowest `listing_id` (never chosen by price), report removals, check that no key crosses the split, then make a fresh split with the same seed and decile stratification and rerun everything. Location-grouped CV only as a sensitivity analysis.
 3. ~~**Pipeline v2 and feature ablation:**~~ (done, notebook 5.7) floor features, area per room, rooms minus bedrooms, balcony share, rotated coordinates; splines for linear models; native categorical handling for boosting.
-4. **Screening:** individual algorithms (linear regression, ridge, lasso, Huber, k-NN, SVR, decision tree, spline ridge; random forest and Extra Trees shown with a note that they are internally ensembles) and ensembles (gradient boosting, simple averaging, stacking variants). Choose at least two non-ensemble individual models with justification (professor task 4).
+4. ~~**Screening:**~~ (done, notebook 5.8–5.10) individual algorithms (linear regression, ridge, lasso, Huber, k-NN, SVR, decision tree, spline ridge; random forest and Extra Trees shown with a note that they are internally ensembles) and ensembles (gradient boosting, simple averaging, stacking variants). Choose at least two non-ensemble individual models with justification (professor task 4).
 5. **Tuning** on the same folds, results before and after (task 5).
 6. **Dimensionality reduction** with and without, for at least one algorithm (task 6); then freeze two finalists.
 7. **Final test comparison** of the two finalists with a 95% CI for the MAE difference (task 7).
