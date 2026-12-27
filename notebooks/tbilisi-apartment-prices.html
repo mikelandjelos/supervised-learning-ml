@@ -7133,7 +7133,7 @@ color: #f1f1f1;
 <li><strong>Linearni modeli su gotovo kopije jedan drugog</strong> (korelacija gresaka 0,94 do 1,00): ansamblu donose jednu, a ne pet razlicitih informacija.</li>
 <li><strong>Najmanje korelisane greske imaju najslabiji modeli:</strong> <em>decision tree</em> (0,52 do 0,70 sa ostalima) i kNN (0,52 do 0,85; najniza vrednost je sa <em>decision tree</em>). Ali oni su i najmanje tacni (MAE oko 297, prema 211 kod boosting-a) i grese manje od boosting-a na samo 40%, odnosno 34% oglasa.</li>
 <li>Medju jakim modelima ni jedan nije bolji na velikoj vecini oglasa: <em>extra trees</em> gresi manje od boosting-a na 53% oglasa, a SVR i ridge v2 na oko 42%.</li>
-<li>Pored korelacije, vazan je i nacin rada: <em>extra trees</em> usrednjava nezavisno izgradjena stabla i prvenstveno smanjuje varijansu, a boosting gradi stabla jedno za drugim i prvenstveno smanjuje pristrasnost <strong><em>[James et al. 2023, odelj. 8.2.5, str. 353-354]</em></strong>, pa se i oni, iako im greske jako koreliraju, dopunjuju po mehanizmu.</li>
+<li>Pored korelacije, vazan je i nacin rada: <em>extra trees</em> usrednjava nezavisno izgradjena stabla i prvenstveno smanjuje varijansu, a boosting gradi stabla jedno za drugim i prvenstveno smanjuje pristrasnost <strong><em>[James et al. 2023, odelj. 8.2.5, str. 353-354]</em></strong>, pa se i oni, iako im greske jako korelisu, dopunjuju po mehanizmu.</li>
 </ul>
 <p>Pitanje je dakle koliku tezinu dati kom modelu. Proveravaju se tri pristupa, od najjednostavnijeg do onog koji tezine sam bira medju svih 11 modela.</p>
 <p><strong>Prosek predvidjanja</strong> (<code>VotingRegressor</code>), bez ucenja tezina:</p>
