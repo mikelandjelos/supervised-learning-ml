@@ -8952,9 +8952,9 @@ prosek: extra trees (12) + boosting (12): MAE = 200.2 (SD 3.0), R2 = 0.669</code
 <p>Dva modela za zavrsno poredjenje biraju se samo na osnovu unakrsne validacije, pre koriscenja test skupa. Oba se zatim obucavaju na celom trening skupu i ocenjuju na istim test oglasima, uz 95% interval poverenja za razliku u MAE. Pre test skupa za oba modela se radi i ugnjezdena unakrsna validacija, koja meri koliko su procene iz 5.10 i 6 optimisticne.</p>
 <section id="izbor-dva-modela" class="level3">
 <h3 class="anchored" data-anchor-id="izbor-dva-modela">7.1 Izbor dva modela</h3>
-<p>Biraju se najbolji pojedinacni model i najbolji ansambl po unakrsnoj validaciji (5.11 i 6.3):</p>
+<p>Biraju se jedan pojedinacni model i najbolji ansambl po unakrsnoj validaciji (5.11 i 6.3):</p>
 <ul>
-<li><strong>podeseni boosting</strong> (MAE 206,9), najbolji pojedinacni model. Boosting sa 16 atributa (6.2) ima MAE 205,5, ali je bolji samo u 2 od 5 delova, pa se bira boosting sa svim atributima, bez <em>feature selection</em>-a;</li>
+<li><strong>podeseni boosting</strong> (MAE 206,9) kao pojedinacni model. Boosting sa 16 atributa (6.2) ima MAE 205,5, ali je bolji samo u 2 od 5 delova, pa se bira boosting sa svim atributima, bez <em>feature selection</em>-a;</li>
 <li><strong>prosek <em>extra trees</em> i boosting-a, svaki sa 12 atributa</strong> (200,2). Varijanta sa 16 atributa za boosting ima MAE manji za samo 0,4 USD po m2, a trazi 17 umesto 14 atributa, pa se bira jednostavnija varijanta.</li>
 </ul>
 </section>
@@ -8963,7 +8963,7 @@ prosek: extra trees (12) + boosting (12): MAE = 200.2 (SD 3.0), R2 = 0.669</code
 <p>Hiperparametri (5.10) i broj atributa (6.2 i 6.3) birani su na istim <code>CV_SPLITS</code> na kojima se modeli ocenjuju. Ugnjezdena unakrsna validacija ponavlja ceo izbor unutar trening dela svake od 5 spoljnih podela, sa 5 unutrasnjih delova (<code>INNER_CV</code>), a spoljni validacioni deo koristi samo za ocenu <strong><em>[Albon 2018, recept 12.7, str. 220-221]</em></strong>:</p>
 <ul>
 <li><strong>boosting:</strong> ista pretraga hiperparametara kao u 5.10;</li>
-<li><strong>prosek:</strong> ista pretraga za oba clana, a zatim, sa izabranim hiperparametrima, broj atributa za svaki clan medju vrednostima iz 6.2 (5, 8, 12, 16 ili 21). Bira se najmanji broj atributa ciji je unutrasnji MAE najvise 1 USD po m2 losiji od najboljeg. Primenjeno na rezultate iz 6.2, ovo pravilo daje 12 atributa za oba clana, kao izbor u 6.3 (ispis ispod). Isti postupak na celom trening skupu (pretraga iz 5.10, zatim broj atributa iz 6.2 po ovom pravilu) daje tacno model koji se ocenjuje na test skupu, pa ugnjezdena CV ocenjuje postupak kojim je taj model dobijen. Razlikuje se samo raspored oglasa po delovima.</li>
+<li><strong>prosek:</strong> ista pretraga za oba clana, a zatim, sa izabranim hiperparametrima, broj atributa za svaki clan medju vrednostima iz 6.2 (5, 8, 12, 16 ili 21). Bira se najmanji broj atributa ciji je unutrasnji MAE najvise 1 USD po m2 losiji od najboljeg. Primenjeno na rezultate iz 6.2, ovo pravilo daje 12 atributa za oba clana, kao izbor u 6.3 (ispis ispod). Model koji se ocenjuje na test skupu dobijen je istim postupkom na celom trening skupu (pretraga iz 5.10, zatim broj atributa iz 6.2 po ovom pravilu), ali sa drugim rasporedom oglasa po delovima (stratifikovani <code>CV_SPLITS</code> umesto <code>INNER_CV</code>). Ugnjezdena CV zato ocenjuje postupak kojim je model dobijen, a ne bas taj model.</li>
 </ul>
 <p>Da bi se dobitak od <em>feature selection</em>-a izmerio bez optimizma izbora, istom ugnjezdenom unakrsnom validacijom ocenjuje se i prosek oba clana sa svim atributima (samo pretraga hiperparametara).</p>
 <p>Izbor moze ispasti drugaciji u svakoj spoljnoj podeli, pa se ocenjuje ceo postupak izbora, a ne jedna konfiguracija.</p>
@@ -9208,9 +9208,9 @@ Ugnjezdena CV: feature selection smanjuje MAE proseka za 2.9 USD po m2 (u 5 od 5
 </div>
 <p><strong>Zapazanja:</strong></p>
 <ul>
-<li><strong>Ugnjezdena procena je losija za oko 2 do 3 USD po m2:</strong> boosting 209,5 umesto 206,9, a prosek 202,1 umesto 200,2. Za oba postupka toliko je izbor na istim delovima ulepsavao rezultat; kod SVR (5.10) razlika je bila oko 1 USD po m2.</li>
+<li><strong>Ugnjezdena procena je losija za oko 2 do 3 USD po m2:</strong> boosting 209,5 umesto 206,9, a prosek 202,1 umesto 200,2. Priblizno toliko je izbor na istim delovima ulepsavao rezultat; kod SVR (5.10) razlika je bila oko 1 USD po m2.</li>
 <li><strong>Prednost proseka ostaje:</strong> prosek je bolji od boosting-a za 7,4 USD po m2, u svih 5 spoljnih podela (za 5,0 do 9,0).</li>
-<li><strong><em>Feature selection</em> i dalje pomaze:</strong> u ugnjezdenoj CV prosek sa <em>feature selection</em>-om (202,1) bolji je od proseka sa svim atributima (205,1) za 2,9 USD po m2, u svih 5 spoljnih podela (za 0,3 do 4,9). Dobitak iz 6.3 (2,7) zato nije posledica izbora broja atributa na istim delovima.</li>
+<li><strong><em>Feature selection</em> i dalje pomaze:</strong> u ugnjezdenoj CV prosek sa <em>feature selection</em>-om (202,1) bolji je od proseka sa svim atributima (205,1) za 2,9 USD po m2, u svih 5 spoljnih podela (za 0,3 do 4,9). Dobitak od <em>feature selection</em>-a zato ostaje i kada se broj atributa bira samo unutar trening dela, i slicne je velicine kao u 6.3 (2,7), iako ta procena iz 6.3 sama po sebi nije nepristrasna.</li>
 <li><strong>Izbor nije isti u svim podelama:</strong> <em>extra trees</em> dobija 12 atributa u 4 od 5 podela (8 u jednoj), a boosting 16 u 4 od 5 (21 u jednoj), dok na celom trening skupu pravilo daje 12 za oba. Kod boosting-a su razlike izmedju 12, 16 i 21 atributa male (6.2), pa pravilo lako izabere drugu vrednost. Izabrana brzina ucenja boosting-a takodje varira (0,011 do 0,084), sto se slaze sa ravnim optimumom iz 5.10. Ugnjezdena procena se zato odnosi na postupak izbora, a ne na jednu konfiguraciju.</li>
 </ul>
 </section>
