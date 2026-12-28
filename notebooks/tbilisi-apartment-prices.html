@@ -2590,8 +2590,8 @@ box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
   <li><a href="#redukcija-dimenzionalnosti" id="toc-redukcija-dimenzionalnosti" class="nav-link" data-scroll-target="#redukcija-dimenzionalnosti">6. Redukcija dimenzionalnosti</a>
   <ul class="collapse">
   <li><a href="#analiza-glavnih-komponenti-pca" id="toc-analiza-glavnih-komponenti-pca" class="nav-link" data-scroll-target="#analiza-glavnih-komponenti-pca">6.1 Analiza glavnih komponenti (PCA)</a></li>
-  <li><a href="#izbor-atributa-po-permutacionoj-vaznosti" id="toc-izbor-atributa-po-permutacionoj-vaznosti" class="nav-link" data-scroll-target="#izbor-atributa-po-permutacionoj-vaznosti">6.2 Izbor atributa po permutacionoj vaznosti</a></li>
-  <li><a href="#da-li-je-redukcija-opravdana" id="toc-da-li-je-redukcija-opravdana" class="nav-link" data-scroll-target="#da-li-je-redukcija-opravdana">6.3 Da li je redukcija opravdana?</a></li>
+  <li><a href="#feature-selection-po-permutacionoj-vaznosti" id="toc-feature-selection-po-permutacionoj-vaznosti" class="nav-link" data-scroll-target="#feature-selection-po-permutacionoj-vaznosti">6.2 Feature selection po permutacionoj vaznosti</a></li>
+  <li><a href="#da-li-je-redukcija-adekvatna" id="toc-da-li-je-redukcija-adekvatna" class="nav-link" data-scroll-target="#da-li-je-redukcija-adekvatna">6.3 Da li je redukcija adekvatna?</a></li>
   </ul></li>
   <li><a href="#literatura" id="toc-literatura" class="nav-link" data-scroll-target="#literatura">Literatura</a></li>
   </ul>
@@ -4326,7 +4326,7 @@ Naselja sa manje od 10 oglasa: 19 (ukupno 72 oglasa)</code></pre>
 </div>
 </div>
 <p>Atributi se grupisu u dve medjusobno jako povezane grupe: - <strong>velicina stana:</strong> <code>area</code>, <code>rooms_n</code> i <code>bedrooms_n</code> (korelacije 0,81 do 0,94) nose skoro istu informaciju; - <strong>lokacija i okruzenje:</strong> udaljenost od centra je jako povezana sa geografskom sirinom (0,81) i sa brojem kafica, a broj kafica i prodavnica i udaljenost od metroa opisuju istu “gustinu” grada.</p>
-<p>Kada su dva atributa jako korelisana, informacija koju nose je slicna i verovatno je suvisno zadrzati oba <strong><em>[Albon 2018, recept 10.3, str. 172-174]</em></strong>. Ova redundantnost je zato dobar osnov za ispitivanje <strong>redukcije dimenzionalnosti</strong>: selekcijom atributa <strong><em>[Albon 2018, pogl. 10, str. 169-178]</em></strong> ili izdvajanjem atributa analizom glavnih komponenti (PCA), koja vise povezanih atributa zamenjuje manjim brojem nekorelisanih komponenti koje cuvaju najveci deo varijanse <strong><em>[Albon 2018, recept 9.1, str. 158-160; Galli 2020, pogl. 9, recept “Carrying out PCA”, str. 279]</em></strong>.</p>
+<p>Kada su dva atributa jako korelisana, informacija koju nose je slicna i verovatno je suvisno zadrzati oba <strong><em>[Albon 2018, recept 10.3, str. 172-174]</em></strong>. Ova redundantnost je zato dobar osnov za ispitivanje <strong>redukcije dimenzionalnosti</strong>: metodom <em>feature selection</em> <strong><em>[Albon 2018, pogl. 10, str. 169-178]</em></strong> ili izdvajanjem atributa analizom glavnih komponenti (PCA), koja vise povezanih atributa zamenjuje manjim brojem nekorelisanih komponenti koje cuvaju najveci deo varijanse <strong><em>[Albon 2018, recept 9.1, str. 158-160; Galli 2020, pogl. 9, recept “Carrying out PCA”, str. 279]</em></strong>.</p>
 </section>
 <section id="rezime-zapazanja" class="level3">
 <h3 class="anchored" data-anchor-id="rezime-zapazanja">3.6 Rezime zapazanja</h3>
@@ -4494,7 +4494,7 @@ Naselja sa manje od 10 oglasa: 19 (ukupno 72 oglasa)</code></pre>
 <tr class="odd">
 <td>Redukcija dimenzionalnosti</td>
 <td>atributi okruzenja / svi</td>
-<td>PCA ili selekcija atributa, poredjenje sa i bez redukcije</td>
+<td>PCA ili <em>feature selection</em>, poredjenje sa i bez redukcije</td>
 <td>da</td>
 <td>dve grupe jako povezanih atributa (3.5)</td>
 <td><strong><em>Albon, pogl. 9-10; Galli, pogl. 9 (str. 279)</em></strong></td>
@@ -8304,7 +8304,7 @@ stacking: svih 11, nenegativne tezine (podeseni modeli): MAE = 205.4 (SD 2.0), R
 </section>
 <section id="redukcija-dimenzionalnosti" class="level2">
 <h2 class="anchored" data-anchor-id="redukcija-dimenzionalnosti">6. Redukcija dimenzionalnosti</h2>
-<p>Proveravaju se dva pristupa <strong><em>[Albon 2018, pogl. 10, str. 169]</em></strong>: <strong>izdvajanje novih atributa</strong> (<em>feature extraction</em>), ovde analiza glavnih komponenti (PCA), i <strong>izbor atributa</strong> (<em>feature selection</em>), ovde po permutacionoj vaznosti. Oba postupka su deo <code>Pipeline</code>-a, pa se uce samo na trening delu svake podele, a modeli se ocenjuju na istim <code>CV_SPLITS</code> i istom metrikom kao u odeljku 5. Redukcija se primenjuje na cetiri podesena modela iz 5.10, sa vec izabranim hiperparametrima, pa se porede isti modeli sa i bez redukcije.</p>
+<p>Proveravaju se dva pristupa <strong><em>[Albon 2018, pogl. 10, str. 169]</em></strong>: <strong><em>feature extraction</em></strong> (izdvajanje novih atributa), ovde analiza glavnih komponenti (PCA), i <strong><em>feature selection</em></strong> (izbor podskupa postojecih atributa), ovde po permutacionoj vaznosti. Oba postupka su deo <code>Pipeline</code>-a, pa se uce samo na trening delu svake podele, a modeli se ocenjuju na istim <code>CV_SPLITS</code> i istom metrikom kao u odeljku 5. Redukcija se primenjuje na cetiri podesena modela iz 5.10, sa vec izabranim hiperparametrima, pa se porede isti modeli sa i bez redukcije.</p>
 <section id="analiza-glavnih-komponenti-pca" class="level3">
 <h3 class="anchored" data-anchor-id="analiza-glavnih-komponenti-pca">6.1 Analiza glavnih komponenti (PCA)</h3>
 <p>PCA zamenjuje kolone manjim brojem linearnih kombinacija (glavnih komponenti) koje zadrzavaju najveci deo varijanse. Broj komponenti je najmanji broj koji zadrzava 90%, 95% ili 99% varijanse; 95% i 99% su uobicajeni izbori <strong><em>[Albon 2018, recept 9.1, str. 158-159]</em></strong>.</p>
@@ -8530,8 +8530,8 @@ ukljucuju i indikatore nedostajucih vrednosti, pa ih je vise nego kolona bez PCA
 <li><strong>Interpretabilnost je losija:</strong> svaka komponenta je linearna kombinacija svih numerickih kolona, pa model vise ne zavisi od malog broja originalnih atributa i uticaj pojedinacnog atributa (npr. povrsine) ne vidi se direktno <strong><em>[James et al. 2023, odelj. 6.3.1, str. 259-260]</em></strong>.</li>
 </ul>
 </section>
-<section id="izbor-atributa-po-permutacionoj-vaznosti" class="level3">
-<h3 class="anchored" data-anchor-id="izbor-atributa-po-permutacionoj-vaznosti">6.2 Izbor atributa po permutacionoj vaznosti</h3>
+<section id="feature-selection-po-permutacionoj-vaznosti" class="level3">
+<h3 class="anchored" data-anchor-id="feature-selection-po-permutacionoj-vaznosti">6.2 Feature selection po permutacionoj vaznosti</h3>
 <p>Bira se medju 21 ulaznim atributom (odeljak 1), a ne medju kolonama posle pripreme: izbacen atribut tada zaista ne mora da se prikuplja za novi oglas. Atributi se rangiraju samim modelom, a broj zadrzanih atributa bira se unakrsnom validacijom:</p>
 <ol type="1">
 <li>Unutar trening dela svake podele model se obucava na 75% podataka, a na preostalih 25% meri se <strong>permutaciona vaznost</strong> svakog atributa: koliko MAE poraste kada se vrednosti tog atributa izmesaju (5 ponavljanja) <strong><em>[scikit-learn, “Permutation feature importance”]</em></strong>. Vaznost se meri na podacima koje model nije video, pa pokazuje sta pomaze predvidjanju novih oglasa.</li>
@@ -8736,15 +8736,15 @@ boosting v2 sa 16 atributa ne koristi (5): bathroom_type_id, shops_500m, balconi
 </div>
 <p><strong>Zapazanja:</strong></p>
 <ul>
-<li><strong>Sa 12 ili vise atributa nijedan model nije znatno losiji, a stablima izbor pomaze.</strong> <em>Extra trees</em> sa 12 atributa ima MAE oko 207 umesto 212 (bolji u 4 od 5 delova), a boosting sa 16 atributa oko 205 umesto 207, ali samo u 3 od 5 delova, pa je taj dobitak nesiguran. Kod ridge v2 i SVR najbolji su svi atributi, ali je razlika do 16 atributa manja od 1 USD po m2.</li>
+<li><strong>Sa 12 ili vise atributa nijedan model nije znatno losiji, a stablima <em>feature selection</em> pomaze.</strong> <em>Extra trees</em> sa 12 atributa ima MAE oko 207 umesto 212 (bolji u 4 od 5 delova), a boosting sa 16 atributa oko 205 umesto 207, ali samo u 3 od 5 delova, pa je taj dobitak nesiguran. Kod ridge v2 i SVR najbolji su svi atributi, ali je razlika do 16 atributa manja od 1 USD po m2.</li>
 <li><strong>Sa 5 atributa svi modeli su znatno losiji</strong> (za 11 do 22 USD po m2): cena zavisi od vise svojstava zajedno, a ne samo od nekoliko najvaznijih.</li>
 <li><strong>Najvazniji atributi su isti za sva cetiri modela:</strong> naselje (<code>urban_name</code>), stanje stana (<code>condition</code>) i povrsina (<code>area</code>). Najmanje doprinose <code>for_special_people</code>, <code>dist_to_park</code>, <code>bedrooms</code>, <code>shops_500m</code>, <code>balconies</code> i <code>balcony_area</code>. Deo njih ponavlja informaciju drugih atributa: <code>bedrooms</code> je jako povezan sa <code>rooms</code> i <code>area</code> (0,81 do 0,94), a <code>shops_500m</code> sa <code>cafes_500m</code> (0,77), sto su grupe povezanih atributa iz 3.5.</li>
 <li>Jedno moguce objasnjenje dobitka kod <em>extra trees</em>: on bira pragove podela slucajno, pa nevazni atributi lako ulaze u podele; kada su konstantni, vise podela koristi korisne atribute.</li>
 <li>Broj atributa je, kao i hiperparametri u 5.10, biran na istim delovima na kojima se ocenjuje, pa je dobitak blago optimistican.</li>
 </ul>
 </section>
-<section id="da-li-je-redukcija-opravdana" class="level3">
-<h3 class="anchored" data-anchor-id="da-li-je-redukcija-opravdana">6.3 Da li je redukcija opravdana?</h3>
+<section id="da-li-je-redukcija-adekvatna" class="level3">
+<h3 class="anchored" data-anchor-id="da-li-je-redukcija-adekvatna">6.3 Da li je redukcija adekvatna?</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -8755,7 +8755,7 @@ boosting v2 sa 16 atributa ne koristi (5): bathroom_type_id, shops_500m, balconi
 <tr class="header">
 <th></th>
 <th>PCA</th>
-<th>Izbor atributa</th>
+<th>Feature selection</th>
 </tr>
 </thead>
 <tbody>
@@ -8776,7 +8776,7 @@ boosting v2 sa 16 atributa ne koristi (5): bathroom_type_id, shops_500m, balconi
 </tr>
 </tbody>
 </table>
-<p><strong>PCA nije opravdana za ovaj problem.</strong> Atributa je malo (21), vecinu kolona cine kategoricke kolone koje PCA ne sazima, a komponente se biraju bez cene, pa se gubi i korisna informacija. Redundantnost atributa iz 3.5 bolje koristi izbor atributa. <strong>Izbor atributa je opravdan za modele zasnovane na stablima:</strong> sa 12 do 16 atributa daju istu ili manju gresku, a model je jednostavniji. Varijante sa izborom atributa zato ulaze u izbor dva modela za zavrsno poredjenje (odeljak 7), gde se dobitak proverava i ugnjezdenom unakrsnom validacijom.</p>
+<p><strong>PCA metoda nije adekvatna za ovaj problem.</strong> Atributa je malo (21), vecinu kolona cine kategoricke kolone koje PCA ne sazima, a komponente se biraju bez cene, pa se gubi i korisna informacija. Redundantnost atributa iz 3.5 bolje koristi <em>feature selection</em>. <strong><em>Feature selection</em> je adekvatan za modele zasnovane na stablima:</strong> sa 12 do 16 atributa daju istu ili manju gresku, a model je jednostavniji. Varijante sa <em>feature selection</em>-om zato ulaze u izbor dva modela za zavrsno poredjenje (odeljak 7), gde se dobitak proverava i ugnjezdenom unakrsnom validacijom.</p>
 </section>
 </section>
 <section id="literatura" class="level2">
