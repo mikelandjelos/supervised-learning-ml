@@ -35,25 +35,23 @@
 - [x] Evaluation design and leakage checks recorded — notebook sections 1, 2 and 5.1–5.2
 - [x] Professor task 4 (models and metric) — metric, baseline, feature ablation, algorithm screening, choice of SVR and ridge v2 plus Extra Trees and boosting, ensembles including stacking with justified base models and meta-models (5.1–5.9)
 - [x] Professor task 5 (validation and tuning) — shared splits, pipelines and out-of-fold stacking (5.2–5.9); tuning with before/after results and a nested-CV optimism check (5.10)
-- [ ] Professor task 6 (dimensionality reduction) — not started
-- [ ] Professor task 7 (final test comparison with 95% CI) — not started
-- [ ] Professor task 8 (interpretation, residuals, discussion) — not started
+- [x] Professor task 6 (dimensionality reduction) — PCA (6.1) and feature selection by permutation importance with real attribute removal (6.2), feature selection inside the ensemble (6.3), verdict on reduction (6.4)
+- [x] Professor task 7 (final test comparison with 95% CI) — two finalists chosen before the test set (7.1), nested CV (7.2), test results, MAE difference with paired bootstrap 95% CI and hypothesis tests (7.3)
+- [x] Professor task 8 (interpretation, residuals, discussion) — permutation importance and partial dependence (8.1), SHAP (8.2), residual analysis (8.3), discussion (8.4)
+- [x] Task-to-section map at the top of the notebook
 - [ ] Notebook runs from start to finish with reproduction instructions
 - [ ] Repository link submitted through the course forum
 
 ## Current state and next step
 
-Notebook sections 1–5.10 are done: problem definition, deduplication (including repeated listings of the same flat) and the split, EDA, preprocessing plan, modelling with default hyperparameters, a feature ablation (pipeline v2), a screening of individual algorithms, the choice of models, and ensembles. Cross-validated MAE (USD/m², 5 folds on 3,101 training listings, default hyperparameters): baseline 405; chosen models SVR 238 and ridge v2 242 (individual, different algorithms), Extra Trees 213 and boosting v2 211 (ensembles). Ensembles draw on all 11 screened models, not only the four chosen ones: error correlations and win rates are shown for all 11; the simple average of Extra Trees and boosting is best (205, better than boosting in 5 of 5 folds); greedy ensemble selection over all 11 (Caruana et al. 2004) reaches 206 and non-negative stacking over all 11 reaches 208, both putting almost all weight on the tree ensembles; an equal-weight average of all 11 is worse than boosting alone (220). After tuning (5.10): SVR 231 (nested CV 232), boosting v2 207, Extra Trees 212, ridge v2 unchanged at 242; ensembles with tuned members: Extra Trees + boosting average 203, greedy selection 204, non-negative stacking 205 (better than tuned boosting in only 2 of 5 folds, so dropped). Finalists are chosen by CV after dimensionality reduction.
+All eight professor tasks are in the notebook (sections 1–8), with a task-to-section map at the top. Cross-validated MAE (USD/m², 5 folds on the training set): baseline 405; tuned boosting v2 207; the average of tuned Extra Trees and boosting v2, each with 12 of 21 attributes chosen by permutation importance, 200. Nested CV: boosting 209.5, the average 202.1 (better in 5 of 5 folds). These two are the finalists. On the held-out test set (776 listings): baseline 396.9, boosting 195.9, average 186.3 (MAPE 10.5%, R² 0.69). The average is better by 9.5 USD/m² (paired bootstrap 95% CI 3.1–16.0; paired t-test p = 0.0045). This is statistically significant but practically small: about 680 USD per apartment, against a total-price MAE of about 18,600 USD. The average is kept as the final model, with boosting an adequate simpler alternative. Section 8 interprets the final model (neighborhood, condition and area matter most), analyses residuals and discusses usefulness, limitations and possible improvements.
 
-Remaining plan (each step is reviewed and committed separately):
+Remaining plan:
 
-2. ~~**Validation fix:**~~ (done) listings matching on seven core fields (`lat, lng, floor, area, rooms, bedrooms, total_floors`) are very likely the same flat posted again (318 groups, 709 listings; 58% with identical price). Deduplicate on this key, keeping the lowest `listing_id` (never chosen by price), report removals, check that no key crosses the split, then make a fresh split with the same seed and decile stratification and rerun everything. Location-grouped CV only as a sensitivity analysis.
-3. ~~**Pipeline v2 and feature ablation:**~~ (done, notebook 5.6) floor features, area per room, rooms minus bedrooms, balcony share, rotated coordinates; splines for linear models; native categorical handling for boosting.
-4. ~~**Screening:**~~ (done, notebook 5.7–5.9) individual algorithms (linear regression, ridge, lasso, Huber, k-NN, SVR, decision tree, spline ridge; random forest and Extra Trees shown with a note that they are internally ensembles) and ensembles (gradient boosting, simple averaging, stacking variants). Choose at least two non-ensemble individual models with justification (professor task 4).
-5. ~~**Tuning:**~~ (done, notebook 5.10) grid search for ridge v2, randomized search for SVR, Extra Trees and boosting on the same folds; before/after results; nested CV for SVR; shortlisted ensembles re-evaluated with the tuned models.
-6. **Dimensionality reduction** with and without, for at least one algorithm (task 6); then freeze two finalists.
-7. **Final test comparison** of the two finalists with a 95% CI for the MAE difference (task 7).
-8. **Interpretation, residual analysis and discussion** (task 8), a task-to-section map at the top of the notebook, a final run of all cells, and the forum submission.
+1. **Review and refinement:** external review rounds of the whole notebook and the author's review, applied step by step.
+2. **Writing pass** over the whole notebook.
+3. **Final run from a clean cache** (`./render.sh --fresh`), checking that all cells execute in order.
+4. **Forum submission** of the repository link.
 
 ## Submission evidence
 

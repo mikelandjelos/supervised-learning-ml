@@ -2546,7 +2546,8 @@ box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#definisanje-problema" id="toc-definisanje-problema" class="nav-link active" data-scroll-target="#definisanje-problema">1. Definisanje problema</a>
+  <li><a href="#projektni-zadaci-i-odeljci-notebook-a" id="toc-projektni-zadaci-i-odeljci-notebook-a" class="nav-link active" data-scroll-target="#projektni-zadaci-i-odeljci-notebook-a">Projektni zadaci i odeljci notebook-a</a></li>
+  <li><a href="#definisanje-problema" id="toc-definisanje-problema" class="nav-link" data-scroll-target="#definisanje-problema">1. Definisanje problema</a>
   <ul class="collapse">
   <li><a href="#izvor-podataka" id="toc-izvor-podataka" class="nav-link" data-scroll-target="#izvor-podataka">Izvor podataka</a></li>
   <li><a href="#sta-se-predvidja-i-zasto" id="toc-sta-se-predvidja-i-zasto" class="nav-link" data-scroll-target="#sta-se-predvidja-i-zasto">Sta se predvidja i zasto</a></li>
@@ -2637,6 +2638,55 @@ box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 
 <p><strong>Masinsko ucenje, 1. projekat: nadgledano ucenje (regresija)</strong></p>
 <p>Autor: Mihajlo Madic 2119 (MAS Vestacka Inteligencija i Masinsko Ucenje)</p>
+<section id="projektni-zadaci-i-odeljci-notebook-a" class="level3">
+<h3 class="anchored" data-anchor-id="projektni-zadaci-i-odeljci-notebook-a">Projektni zadaci i odeljci notebook-a</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Projektni zadatak</th>
+<th>Gde je uradjen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Definisanje problema</td>
+<td>1: izvor podataka i jedan primer, pitanje, ciljna promenljiva i korisnost predvidjanja, atributi dostupni u trenutku predvidjanja, provera curenja ciljne promenljive</td>
+</tr>
+<tr class="even">
+<td>2. Podela podataka</td>
+<td>2: uklanjanje ponovljenih oglasa, test skup izdvojen na pocetku, stratifikovana podela</td>
+</tr>
+<tr class="odd">
+<td>3. Eksplorativna analiza i priprema podataka</td>
+<td>3.1-3.6 (samo trening skup), 4.1 plan pripreme sa obrazlozenjem iz analize, 4.2 <code>Pipeline</code>; curenje podataka u 1, 2 i 4.1</td>
+</tr>
+<tr class="even">
+<td>4. Izbor modela i glavne metrike</td>
+<td>5.1 MAE, 5.3 <em>baseline</em>, 5.4 boosting, 5.7 poredjenje vise algoritama, 5.8 izbor dva pojedinacna modela (SVR i ridge), 5.9 ansambli i <em>stacking</em> sa obrazlozenjem osnovnih modela i meta-modela</td>
+</tr>
+<tr class="odd">
+<td>5. Obucavanje, validacija i podesavanje hiperparametara</td>
+<td>5.2 iste podele i ista metrika, 5.9 <em>out-of-fold</em> predvidjanja u <em>stacking</em>-u, 5.10 rezultati pre i posle podesavanja, 5.11 rezime</td>
+</tr>
+<tr class="even">
+<td>6. Redukcija dimenzionalnosti</td>
+<td>6.1 PCA, 6.2 i 6.3 <em>feature selection</em>, 6.4 da li je redukcija primenljiva</td>
+</tr>
+<tr class="odd">
+<td>7. Zavrsna evaluacija i statisticka znacajnost</td>
+<td>7.1 izbor dva modela pre test skupa, 7.2 ugnjezdena unakrsna validacija, 7.3 rezultati na test skupu, razlika u MAE, 95% <em>confidence interval</em> i testiranje hipoteze</td>
+</tr>
+<tr class="even">
+<td>8. Interpretacija, analiza gresaka i diskusija</td>
+<td>8.1 <em>permutation importance</em> i <em>partial dependence</em>, 8.2 SHAP, 8.3 reziduali i oglasi sa najvecim greskama, 8.4 diskusija</td>
+</tr>
+</tbody>
+</table>
+<p>Uputstvo za pokretanje i podesavanja potrebna za ponavljanje eksperimenta nalaze se u datoteci <code>ENVIRONMENT.md</code> u repozitorijumu; izvori su navedeni u odeljku “Literatura” na kraju.</p>
 <div id="84e5f17f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T17:08:46.618745Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T17:08:46.618475Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T17:08:47.458899Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T17:08:47.457924Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> platform</span>
@@ -2659,6 +2709,7 @@ box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 <pre><code>Python 3.11.11, numpy 2.4.6, pandas 3.0.6, scikit-learn 1.9.1</code></pre>
 </div>
 </div>
+</section>
 <section id="definisanje-problema" class="level2">
 <h2 class="anchored" data-anchor-id="definisanje-problema">1. Definisanje problema</h2>
 <section id="izvor-podataka" class="level3">
