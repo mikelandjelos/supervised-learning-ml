@@ -22,6 +22,6 @@ Compiled from the updated [professor description](professor.md). Project-specifi
 
 - [x] Use **at least one** suitable interpretation method, such as coefficients, tree visualization, permutation importance, LIME, or SHAP. Analyze errors: confusion matrix and class patterns for classification, or residuals and large over/underpredictions for regression. *(Sections 8.1–8.3: permutation importance, partial dependence, SHAP, residuals and largest errors.)*
 - [x] Discuss the original question, whether gains justify ensemble complexity, and dataset/experiment limitations. *(Section 8.4.)*
-- [ ] Deliver a Jupyter notebook with data source, procedure, executable code in order, results table, and discussion. Record setup and rerun steps; publish it in the GitHub repository and submit the repository link through the course forum. *(Notebook, task-to-section map and [ENVIRONMENT.md](../ENVIRONMENT.md) are in place; the final clean run and the forum submission remain.)*
+- [ ] Deliver a Jupyter notebook with data source, procedure, executable code in order, results table, and discussion. Record setup and rerun steps; publish it in the GitHub repository and submit the repository link through the course forum. *(Notebook and [ENVIRONMENT.md](../ENVIRONMENT.md) are in place; the final clean run and the forum submission remain.)*
 
 The professor states a duration of **five weeks from project start**.
