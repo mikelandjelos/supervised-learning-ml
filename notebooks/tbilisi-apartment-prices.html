@@ -2860,7 +2860,12 @@ box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 <h3 class="anchored" data-anchor-id="sta-se-predvidja-i-zasto">Sta se predvidja i zasto</h3>
 <p><strong>Pitanje:</strong> na osnovu karakteristika i lokacije novog oglasenog stana, kolika je uobicajena trazena cena po kvadratnom metru na trzistu Tbilisija?</p>
 <p><strong>Ciljna promenljiva:</strong> <code>price_per_m2_usd</code>, trazena cena po kvadratnom metru u americkim dolarima. Dakle, problem treba modelovati kao <strong>regresiju</strong>.</p>
-<p><strong>Korisnost predvidjanja:</strong> model uobicajene cene po m2 moze da - predlozi realnu trazenu cenu kada prodavac postavlja oglas (mnozenjem sa povrsinom dobija se ukupna cena); - izdvoji oglase cija je cena znatno iznad ili ispod uporedivih stanova, sto pomaze kupcima i portalu da uoce precenjene ponude ili greske pri unosu; - pokaze koji aspekti lokacije (centar, metro, sadrzaji u okolini) i samog stana (stanje, tip gradnje) najvise uticu na cenu.</p>
+<p><strong>Korisnost predvidjanja</strong> se ogleda u sledecem: model uobicajene cene po m2 moze da</p>
+<ul>
+<li>predlozi realnu trazenu cenu kada prodavac postavlja oglas (mnozenjem sa povrsinom dobija se ukupna cena);</li>
+<li>izdvoji oglase cija je cena znatno iznad ili ispod uporedivih stanova, sto pomaze kupcima i portalu da uoce precenjene ponude ili greske pri unosu;</li>
+<li>pokaze koji aspekti lokacije (centar, metro, sadrzaji u okolini) i samog stana (stanje, tip gradnje) najvise uticu na cenu.</li>
+</ul>
 <p>Cena po m2 izabrana je umesto ukupne cene <code>price_usd</code> jer ukupnu cenu u najvecoj meri odredjuje povrsina stana, dok cena po m2 izdvaja uticaj lokacije i kvaliteta, sto je zanimljivije pitanje za skup podataka o gradovima. To je i ciljna promenljiva koju navodi autor skupa.</p>
 <p><strong>Ogranicenje:</strong> u pitanju su <em>trazene</em> cene sa jednog portala u toku jednog meseca, a ne konacne cene prodaje.</p>
 </section>
@@ -3098,16 +3103,16 @@ Broj ulaznih atributa: 21</code></pre>
 </div>
 </div>
 </div>
-<p><strong>Rezime.</strong> Jedan primer je jedan oglas za prodaju stana u Tbilisiju iz maja 2026. godine. Zadatak je predvideti trazenu cenu po kvadratnom metru (<code>price_per_m2_usd</code>, regresija) na osnovu 21 atributa koji opisuju stan, njegovu lokaciju i okruzenje, a svi su poznati u trenutku postavljanja oglasa. Identifikator i ukupna cena su izostavljeni, ukupna cena zato sto otkriva ciljnu promenljivu. Tipovi podataka i nedostajuce vrednosti prikazani iznad analiziraju se u eksplorativnoj analizi, koja se radi samo na trening skupu, nakon izdvajanja test skupa.</p>
+<p>Dakle, jedan primer je jedan oglas za prodaju stana u Tbilisiju iz maja 2026. godine. Zadatak je predvideti trazenu cenu po kvadratnom metru (<code>price_per_m2_usd</code>, regresija) na osnovu 21 atributa koji opisuju stan, njegovu lokaciju i okruzenje, a svi su poznati u trenutku postavljanja oglasa. Identifikator i ukupna cena su izostavljeni, ukupna cena zato sto otkriva ciljnu promenljivu. Tipovi podataka i nedostajuce vrednosti prikazani iznad analiziraju se u eksplorativnoj analizi, koja se radi samo na trening skupu, nakon izdvajanja test skupa.</p>
 </section>
 </section>
 <section id="podela-podataka" class="level2">
 <h2 class="anchored" data-anchor-id="podela-podataka">2. Podela podataka</h2>
-<p>Test skup se izdvaja na samom pocetku i ne koristi se sve do zavrsne evaluacije. Pre podele potrebno je proveriti jednu stvar: da li se isti stan pojavljuje u vise oglasa.</p>
+<p>Test skup se izdvaja na samom pocetku i ne koristi se sve do zavrsne evaluacije. Pre podele potrebno je proveriti jednu stvar, a to je da li se isti stan pojavljuje u vise oglasa.</p>
 <p>Podela (kao i unakrsna validacija) pretpostavlja medjusobno nezavisne primere <strong><em>[Albon 2018, recept 11.1, str. 181]</em></strong>. Ako bi isti stan bio i u trening i u test skupu, model bi na testu “prepoznavao” vec vidjen stan i ocena greske bi bila previse optimisticna (curenje podataka). Uklanjanje ponovljenih oglasa ne uci nista iz raspodele podataka, pa se radi pre podele.</p>
 <section id="ponovljeni-oglasi" class="level3">
 <h3 class="anchored" data-anchor-id="ponovljeni-oglasi">Ponovljeni oglasi</h3>
-<p>Prvo se proveravaju potpuni duplikati: redovi koji se poklapaju u svim kolonama osim identifikatora <code>listing_id</code> <strong><em>[Albon 2018, recept 3.12, str. 48-50]</em></strong>.</p>
+<p>Prvo se proveravaju potpuni duplikati. To su redovi koji se poklapaju u svim kolonama osim identifikatora <code>listing_id</code> <strong><em>[Albon 2018, recept 3.12, str. 48-50]</em></strong>.</p>
 <div id="9d525554" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T17:08:47.500486Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T17:08:47.500362Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T17:08:47.507666Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T17:08:47.507105Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>exact_dup <span class="op">=</span> df.drop(columns<span class="op">=</span><span class="st">&quot;listing_id&quot;</span>).duplicated()</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Potpuni duplikati (razlikuje se samo listing_id): </span><span class="sc">{</span>exact_dup<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -10253,7 +10258,7 @@ Naselja sa bar 15 test oglasa, po MAE:</code></pre>
 </div>
 <section id="odgovor-na-pocetno-pitanje" class="level4">
 <h4 class="anchored" data-anchor-id="odgovor-na-pocetno-pitanje">Odgovor na pocetno pitanje</h4>
-<p>Pitanje iz odeljka 1 bilo je: na osnovu karakteristika i lokacije novog oglasenog stana, kolika je uobicajena trazena cena po m2? Zavrsni model (prosek <em>extra trees</em> i boosting-a, svaki sa 12 atributa) na test skupu, koji nije koriscen za izbor modela ni za podesavanje hiperparametara, ima <strong>MAE od 186 USD po m2 (MAPE 10,5%)</strong>, a medijana apsolutne greske je 110 USD po m2. Za 62% test oglasa greska je manja od 10%, a za 86% manja od 20%; <em>baseline</em> (medijana trening skupa) postize 26,5% i 52,3%. U odnosu na <em>baseline</em> greska je manja za oko 53%.</p>
+<p>Pitanje iz odeljka 1 bilo je: na osnovu karakteristika i lokacije novooglasenog stana, kolika je uobicajena trazena cena po m2? Zavrsni model (prosek <em>extra trees</em> i boosting-a, svaki sa 12 atributa) na test skupu, koji nije koriscen za izbor modela ni za podesavanje hiperparametara, ima <strong>MAE od 186 USD po m2 (MAPE 10,5%)</strong>, a medijana apsolutne greske je 110 USD po m2. Za 62% test oglasa greska je manja od 10%, a za 86% manja od 20%; <em>baseline</em> (medijana trening skupa) postize 26,5% i 52,3%. U odnosu na <em>baseline</em> greska je manja za oko 53%.</p>
 <p>Za ceo stan, izmerena prosecna apsolutna greska je oko 18.600 USD (tabela iznad). Kao ilustracija: za stan od 70 m2 (medijana povrsine) sa cenom od oko 1.620 USD po m2 (medijana cene), dakle stan od oko 113.000 USD, greska od 186 USD po m2 znaci oko 13.000 USD; izmereni prosek je veci, jer kod vecih stanova ista greska po m2 znaci vecu ukupnu gresku. To je dovoljno tacno za grubu procenu i za uporedjivanje oglasa, ali ne i za odredjivanje cene “na dolar”. <span class="math inline">\(R^2\)</span> od 0,69 pokazuje isto sa druge strane: oko trecina varijanse cene ostaje neobjasnjena atributima iz oglasa. Odgovor na pitanje je zato: <strong>uobicajena trazena cena po m2 moze se proceniti sa prosecnom apsolutnom procentualnom greskom (MAPE) od oko 10%</strong>, sa znacajno vecom greskom za skupe i neobicne stanove (8.3).</p>
 </section>
 <section id="sta-je-model-naucio" class="level4">
@@ -10335,7 +10340,7 @@ Naselja sa bar 15 test oglasa, po MAE:</code></pre>
 <section id="moguca-poboljsanja" class="level4">
 <h4 class="anchored" data-anchor-id="moguca-poboljsanja">Moguca poboljsanja</h4>
 <ul>
-<li><strong>Vise i bogatiji podaci:</strong> oglasi iz vise meseci (uz atribut vremena), a ako su dostupne, i stvarne prodajne cene. Tekst oglasa i fotografije sadrze upravo informacije koje sada nedostaju (stanje enterijera, pogled), ali zahtevaju posebne modele za tekst i slike.</li>
+<li><strong>Veca kolicina i bogatiji podaci:</strong> oglasi iz vise meseci (uz atribut vremena), a ako su dostupne, i stvarne prodajne cene. Tekst oglasa i fotografije sadrze upravo informacije koje sada nedostaju (stanje enterijera, pogled), ali zahtevaju posebne modele za tekst i slike.</li>
 <li><strong>Precizniji opis lokacije:</strong> oznaka istorijskog centra, informacija o zgradi ili projektu (npr. vise oglasa iz iste zgrade) i finiji podaci o mikrolokaciji, jer je unutar skupih naselja greska najveca.</li>
 <li><strong>Procena nesigurnosti:</strong> umesto jednog broja, model bi mogao da daje i <em>prediction interval</em>, npr. pomocu <em>quantile regression</em> (boosting sa <em>quantile loss function</em>). To bi direktno pomoglo i predlogu cene i izdvajanju sumnjivih oglasa, jer bi prag zavisio od nesigurnosti za konkretan stan.</li>
 <li><strong>Posebna obrada neobicnih stanova:</strong> upozorenje kada je oglas van opsega trening podataka (npr. vrlo velika povrsina) ili poseban model za najskuplji segment.</li>
