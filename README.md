@@ -1,22 +1,9 @@
-# Predicting apartment prices in Tbilisi
+# Predvidjanje cene stanova po kvadratnom metru u Tbilisiju
 
-Machine Learning, Project 1: supervised learning (regression).
+Masinsko ucenje, 1. projekat: nadgledano ucenje (regresija).
 
-Author: Mihajlo Madić (indeks 2119)
+Autor: Mihajlo Madic (indeks 2119)
 
-The goal is to predict the asking price per square metre (`price_per_m2_usd`) of an apartment listed for sale in Tbilisi, Georgia, from its characteristics (area, rooms, floor, condition, building status) and location (neighborhood, coordinates, distances to the centre, metro, parks, schools and hospitals, and nearby cafés and shops). The project compares a baseline, individual models, boosting, and stacking, examines dimensionality reduction, and tests whether the best models differ significantly on a held-out test set.
+Cilj je predvideti trazenu cenu po kvadratnom metru (`price_per_m2_usd`) stana oglasenog za prodaju u Tbilisiju, na osnovu karakteristika stana i njegove lokacije. Projekat poredi *baseline*, pojedinacne modele, boosting i *stacking*, ispituje redukciju dimenzionalnosti i proverava da li se dva najbolja modela znacajno razlikuju na test skupu.
 
-## Results
-
-- Notebook: [notebooks/tbilisi-apartment-prices.ipynb](notebooks/tbilisi-apartment-prices.ipynb) *(in progress)*
-- Rendered with Quarto: [notebooks/tbilisi-apartment-prices.html](notebooks/tbilisi-apartment-prices.html) *(in progress)*
-
-## Data
-
-[Tbilisi Apartment Listings + OSM Features (2026)](https://www.kaggle.com/datasets/loremiiipsum/tbilisi-apartment-listings-osm-features-2026), Kaggle, CC BY 4.0: 4,700 listings scraped from myhome.ge in May 2026, with OpenStreetMap features. Download instructions: [data/README.md](data/README.md).
-
-## More
-
-- [Environment and reproduction](ENVIRONMENT.md)
-- [Assignment](requirements/professor.md) and [checklist](requirements/checklist.md)
-- [Project record](PROJECT.md) and [dataset selection notes](docs/dataset-selection.md)
+**Projekat:** [notebooks/tbilisi-apartment-prices.ipynb](notebooks/tbilisi-apartment-prices.ipynb)
