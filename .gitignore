@@ -18,6 +18,7 @@ data/*
 notebooks/*.html
 !notebooks/tbilisi-apartment-prices.html
 notebooks/*_files/
+notebooks/.cache/
 
 # Exploratory scripts kept locally, not part of the deliverable
 scratch/

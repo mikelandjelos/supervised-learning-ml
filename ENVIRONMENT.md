@@ -30,7 +30,7 @@ Only the rendered deliverable `notebooks/tbilisi-apartment-prices.html` is commi
 - The notebook text is in Serbian (Latin script) using ASCII only; established English ML terms are kept in italics (e.g. *seed*). Column names stay as in the data.
 - The notebook shows the process (observation, check in code, conclusion), not only results.
 - Every technique and choice cites literature in the form `[Autor godina, recept/poglavlje X, str. N]`, listed in the notebook's "Literatura" section; citations are checked against the books themselves.
-- After editing, run `./render.sh` (executes the notebook and renders it to HTML; `./render.sh --no-exec` only renders). Quarto renders the outputs saved in the notebook and does not execute it, so execution comes first. The manual equivalent:
+- After editing, run `./render.sh` (executes the notebook and renders it to HTML; `./render.sh --no-exec` only renders). Slow results (CV evaluations, hyperparameter searches) are cached in `notebooks/.cache/`, keyed by data, folds and model parameters; `./render.sh --fresh` clears the cache and recomputes everything. Use `--fresh` after changing the code of the notebook's own functions or classes, and for the final run. Quarto renders the outputs saved in the notebook and does not execute it, so execution comes first. The manual equivalent:
 
 ```sh
 poetry run jupyter nbconvert --to notebook --execute --inplace notebooks/tbilisi-apartment-prices.ipynb
