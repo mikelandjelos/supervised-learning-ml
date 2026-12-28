@@ -2613,7 +2613,7 @@ box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 
 <p><strong>Masinsko ucenje, 1. projekat: nadgledano ucenje (regresija)</strong></p>
 <p>Autor: Mihajlo Madic 2119 (MAS Vestacka Inteligencija i Masinsko Ucenje)</p>
-<div id="84e5f17f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:55:56.084213Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:55:56.083902Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:55:56.955538Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:55:56.954954Z&quot;}}" data-execution_count="1">
+<div id="84e5f17f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:50.597296Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:50.597055Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:51.492578Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:51.491931Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> platform</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
@@ -2645,7 +2645,7 @@ box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 <li><strong>Jedan primer:</strong> jedan red predstavlja <strong>jedan stan oglasen za prodaju</strong> u Tbilisiju, opisan atributima oglasa i lokacijom.</li>
 </ul>
 <p>Fajl se ucitava u nastavku i proverava se njegov hes (SHA-256) zabelezen pri preuzimanju, tako da se svi rezultati odnose upravo na ovu verziju podataka.</p>
-<div id="562e38a2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:55:56.957547Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:55:56.957357Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:55:56.990293Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:55:56.989424Z&quot;}}" data-execution_count="2">
+<div id="562e38a2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:51.494067Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:51.493860Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:51.527133Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:51.526488Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>digest <span class="op">=</span> hashlib.sha256(DATA_PATH.read_bytes()).hexdigest()</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> digest <span class="op">==</span> DATA_SHA256, <span class="ss">f&quot;Neocekivan sadrzaj fajla: </span><span class="sc">{</span>digest<span class="sc">}</span><span class="ss">&quot;</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2925,7 +2925,7 @@ box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 <h3 class="anchored" data-anchor-id="provera-curenja-ciljne-promenljive-data-leakage">Provera curenja ciljne promenljive (data leakage)</h3>
 <p>Curenje podataka nastaje kada model pri obucavanju ili proceni koristi informaciju koja mu u stvarnoj upotrebi ne bi bila dostupna; posledica je previse optimisticna ocena kvaliteta modela <strong><em>[Brownlee 2018, pogl. 18, str. 143-149; Albon 2018, recept 11.1, str. 179-182]</em></strong>.</p>
 <p>Ciljna promenljiva je data direktno u skupu, a ne izvedena iz drugih kolona, ali skup sadrzi i ukupnu cenu. Ako je ukupna cena jednaka proizvodu cene po m2 i povrsine, onda <code>price_usd</code> zajedno sa <code>area</code> tacno otkriva ciljnu promenljivu i ne sme da se koristi kao ulazni atribut.</p>
-<div id="5dd9cb69" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:55:56.991979Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:55:56.991842Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:55:56.997319Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:55:56.996728Z&quot;}}" data-execution_count="3">
+<div id="5dd9cb69" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:51.528612Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:51.528453Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:51.534908Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:51.534286Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>ratio <span class="op">=</span> df[<span class="st">&quot;price_usd&quot;</span>] <span class="op">/</span> (df[<span class="st">&quot;price_per_m2_usd&quot;</span>] <span class="op">*</span> df[<span class="st">&quot;area&quot;</span>])</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ratio.describe()[[<span class="st">&quot;min&quot;</span>, <span class="st">&quot;50%&quot;</span>, <span class="st">&quot;max&quot;</span>]].<span class="bu">round</span>(<span class="dv">4</span>).to_string())</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Udeo redova sa odstupanjem manjim od 0.1%: </span><span class="sc">{</span>(ratio.sub(<span class="dv">1</span>).<span class="bu">abs</span>() <span class="op">&lt;</span> <span class="fl">0.001</span>)<span class="sc">.</span>mean()<span class="sc">:.1%}</span><span class="ss">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2938,7 +2938,7 @@ Udeo redova sa odstupanjem manjim od 0.1%: 100.0%</code></pre>
 </div>
 <p>Odnos je jednak 1 za svaki oglas, do na zaokruzivanje, pa vazi <code>price_usd</code> = <code>price_per_m2_usd</code> x <code>area</code>. Kada bi <code>price_usd</code> ostao medju ulaznim atributima, model bi mogao da izracuna odgovor umesto da ga nauci, pa se ova kolona uklanja zajedno sa identifikatorom. Atributi iz OpenStreetMap-a izracunati su iz koordinata i ne sadrze informaciju o ceni, pa kod njih ovakvog curenja nema.</p>
 <p>Podela na ciljnu promenljivu i ulazne atribute utvrdjuje se ovde i koristi u ostatku notebook-a.</p>
-<div id="96b04ad7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:55:56.998682Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:55:56.998538Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:55:57.007942Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:55:57.007318Z&quot;}}" data-execution_count="4">
+<div id="96b04ad7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:51.536347Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:51.536208Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:51.545677Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:51.545023Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>TARGET <span class="op">=</span> <span class="st">&quot;price_per_m2_usd&quot;</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>DROP_COLUMNS <span class="op">=</span> [<span class="st">&quot;listing_id&quot;</span>, <span class="st">&quot;price_usd&quot;</span>]  <span class="co"># identifikator; ukupna cena otkriva ciljnu promenljivu</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>FEATURES <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> df.columns <span class="cf">if</span> c <span class="kw">not</span> <span class="kw">in</span> DROP_COLUMNS <span class="op">+</span> [TARGET]]</span>
@@ -3084,7 +3084,7 @@ Broj ulaznih atributa: 21</code></pre>
 <section id="ponovljeni-oglasi" class="level3">
 <h3 class="anchored" data-anchor-id="ponovljeni-oglasi">Ponovljeni oglasi</h3>
 <p>Prvo se proveravaju potpuni duplikati: redovi koji se poklapaju u svim kolonama osim identifikatora <code>listing_id</code> <strong><em>[Albon 2018, recept 3.12, str. 48-50]</em></strong>.</p>
-<div id="9d525554" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:55:57.009389Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:55:57.009246Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:55:57.016981Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:55:57.016314Z&quot;}}" data-execution_count="5">
+<div id="9d525554" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:51.548171Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:51.547969Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:51.557229Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:51.556471Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>exact_dup <span class="op">=</span> df.drop(columns<span class="op">=</span><span class="st">&quot;listing_id&quot;</span>).duplicated()</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Potpuni duplikati (razlikuje se samo listing_id): </span><span class="sc">{</span>exact_dup<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -3092,7 +3092,7 @@ Broj ulaznih atributa: 21</code></pre>
 </div>
 </div>
 <p>Postoji 361 takav red, verovatno ponovo postavljeni oglasi. Prirodno je pitanje da li postoje i oglasi za isti stan koji se razlikuju samo po ceni (na primer, prodavac je u medjuvremenu promenio cenu). Zato se provera ponavlja samo nad ulaznim atributima, bez cene.</p>
-<div id="7f5462d5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:55:57.018279Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:55:57.018151Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:55:57.053055Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:55:57.052322Z&quot;}}" data-execution_count="6">
+<div id="7f5462d5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:51.558694Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:51.558541Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:51.596314Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:51.595503Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>same_attrs <span class="op">=</span> df.duplicated(subset<span class="op">=</span>FEATURES)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>near_dup <span class="op">=</span> same_attrs <span class="op">&amp;</span> <span class="op">~</span>exact_dup</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Isti svi atributi stana (cena moze da se razlikuje): </span><span class="sc">{</span>same_attrs<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span>
@@ -3231,7 +3231,7 @@ Grupa sa razlicitom cenom: 66, medijana relativne razlike u ceni: 1.6%</code></p
 <h3 class="anchored" data-anchor-id="isti-stan-sa-drugacije-popunjenim-opisom">Isti stan sa drugacije popunjenim opisom</h3>
 <p>Provera po svim atributima pronalazi samo oglase koji su popunjeni identicno. Prodavac koji ponovo postavi isti stan moze, medjutim, drugacije da popuni neobavezna polja (broj i povrsinu terasa, tip kupatila, stanje), pa takvi oglasi prolaze kroz prethodnu proveru, a i dalje opisuju istu nekretninu.</p>
 <p>Zato se ponavljanje trazi i po <strong>kljucu koji opisuje sam stan</strong>: koordinate (<code>lat</code>, <code>lng</code>), sprat, ukupan broj spratova, povrsina, broj soba i broj spavacih soba. Dva razlicita stana mogu da se poklope u svim ovim poljima samo ako su na istom spratu iste zgrade i imaju isti raspored i povrsinu do na deseti deo kvadratnog metra, sto je moguce, ali retko. Da li je u pitanju isti stan proverava se na dva nacina: da li grupe imaju istu cenu i koja se polja razlikuju. Atributi iz OpenStreetMap-a racunaju se iz koordinata, pa su unutar grupe uvek isti.</p>
-<div id="c9c4b259" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:55:57.054735Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:55:57.054590Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:55:57.111155Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:55:57.110285Z&quot;}}" data-execution_count="7">
+<div id="c9c4b259" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:51.597896Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:51.597747Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:51.662538Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:51.661875Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>STAY_KEY <span class="op">=</span> [<span class="st">&quot;lat&quot;</span>, <span class="st">&quot;lng&quot;</span>, <span class="st">&quot;floor&quot;</span>, <span class="st">&quot;total_floors&quot;</span>, <span class="st">&quot;area&quot;</span>, <span class="st">&quot;rooms&quot;</span>, <span class="st">&quot;bedrooms&quot;</span>]  <span class="co"># opis samog stana</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>first_pass <span class="op">=</span> df.loc[<span class="op">~</span>same_attrs]  <span class="co"># nakon prethodne provere</span></span>
@@ -3329,7 +3329,7 @@ Grupa sa potpuno istom cenom: 58%, medijana relativne razlike: 0.0%, razlika vec
 </div>
 <p>U vise od polovine grupa cena je potpuno ista, a razlika veca od 10% je retka. Polja koja se unutar grupe razlikuju su upravo neobavezna polja koja prodavac popunjava po zelji (terase, kupatilo, prilagodjenost osobama sa invaliditetom), dok se naselje gotovo nikad ne razlikuje, a OpenStreetMap atributi nikad. Ta slika je u skladu sa pretpostavkom da je u pitanju isti stan oglasen vise puta. Kljuc nije dokaz (iste koordinate ne garantuju ni istu zgradu, a dva stana na istom spratu mogu imati isti raspored), vec razumna heuristika koju podrzavaju ova zapazanja; zato se iz svake grupe zadrzava jedan oglas. Ako je ponegde ipak rec o razlicitim stanovima, gubi se deo stvarnih primera, sto je prihvatljiva cena za uklanjanje istog stana iz trening i test skupa istovremeno.</p>
 <p>Iz grupe se zadrzava oglas sa najmanjim <code>listing_id</code>, tj. prvi u skupu, kao i u prethodnoj proveri. Izbor ne koristi cenu, ali to ne garantuje da je raspodela ciljne promenljive ostala ista, jer se uklanjaju samo oglasi iz grupa; raspodela trening i test skupa prikazuje se posle podele. Nakon uklanjanja istovremeno se izbacuju identifikator i ukupna cena (videti odeljak 1).</p>
-<div id="2d9dec89" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:55:57.112751Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:55:57.112614Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:55:57.121515Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:55:57.120900Z&quot;}}" data-execution_count="8">
+<div id="2d9dec89" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:51.664211Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:51.664030Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:51.673564Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:51.672988Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>same_stay <span class="op">=</span> first_pass.duplicated(subset<span class="op">=</span>STAY_KEY)  <span class="co"># zadrzava se prvi, tj. najmanji listing_id</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> first_pass[<span class="st">&quot;listing_id&quot;</span>].is_monotonic_increasing</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> first_pass.loc[<span class="op">~</span>same_stay, FEATURES <span class="op">+</span> [TARGET]].reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
@@ -3384,7 +3384,7 @@ Grupa sa potpuno istom cenom: 58%, medijana relativne razlike: 0.0%, razlika vec
 <p>Model bi se koristio za procenu novih oglasa u istom gradu i periodu, u naseljima koja su vec zastupljena na trzistu, pa je odgovarajuca <strong>slucajna podela</strong> (<em>validation set approach</em>) <strong><em>[James et al. 2023, odelj. 5.1.1, str. 202-204]</em></strong>. Podela po vremenu nije moguca (skup nema datum oglasa), a podela po naseljima simulirala bi procenu u nepoznatim delovima grada, sto nije nacin upotrebe modela. Test skup cini 20% oglasa, a <em>seed</em> (<code>RANDOM_STATE</code>) je fiksiran, pa je podela ista pri svakom izvrsavanju <strong><em>[Brownlee 2018, odelj. 6.6, str. 54]</em></strong>.</p>
 <p><strong>Stratifikacija po decilima.</strong> Kod stratifikovanog uzorkovanja primeri se biraju unutar unapred zadatih grupa (stratuma), tako da svaka grupa ima isti udeo kao u celom skupu <strong><em>[Brownlee 2018, odelj. 16.2, str. 132; Albon 2018, recept 11.1, str. 181]</em></strong>. Ciljna promenljiva je neprekidna, pa su stratumi njeni decili: svaki cenovni razred, ukljucujuci najjeftinije i najskuplje stanove, ima isti udeo u trening i test skupu.</p>
 <p>Zasto to pomaze, objasnjava zakon totalne varijanse <strong><em>[Blitzstein i Hwang 2019, teorema 9.5.5, str. 434]</em></strong>: varijansa cene je zbir varijanse <em>unutar</em> decila i varijanse <em>izmedju</em> decila. Kod stratifikovane podele svaki decil daje priblizno 10% test skupa, pa deo varijanse koji potice od razlika izmedju decila vise ne zavisi od slucaja i ostaje samo varijansa unutar decila. Posledica je stabilnija prosecna cena u test skupu od podele do podele; to je ono sto se ovde meri, dok je stabilnost same procene greske srodna, ali ne i ista stvar. Sledeca celija to proverava na 300 slucajnih podela sa razlicitim brojem stratuma.</p>
-<div id="099f535f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:55:57.122953Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:55:57.122831Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:00.495329Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:00.494614Z&quot;}}" data-execution_count="9">
+<div id="099f535f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:51.674862Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:51.674731Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:55.245518Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:55.244621Z&quot;}}" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>y_all <span class="op">=</span> data[TARGET]</span>
@@ -3471,7 +3471,7 @@ Grupa sa potpuno istom cenom: 58%, medijana relativne razlike: 0.0%, razlika vec
 </div>
 <p>Teorijska vrednost i simulacija se slazu. Bez stratifikacije prosecna cena u test skupu varira oko 17 USD/m2 od podele do podele, a sa decilima oko 4,6 USD/m2, jer na razlike unutar decila otpada samo oko 7,4% ukupne varijanse. Dvadeset stratuma donosi malo vise (oko 3 USD/m2), ali sa samo oko 38 test primera po stratumu, pa su decili razuman izbor.</p>
 <p>Cak i bez stratifikacije razlika je mala u odnosu na prosecnu cenu (oko 1.740 USD/m2); stratifikacija je jeftina zastita koja garantuje da su retki skupi i jeftini stanovi zastupljeni u test skupu u ocekivanom udelu.</p>
-<div id="ae42b889" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:00.497156Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:00.497021Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:00.514992Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:00.514453Z&quot;}}" data-execution_count="10">
+<div id="ae42b889" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:55.247237Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:55.247079Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:55.265712Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:55.265134Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>price_deciles <span class="op">=</span> pd.qcut(data[TARGET], q<span class="op">=</span><span class="dv">10</span>, labels<span class="op">=</span><span class="va">False</span>)</span>
@@ -3530,7 +3530,7 @@ Grupa sa potpuno istom cenom: 58%, medijana relativne razlike: 0.0%, razlika vec
 <h2 class="anchored" data-anchor-id="eksplorativna-analiza-trening-skup">3. Eksplorativna analiza (trening skup)</h2>
 <p>Analiza ima tri cilja: razumeti raspodelu ciljne promenljive, proveriti kvalitet podataka i ispitati odnose izmedju atributa i cene. Redosled provera prati probleme koje Galli navodi kao one koje treba uociti pre modelovanja: nedostajuce vrednosti, kardinalnost i retke kategorije, oblik raspodele, netipicne vrednosti i razlike u skali atributa <strong><em>[Galli 2020, pogl. 1, str. 7-44]</em></strong>. Statisticke metode u ovoj fazi sluze za razumevanje i ciscenje podataka <strong><em>[Brownlee 2018, odelj. 3.3-3.4, str. 13-14]</em></strong>. Svako zapazanje se na kraju preslikava u korak pripreme podataka (odeljak 4).</p>
 <p>Za grafike se koriste histogram, <em>box plot</em> i <em>scatter plot</em> <strong><em>[Brownlee 2018, pogl. 5, str. 31-43]</em></strong>, sa jednom plavom bojom za pojedinacne serije, jednobojnom plavom skalom za intenzitet (cenu) i divergentnom skalom crveno-sivo-plavo za korelacije.</p>
-<div id="f506103b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:00.516817Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:00.516685Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:00.810322Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:00.809309Z&quot;}}" data-execution_count="11">
+<div id="f506103b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:55.267275Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:55.267141Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:55.544507Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:55.543862Z&quot;}}" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.colors <span class="im">import</span> LinearSegmentedColormap</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -3550,7 +3550,7 @@ Grupa sa potpuno istom cenom: 58%, medijana relativne razlike: 0.0%, razlika vec
 </div>
 <section id="ciljna-promenljiva" class="level3">
 <h3 class="anchored" data-anchor-id="ciljna-promenljiva">3.1 Ciljna promenljiva</h3>
-<div id="0dea7eb5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:00.812524Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:00.812319Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:01.150602Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:01.150138Z&quot;}}" data-execution_count="12">
+<div id="0dea7eb5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:55.546445Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:55.546200Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:55.925357Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:55.924748Z&quot;}}" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">3.4</span>))</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].hist(y_train, bins<span class="op">=</span><span class="dv">40</span>, color<span class="op">=</span>BLUE, edgecolor<span class="op">=</span><span class="st">&quot;white&quot;</span>, linewidth<span class="op">=</span><span class="fl">0.6</span>)</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].<span class="bu">set</span>(title<span class="op">=</span><span class="st">&quot;Trazena cena po m2&quot;</span>, xlabel<span class="op">=</span><span class="st">&quot;USD po m2&quot;</span>, ylabel<span class="op">=</span><span class="st">&quot;broj oglasa&quot;</span>)</span>
@@ -3594,7 +3594,7 @@ Oglasa na minimumu (893): 2, na maksimumu (4112): 1</code></pre>
 <section id="nedostajuce-vrednosti-i-tipovi" class="level4">
 <h4 class="anchored" data-anchor-id="nedostajuce-vrednosti-i-tipovi">Nedostajuce vrednosti i tipovi</h4>
 <p>Za svaki atribut se racuna broj i udeo nedostajucih vrednosti <strong><em>[Galli 2020, pogl. 1, recept “Quantifying missing data”, str. 15]</em></strong>.</p>
-<div id="edadf18e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:01.152681Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:01.152517Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:01.164545Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:01.163936Z&quot;}}" data-execution_count="13">
+<div id="edadf18e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:55.927012Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:55.926879Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:55.939080Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:55.938397Z&quot;}}" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>quality <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;tip&quot;</span>: eda[FEATURES].dtypes.astype(<span class="bu">str</span>),</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;nedostaje&quot;</span>: eda[FEATURES].isna().<span class="bu">sum</span>(),</span>
@@ -3665,7 +3665,7 @@ Oglasa na minimumu (893): 2, na maksimumu (4112): 1</code></pre>
 </div>
 </div>
 </div>
-<div id="cf7c22a5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:01.166076Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:01.165952Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:01.170019Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:01.169378Z&quot;}}" data-execution_count="14">
+<div id="cf7c22a5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:55.940297Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:55.940168Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:55.944522Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:55.943932Z&quot;}}" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;rooms:&quot;</span>, eda[<span class="st">&quot;rooms&quot;</span>].value_counts().sort_index().to_dict())</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;bedrooms:&quot;</span>, eda[<span class="st">&quot;bedrooms&quot;</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>).sort_index().to_dict())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -3677,7 +3677,7 @@ bedrooms: {&#39;1&#39;: 1221, &#39;10+&#39;: 1, &#39;2&#39;: 1163, &#39;3&#39;: 
 <li><code>rooms</code> i <code>bedrooms</code> su ucitani kao tekst jer sadrze vrednost <code>&quot;10+&quot;</code>. Po smislu su brojevi, pa ih treba pretvoriti u broj (<code>&quot;10+&quot;</code> u 10).</li>
 <li><code>balconies</code> i <code>balcony_area</code> nedostaju u oko 49% oglasa, i to gotovo uvek zajedno. Sledi provera da li “nedostaje” znaci “nema terasu”.</li>
 </ul>
-<div id="412c4800" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:01.171329Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:01.171208Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:01.176992Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:01.176359Z&quot;}}" data-execution_count="15">
+<div id="412c4800" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:55.945900Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:55.945747Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:55.951995Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:55.951398Z&quot;}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;balconies = 0 (eksplicitno bez terase): </span><span class="sc">{</span>(eda[<span class="st">&#39;balconies&#39;</span>] <span class="op">==</span> <span class="dv">0</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Oba </span><span class="ch">\&quot;</span><span class="ss">balkonska</span><span class="ch">\&quot;</span><span class="ss"> atributa nedostaju: </span><span class="sc">{</span>(eda[<span class="st">&#39;balconies&#39;</span>].isna() <span class="op">&amp;</span> eda[<span class="st">&#39;balcony_area&#39;</span>].isna())<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">, &quot;</span></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f&quot;nedostaje samo jedan: </span><span class="sc">{</span>(eda[<span class="st">&#39;balconies&#39;</span>].isna() <span class="op">^</span> eda[<span class="st">&#39;balcony_area&#39;</span>].isna())<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span>
@@ -3695,7 +3695,7 @@ nedostaje    1605.0</code></pre>
 <p>Vrednost 0 postoji (24 oglasa), pa nedostajuca vrednost ne znaci nuzno “nema terasu”, vec “nije navedeno”.</p>
 <p>Vrednost moze nedostajati potpuno slucajno (MCAR), slucajno u zavisnosti od drugih poznatih atributa (MAR) ili ne slucajno, u zavisnosti od informacije koju nemamo (MNAR) <strong><em>[Albon 2018, recept 4.10, str. 76-77]</em></strong>. Za terase je MNAR verovatna pretpostavka (prodavac mozda ne navodi terasu koje nema ili koju smatra nevaznom), ali se iz podataka ne moze dokazati; medijana cene se malo razlikuje izmedju dve grupe. Zato se nedostajuca vrednost menja medijanom uz indikator da je nedostajala: ako podatak nedostaje slucajno, dovoljna je zamena, a ako ne, informaciju nosi indikator <strong><em>[Galli 2020, pogl. 2, recept “Adding a missing value indicator variable”, str. 75]</em></strong>. Medijana se koristi umesto proseka jer raspodele nisu normalne <strong><em>[Galli 2020, pogl. 2, recept “Performing mean or median imputation”, str. 51]</em></strong>.</p>
 <p><code>bathroom_type_id</code> nedostaje u oko 21% oglasa. Po smislu je kategorija (1 kombinovano, 2 odvojeno, 3 vise kupatila), pa nedostajuca vrednost postaje posebna kategorija “nepoznato” <strong><em>[Galli 2020, pogl. 2, recept “Capturing missing values in a bespoke category”, str. 65]</em></strong>.</p>
-<div id="1405a52a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:01.178524Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:01.178386Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:01.185611Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:01.185044Z&quot;}}" data-execution_count="16">
+<div id="1405a52a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:55.953533Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:55.953406Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:55.960625Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:55.960049Z&quot;}}" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>bath <span class="op">=</span> eda[<span class="st">&quot;bathroom_type_id&quot;</span>].<span class="bu">map</span>({<span class="dv">1</span>: <span class="st">&quot;1 kombinovano&quot;</span>, <span class="dv">2</span>: <span class="st">&quot;2 odvojeno&quot;</span>, <span class="dv">3</span>: <span class="st">&quot;3 vise&quot;</span>}).fillna(<span class="st">&quot;nepoznato&quot;</span>)</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>eda.groupby(bath)[TARGET].agg([<span class="st">&quot;median&quot;</span>, <span class="st">&quot;size&quot;</span>]).rename(columns<span class="op">=</span>{<span class="st">&quot;median&quot;</span>: <span class="st">&quot;medijana cene po m2&quot;</span>, <span class="st">&quot;size&quot;</span>: <span class="st">&quot;broj oglasa&quot;</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="16">
@@ -3747,7 +3747,7 @@ nedostaje    1605.0</code></pre>
 <section id="netipicne-vrednosti" class="level4">
 <h4 class="anchored" data-anchor-id="netipicne-vrednosti">Netipicne vrednosti</h4>
 <p>Netipicna vrednost (<em>outlier</em>) je ona koja se toliko razlikuje od ostalih da izaziva sumnju da je nastala drugacijim mehanizmom <strong><em>[Galli 2020, pogl. 1, recept “Highlighting outliers”, str. 37, prema Hawkins 1980]</em></strong>. Asimetrija numerickih atributa daje brz pregled gde takve vrednosti mogu biti.</p>
-<div id="27eea045" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:01.186919Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:01.186797Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:01.212385Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:01.211954Z&quot;}}" data-execution_count="17">
+<div id="27eea045" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:55.961948Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:55.961812Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:55.989048Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:55.988402Z&quot;}}" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>numeric <span class="op">=</span> [<span class="st">&quot;area&quot;</span>, <span class="st">&quot;floor&quot;</span>, <span class="st">&quot;total_floors&quot;</span>, <span class="st">&quot;lat&quot;</span>, <span class="st">&quot;lng&quot;</span>, <span class="st">&quot;balconies&quot;</span>, <span class="st">&quot;balcony_area&quot;</span>,</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>           <span class="st">&quot;dist_to_metro&quot;</span>, <span class="st">&quot;dist_to_park&quot;</span>, <span class="st">&quot;dist_to_school&quot;</span>, <span class="st">&quot;dist_to_hospital&quot;</span>, <span class="st">&quot;dist_to_center&quot;</span>,</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>           <span class="st">&quot;cafes_500m&quot;</span>, <span class="st">&quot;shops_500m&quot;</span>]</span>
@@ -3947,7 +3947,7 @@ nedostaje    1605.0</code></pre>
 </div>
 </div>
 <p>Vecina atributa udaljenosti je asimetricna udesno (vecina stanova je blizu sadrzaja, a manji broj na periferiji), sto je ocekivano. Iskace <code>balcony_area</code> sa asimetrijom 31 i maksimumom od 1.111 m2, sto ne moze biti stvarna povrsina terase za stan od 140 m2. Pogledajmo najvece vrednosti:</p>
-<div id="3ed62e5b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:01.214318Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:01.214197Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:01.221607Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:01.220949Z&quot;}}" data-execution_count="18">
+<div id="3ed62e5b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:55.990912Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:55.990763Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:55.998139Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:55.997492Z&quot;}}" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>eda.nlargest(<span class="dv">5</span>, <span class="st">&quot;balcony_area&quot;</span>)[[<span class="st">&quot;area&quot;</span>, <span class="st">&quot;balconies&quot;</span>, <span class="st">&quot;balcony_area&quot;</span>, TARGET]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="18">
 <div>
@@ -4005,7 +4005,7 @@ nedostaje    1605.0</code></pre>
 </div>
 </div>
 </div>
-<div id="8aee60af" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:01.222880Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:01.222757Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:01.226330Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:01.225782Z&quot;}}" data-execution_count="19">
+<div id="8aee60af" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:55.999505Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:55.999376Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:56.002999Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:56.002416Z&quot;}}" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>bad_balcony <span class="op">=</span> eda[<span class="st">&quot;balcony_area&quot;</span>] <span class="op">&gt;</span> eda[<span class="st">&quot;area&quot;</span>]</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Oglasa u kojima je terasa veca od stana: </span><span class="sc">{</span>bad_balcony<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Sprat &lt;= 0 (prizemlje/suteren): </span><span class="sc">{</span>(eda[<span class="st">&#39;floor&#39;</span>] <span class="op">&lt;=</span> <span class="dv">0</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">, sprat veci od broja spratova zgrade: </span><span class="sc">{</span>(eda[<span class="st">&#39;floor&#39;</span>] <span class="op">&gt;</span> eda[<span class="st">&#39;total_floors&#39;</span>])<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span>
@@ -4025,7 +4025,7 @@ Povrsina stana: od 16.0 do 488.6 m2</code></pre>
 </section>
 <section id="kategoricki-atributi-i-cena" class="level3">
 <h3 class="anchored" data-anchor-id="kategoricki-atributi-i-cena">3.3 Kategoricki atributi i cena</h3>
-<div id="bb2194a7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:01.227699Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:01.227551Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:01.451509Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:01.450736Z&quot;}}" data-execution_count="20">
+<div id="bb2194a7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:56.004323Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:56.004197Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:56.249306Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:56.248610Z&quot;}}" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> boxplot_by(ax, column, title):</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    order <span class="op">=</span> eda.groupby(column)[TARGET].median().sort_values().index</span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    groups <span class="op">=</span> [eda.loc[eda[column] <span class="op">==</span> level, TARGET] <span class="cf">for</span> level <span class="kw">in</span> order]</span>
@@ -4056,7 +4056,7 @@ Povrsina stana: od 16.0 do 488.6 m2</code></pre>
 <li><strong>Tip gradnje:</strong> zgrade u izgradnji su najjeftinije po m2, a starogradnja je skuplja od novogradnje. To je verovatno zato sto je starogradnja vise zastupljena u centralnim naseljima, dok se nove zgrade grade na periferiji; tip gradnje i lokacija su povezani.</li>
 </ul>
 <p>Naselje (<code>urban_name</code>) ima mnogo nivoa, pa se umesto grafika gleda broj razlicitih vrednosti (kardinalnost) i koliko su pojedine vrednosti retke <strong><em>[Galli 2020, pogl. 1, recepti “Determining cardinality in categorical variables” i “Pinpointing rare categories in categorical variables”, str. 18-24]</em></strong>:</p>
-<div id="9d6de507" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:01.453095Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:01.452936Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:01.463130Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:01.462754Z&quot;}}" data-execution_count="21">
+<div id="9d6de507" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:56.250788Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:56.250624Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:56.263311Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:56.262704Z&quot;}}" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> eda[<span class="st">&quot;urban_name&quot;</span>].value_counts()</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Broj naselja: </span><span class="sc">{</span><span class="bu">len</span>(counts)<span class="sc">}</span><span class="ss">, nedostaje: </span><span class="sc">{</span>eda[<span class="st">&#39;urban_name&#39;</span>]<span class="sc">.</span>isna()<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">&quot;</span>)</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Naselja sa manje od 10 oglasa: </span><span class="sc">{</span>(counts <span class="op">&lt;</span> <span class="dv">10</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> (ukupno </span><span class="sc">{</span>counts[counts <span class="op">&lt;</span> <span class="dv">10</span>]<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> oglasa)&quot;</span>)</span>
@@ -4135,7 +4135,7 @@ Naselja sa manje od 10 oglasa: 19 (ukupno 72 oglasa)</code></pre>
 </section>
 <section id="prostorni-raspored-cene" class="level3">
 <h3 class="anchored" data-anchor-id="prostorni-raspored-cene">3.4 Prostorni raspored cene</h3>
-<div id="739aef4e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:01.464940Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:01.464819Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:01.643949Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:01.643094Z&quot;}}" data-execution_count="22">
+<div id="739aef4e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:56.264954Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:56.264814Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:56.454685Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:56.453877Z&quot;}}" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>FREEDOM_SQUARE <span class="op">=</span> (<span class="fl">44.8015</span>, <span class="fl">41.6934</span>)  <span class="co"># (lng, lat)</span></span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="co"># skuplji oglasi se crtaju poslednji, da ih ne prekriju jeftiniji; prikaz je ogranicen na</span></span>
@@ -4170,7 +4170,7 @@ Naselja sa manje od 10 oglasa: 19 (ukupno 72 oglasa)</code></pre>
 <section id="numericki-atributi-i-cena" class="level3">
 <h3 class="anchored" data-anchor-id="numericki-atributi-i-cena">3.5 Numericki atributi i cena</h3>
 <p>Za odnose se koristi Spirmanova korelacija rangova. Pirsonov koeficijent meri samo linearnu vezu i osetljiv je na ekstremne vrednosti, kojih zbog asimetricnih raspodela (3.1, 3.2) ovde ima; Spirmanov meri bilo kakvu monotonu (rastucu ili opadajucu) vezu, ukljucujuci nelinearne, i ne pretpostavlja oblik raspodele <strong><em>[Brownlee 2018, odelj. 27.2, str. 225-226 i odelj. 27.4, str. 228]</em></strong>. To je Pirsonov koeficijent izracunat na rangovima umesto na vrednostima, pa ne zavisi od asimetrije, a ekstremne vrednosti uticu na njega samo kroz svoj rang. <code>rooms</code> i <code>bedrooms</code> se za ovu analizu pretvaraju u brojeve.</p>
-<div id="0d98e20e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:01.645662Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:01.645523Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:01.835912Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:01.835114Z&quot;}}" data-execution_count="23">
+<div id="0d98e20e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:56.456398Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:56.456257Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:56.656097Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:56.655441Z&quot;}}" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> to_count(column):</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># &quot;10+&quot; -&gt; 10, zatim broj (3.2); ista funkcija se koristi i u pipeline-u (5.3)</span></span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.to_numeric(column.astype(<span class="st">&quot;string&quot;</span>).<span class="bu">str</span>.replace(<span class="st">&quot;+&quot;</span>, <span class="st">&quot;&quot;</span>, regex<span class="op">=</span><span class="va">False</span>), errors<span class="op">=</span><span class="st">&quot;coerce&quot;</span>)</span>
@@ -4204,7 +4204,7 @@ Naselja sa manje od 10 oglasa: 19 (ukupno 72 oglasa)</code></pre>
 <li>Atributi velicine stana (<code>area</code>, <code>rooms_n</code>, <code>bedrooms_n</code>) i sprat gotovo nisu povezani sa cenom po m2. To potvrdjuje izbor ciljne promenljive: cena po m2 zaista meri lokaciju i kvalitet, a ne velicinu stana.</li>
 <li>Slaba monotona korelacija ne znaci da atribut nije koristan (npr. uticaj sprata moze biti nelinearan), sto ce pokazati modeli.</li>
 </ul>
-<div id="067a4d86" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:01.837428Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:01.837289Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:02.124348Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:02.123638Z&quot;}}" data-execution_count="24">
+<div id="067a4d86" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:56.657794Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:56.657658Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:56.963310Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:56.962465Z&quot;}}" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>corr <span class="op">=</span> eda[numeric_all].corr(method<span class="op">=</span><span class="st">&quot;spearman&quot;</span>)</span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">8.5</span>, <span class="dv">7</span>))</span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> ax.imshow(corr, cmap<span class="op">=</span>DIVERGING, vmin<span class="op">=-</span><span class="dv">1</span>, vmax<span class="op">=</span><span class="dv">1</span>)</span>
@@ -4518,7 +4518,7 @@ Naselja sa manje od 10 oglasa: 19 (ukupno 72 oglasa)</code></pre>
 <h3 class="anchored" data-anchor-id="nacin-validacije">5.2 Nacin validacije</h3>
 <p>Modeli se porede <strong>unakrsnom validacijom sa 5 delova</strong> (<em>k-fold cross-validation</em>) na trening skupu: model se 5 puta obucava na 4 dela i ocenjuje na preostalom, a rezultat je prosek ocena <strong><em>[James et al. 2023, odelj. 5.1.3, str. 206; Albon 2018, recept 11.1, str. 179-181]</em></strong>. Uobicajeno je <span class="math inline">\(k = 5\)</span> ili <span class="math inline">\(k = 10\)</span> <strong><em>[Brownlee 2018, odelj. 18.3, str. 145; James et al. 2023, odelj. 5.1.4, str. 208]</em></strong>; izabrano je 5 jer <em>stacking</em> u sebi ima jos jednu unakrsnu validaciju (5.10), a svaki validacioni deo i dalje ima oko 620 oglasa.</p>
 <p>Delovi su stratifikovani po decilima cene (kao u odeljku 2), izracunati jednom i sacuvani u <code>CV_SPLITS</code>, pa se <strong>svi modeli i sve kombinacije hiperparametara ocenjuju na istim podelama i istom metrikom</strong>. Uz prosek se prikazuje i standardna devijacija ocena po delovima <strong><em>[Brownlee 2018, odelj. 18.2, str. 144]</em></strong>. Za svaki model cuvaju se i predvidjanja van delova (<em>out-of-fold</em>), svako dobijeno od modela koji taj oglas nije video pri obucavanju; ona sluze za kasniju analizu gresaka.</p>
-<div id="a2650e56" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:02.126041Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:02.125894Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:02.136672Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:02.135993Z&quot;}}" data-execution_count="25">
+<div id="a2650e56" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:56.965192Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:56.965024Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:56.977215Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:56.976525Z&quot;}}" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.base <span class="im">import</span> clone</span>
@@ -4583,7 +4583,7 @@ Naselja sa manje od 10 oglasa: 19 (ukupno 72 oglasa)</code></pre>
 </ul></li>
 </ol>
 <p>Zato postoje dve varijante: <code>preprocessing(&quot;linear&quot;)</code> za linearne modele i <code>preprocessing(&quot;tree&quot;)</code> za modele zasnovane na stablima, kojima skaliranje i logaritam ne menjaju moguce podele (odeljak 4).</p>
-<div id="7a91e18f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:02.138242Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:02.138118Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:02.277212Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:02.276212Z&quot;}}" data-execution_count="26">
+<div id="7a91e18f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:56.978701Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:56.978540Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:20:57.127870Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:20:57.127161Z&quot;}}" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.compose <span class="im">import</span> ColumnTransformer</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.impute <span class="im">import</span> SimpleImputer</span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> make_pipeline</span>
@@ -4659,7 +4659,7 @@ Spojeno u zajednicku kolonu (urban_name): 19 kategorija</code></pre>
 </ul>
 <p><strong>Logaritmovana ciljna promenljiva.</strong> Svaki model se ocenjuje i u varijanti koja uci <span class="math inline">\(\log(y)\)</span>, a predvidjanje vraca funkcijom <span class="math inline">\(\exp\)</span> (<code>TransformedTargetRegressor</code>). Model sa kvadratnom greskom na log skali predvidja uslovni prosek od <span class="math inline">\(\log Y\)</span>; <span class="math inline">\(\exp\)</span> tog proseka je geometrijska sredina cene, koja je jednaka uslovnoj medijani ako su greske na log skali simetricne (npr. kod log-normalne raspodele). Tada je predvidjanje uskladjeno sa MAE (5.1), dok bi po MSE bilo pristrasno nanize, jer je <span class="math inline">\(\exp(E[\log Y]) \le E[Y]\)</span> (Jensenova nejednakost).</p>
 <p>Hiperparametri su u ovom koraku podrazumevani; podesavanje sledi u narednom koraku, na istim podelama.</p>
-<div id="fd74ad0d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:02.278813Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:02.278666Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:05.687729Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:05.687009Z&quot;}}" data-execution_count="27">
+<div id="fd74ad0d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:20:57.129565Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:20:57.129407Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:21:00.879353Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:21:00.878487Z&quot;}}" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.compose <span class="im">import</span> TransformedTargetRegressor</span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.dummy <span class="im">import</span> DummyRegressor</span>
 <span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> RandomForestRegressor</span>
@@ -4696,7 +4696,7 @@ random forest, log cena: MAE = 217.3 (SD 2.5), R2 = 0.628</code></pre>
 <h3 class="anchored" data-anchor-id="boosting">5.5 Boosting</h3>
 <p><em>Gradient boosting</em> gradi stabla jedno za drugim: svako novo, malo stablo uci na rezidualima (greskama) dosadasnjeg modela, pa se model postepeno popravlja tamo gde najvise gresi, a stopa ucenja (<em>learning rate</em>) usporava taj proces i smanjuje preprilagodjavanje <strong><em>[James et al. 2023, odelj. 8.2.3, str. 347-349; Albon 2018, recept 14.10, str. 247-248]</em></strong>. Dok <em>random forest</em> prvenstveno smanjuje varijansu usrednjavanjem nezavisnih stabala, boosting prvenstveno smanjuje pristrasnost, pa je prirodna dopuna.</p>
 <p>Koristi se <code>HistGradientBoostingRegressor</code>, varijanta koja numericke atribute pre ucenja deli u najvise 255 intervala (histogram), sto ubrzava trazenje podela na velikim skupovima i radi brzo na procesoru bez graficke kartice <strong><em>[scikit-learn, “Histogram-Based Gradient Boosting”]</em></strong>. Koristi isti pipeline za stabla kao i <em>random forest</em>.</p>
-<div id="5acd07c0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:05.689793Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:05.689636Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:07.972265Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:07.971536Z&quot;}}" data-execution_count="28">
+<div id="5acd07c0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:21:00.880835Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:21:00.880695Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:21:03.387466Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:21:03.386587Z&quot;}}" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> HistGradientBoostingRegressor</span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -4714,7 +4714,7 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 </section>
 <section id="rezultati-pre-podesavanja-hiperparametara-i-dodatnog-feature-engineering-a" class="level3">
 <h3 class="anchored" data-anchor-id="rezultati-pre-podesavanja-hiperparametara-i-dodatnog-feature-engineering-a">5.6 Rezultati pre podesavanja hiperparametara i dodatnog feature engineering-a</h3>
-<div id="04e5dff2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:07.973731Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:07.973580Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:08.123929Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:08.123413Z&quot;}}" data-execution_count="29">
+<div id="04e5dff2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:21:03.389514Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:21:03.389350Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:21:03.544230Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:21:03.543588Z&quot;}}" data-execution_count="29">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>display(results_table())</span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>RF, RIDGE <span class="op">=</span> <span class="st">&quot;random forest, log cena&quot;</span>, <span class="st">&quot;ridge, log cena&quot;</span></span>
@@ -4758,7 +4758,7 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 <td>12.1</td>
 <td>46.4</td>
 <td>0.628</td>
-<td>1.4</td>
+<td>1.7</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">gradient boosting, log cena</th>
@@ -4767,7 +4767,7 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 <td>12.1</td>
 <td>46.1</td>
 <td>0.641</td>
-<td>1.1</td>
+<td>1.3</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">gradient boosting</th>
@@ -4776,7 +4776,7 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 <td>12.5</td>
 <td>45.9</td>
 <td>0.649</td>
-<td>1.1</td>
+<td>1.2</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">random forest</th>
@@ -4785,7 +4785,7 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 <td>12.6</td>
 <td>45.9</td>
 <td>0.634</td>
-<td>1.5</td>
+<td>1.6</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">ridge, log cena</th>
@@ -4830,7 +4830,7 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 </div>
 </div>
 </div>
-<div id="8f802c80" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:08.125987Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:08.125816Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:08.138856Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:08.138171Z&quot;}}" data-execution_count="30">
+<div id="8f802c80" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:21:03.545999Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:21:03.545813Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:21:03.559783Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:21:03.559036Z&quot;}}" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># poredjenje po istim delovima: razlika MAE svakog modela i najboljeg pojedinacnog modela</span></span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>reference <span class="op">=</span> <span class="st">&quot;random forest, log cena&quot;</span></span>
 <span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>paired <span class="op">=</span> pd.DataFrame({name: cv_results[name][<span class="st">&quot;MAE po delovima&quot;</span>] <span class="op">-</span> cv_results[reference][<span class="st">&quot;MAE po delovima&quot;</span>]</span>
@@ -4965,7 +4965,7 @@ gradient boosting, log cena: MAE = 218.4 (SD 5.2), R2 = 0.641</code></pre>
 </ul>
 <p><strong>Samo za boosting:</strong> <code>HistGradientBoostingRegressor</code> moze da deli direktno po kategorijama, tako sto pri jednoj podeli kategorije rasporedi u dve grupe <strong><em>[scikit-learn, “Categorical Features Support”]</em></strong>. Kod <em>one-hot</em> kodiranja jedna podela moze da odvoji samo jedno naselje od svih ostalih. Kategorije se tada samo numerisu (<code>OrdinalEncoder</code>), a retke se spajaju kao i ranije; numericki atributi se i dalje dopunjavaju medijanom uz indikator, pa se menja samo kodiranje kategorija. Posebno se proverava i druga promena: boosting moze sam da obradi nedostajuce vrednosti, tako sto pri svakoj podeli uci na koju stranu one idu <strong><em>[scikit-learn, “Missing values support”]</em></strong>, pa zamena medijanom nije potrebna.</p>
 <p><strong>Pravilo odluke.</strong> Promena se zadrzava za dati model ako smanjuje prosecan MAE i bolja je u bar 4 od 5 delova. Razlike od 1 do 2 USD po m2 manje su od standardne devijacije po delovima (5.6), pa sam prosek nije dovoljan; uslov po delovima koristi uparenost poredjenja.</p>
-<div id="89b8f416" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:08.140387Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:08.140261Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:08.184569Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:08.183920Z&quot;}}" data-execution_count="31">
+<div id="89b8f416" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:21:03.561500Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:21:03.561316Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:21:03.611517Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:21:03.610746Z&quot;}}" data-execution_count="31">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.base <span class="im">import</span> BaseEstimator, TransformerMixin</span>
 <span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> KFold, cross_val_predict</span>
 <span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.neighbors <span class="im">import</span> KNeighborsRegressor</span>
@@ -5183,7 +5183,7 @@ Medijana cene po m2: nizak sprat 1600.0 | poslednji sprat 1531.0 | ostali 1640.0
 </div>
 </div>
 </div>
-<div id="b08b640d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:08.186337Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:08.186180Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:40.464308Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:40.463601Z&quot;}}" data-execution_count="32">
+<div id="b08b640d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:21:03.613259Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:21:03.613057Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:21:36.941076Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:21:36.940343Z&quot;}}" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>ALL <span class="op">=</span> <span class="bu">tuple</span>(FEATURE_GROUPS)</span>
 <span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>ablation <span class="op">=</span> {}  <span class="co"># model -&gt; lista (varijanta, naziv u cv_results)</span></span>
 <span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -5268,7 +5268,7 @@ boosting: kategorije bez one-hot + sprat + oblik stana + nedostajuce vrednosti b
 </div>
 </div>
 <p>Ispod je pregled: MAE svake varijante, promena u odnosu na pipeline iz 5.3 (negativno = bolje) i u koliko delova je varijanta bolja.</p>
-<div id="e23ece0a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:40.465823Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:40.465684Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:40.489569Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:40.489088Z&quot;}}" data-execution_count="33">
+<div id="e23ece0a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:21:36.942680Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:21:36.942470Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:21:36.966501Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:21:36.965869Z&quot;}}" data-execution_count="33">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
 <span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> family, variants <span class="kw">in</span> ablation.items():</span>
 <span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>    base <span class="op">=</span> cv_results[variants[<span class="dv">0</span>][<span class="dv">1</span>]][<span class="st">&quot;MAE po delovima&quot;</span>]</span>
@@ -5353,7 +5353,7 @@ boosting: kategorije bez one-hot + sprat + oblik stana + nedostajuce vrednosti b
 <td>-1.8</td>
 <td>-0.7</td>
 <td>4.0</td>
-<td>0.5</td>
+<td>0.6</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">+ splajnovi sa rotiranim koordinatama</th>
@@ -5361,7 +5361,7 @@ boosting: kategorije bez one-hot + sprat + oblik stana + nedostajuce vrednosti b
 <td>-3.0</td>
 <td>-1.2</td>
 <td>5.0</td>
-<td>0.6</td>
+<td>0.7</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">+ cena okoline</th>
@@ -5410,7 +5410,7 @@ boosting: kategorije bez one-hot + sprat + oblik stana + nedostajuce vrednosti b
 <td>0.2</td>
 <td>0.1</td>
 <td>3.0</td>
-<td>1.9</td>
+<td>2.0</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">+ sve tri grupe</th>
@@ -5426,7 +5426,7 @@ boosting: kategorije bez one-hot + sprat + oblik stana + nedostajuce vrednosti b
 <td>8.2</td>
 <td>3.8</td>
 <td>0.0</td>
-<td>1.8</td>
+<td>2.0</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">+ nedostajuce vrednosti bez zamene</th>
@@ -5434,7 +5434,7 @@ boosting: kategorije bez one-hot + sprat + oblik stana + nedostajuce vrednosti b
 <td>0.4</td>
 <td>0.2</td>
 <td>2.0</td>
-<td>1.6</td>
+<td>1.7</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">+ sprat + oblik stana</th>
@@ -5442,7 +5442,7 @@ boosting: kategorije bez one-hot + sprat + oblik stana + nedostajuce vrednosti b
 <td>-1.3</td>
 <td>-0.6</td>
 <td>4.0</td>
-<td>1.8</td>
+<td>1.9</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">+ sprat + oblik stana + nedostajuce vrednosti bez zamene</th>
@@ -5467,7 +5467,7 @@ boosting: kategorije bez one-hot + sprat + oblik stana + nedostajuce vrednosti b
 <td>-1.8</td>
 <td>-0.8</td>
 <td>4.0</td>
-<td>1.2</td>
+<td>1.3</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">+ oblik stana</th>
@@ -5483,7 +5483,7 @@ boosting: kategorije bez one-hot + sprat + oblik stana + nedostajuce vrednosti b
 <td>0.4</td>
 <td>0.2</td>
 <td>3.0</td>
-<td>1.2</td>
+<td>1.3</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">+ sve tri grupe</th>
@@ -5491,7 +5491,7 @@ boosting: kategorije bez one-hot + sprat + oblik stana + nedostajuce vrednosti b
 <td>-1.2</td>
 <td>-0.6</td>
 <td>3.0</td>
-<td>1.3</td>
+<td>1.4</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">+ cena okoline</th>
@@ -5499,7 +5499,7 @@ boosting: kategorije bez one-hot + sprat + oblik stana + nedostajuce vrednosti b
 <td>1.9</td>
 <td>0.9</td>
 <td>2.0</td>
-<td>1.3</td>
+<td>1.4</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">+ nedostajuce vrednosti bez zamene</th>
@@ -5507,7 +5507,7 @@ boosting: kategorije bez one-hot + sprat + oblik stana + nedostajuce vrednosti b
 <td>0.2</td>
 <td>0.1</td>
 <td>2.0</td>
-<td>1.3</td>
+<td>1.2</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">kategorije bez one-hot kodiranja</th>
@@ -5523,7 +5523,7 @@ boosting: kategorije bez one-hot + sprat + oblik stana + nedostajuce vrednosti b
 <td>-4.1</td>
 <td>-1.9</td>
 <td>4.0</td>
-<td>1.0</td>
+<td>1.1</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">kategorije bez one-hot + sprat + oblik stana</th>
@@ -5642,7 +5642,7 @@ boosting: kategorije bez one-hot + sprat + oblik stana + nedostajuce vrednosti b
 </tbody>
 </table>
 <p>Kombinacija promena nije nuzno zbir pojedinacnih efekata, pa se izabrane varijante proveravaju jos jednom zajedno (sledeca celija).</p>
-<div id="5ff7c7f8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:40.491287Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:40.491120Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:42.288324Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:42.287587Z&quot;}}" data-execution_count="34">
+<div id="5ff7c7f8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:21:36.968129Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:21:36.967997Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:21:38.792725Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:21:38.792006Z&quot;}}" data-execution_count="34">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co"># pipeline v2: za svaki model zadrzavaju se promene koje zadovoljavaju pravilo odluke (tabela iznad)</span></span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>evaluate(<span class="st">&quot;ridge: v2 (sprat + splajnovi sa rotiranim koordinatama + cena okoline)&quot;</span>,</span>
 <span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>         ridge_v2(groups<span class="op">=</span>(<span class="st">&quot;sprat&quot;</span>, <span class="st">&quot;rotirane koordinate&quot;</span>), splines<span class="op">=</span><span class="va">True</span>, neighbor<span class="op">=</span><span class="va">True</span>))</span>
@@ -5799,7 +5799,7 @@ boosting: v2 (kategorije bez one-hot + sprat + oblik stana, bez zamene nedostaju
 </table>
 <p><strong>Pipeline po vrsti algoritma.</strong> Linearni v2 (splajnovi i cena okoline, 5.7) izabran je za regularizovani linearni model. Linearna regresija i Huber nemaju dovoljno jaku kaznu, a baza splajnova je kolinearna (zbir baznih funkcija svakog atributa jednak je 1, kao i slobodni clan). Linearna regresija bez kazne na takvim atributima daje nestabilne koeficijente i u probi je u jednom delu davala besmislena predvidjanja, pa ova dva modela koriste standardizovane atribute iz 5.3 sa atributima sprata. Isti pipeline koriste i modeli zasnovani na rastojanju (kNN, SVR): splajnovi bi im samo povecali broj dimenzija. Cena okoline za njih nije proveravana, jer je u 5.7 izabrana za linearni model; moguce je da bi im pomogla. Radi poredjenja, i ridge se ocenjuje i na ovom pipeline-u. Modeli zasnovani na stablima koriste pipeline za <em>random forest</em> iz 5.7.</p>
 <p><em>Random forest</em> i <em>extra trees</em> su po konstrukciji ansambli (usrednjavanje mnogo stabala). Prikazuju se u istoj tabeli jer ih scikit-learn i literatura tretiraju kao zasebne algoritme, ali su u tabeli oznaceni, a boosting iz 5.7 dodat je samo kao referenca.</p>
-<div id="f5475486" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:42.290010Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:42.289878Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:50.586158Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:50.585480Z&quot;}}" data-execution_count="35">
+<div id="f5475486" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:21:38.794244Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:21:38.794098Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:21:47.202133Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:21:47.201469Z&quot;}}" data-execution_count="35">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> ExtraTreesRegressor</span>
 <span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> HuberRegressor, Lasso, LinearRegression</span>
 <span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.neighbors <span class="im">import</span> KNeighborsRegressor</span>
@@ -5844,7 +5844,7 @@ random forest [stabla v2]: MAE = 216.0 (SD 3.3), R2 = 0.634
 extra trees [stabla v2]: MAE = 213.2 (SD 4.9), R2 = 0.628</code></pre>
 </div>
 </div>
-<div id="3249f3c3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:50.587452Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:50.587317Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:50.603146Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:50.602538Z&quot;}}" data-execution_count="36">
+<div id="3249f3c3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:21:47.203420Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:21:47.203285Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:21:47.218442Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:21:47.217852Z&quot;}}" data-execution_count="36">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>reference <span class="op">=</span> <span class="st">&quot;ridge [linearni v2]&quot;</span></span>
 <span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>ref_folds <span class="op">=</span> cv_results[reference][<span class="st">&quot;MAE po delovima&quot;</span>]</span>
 <span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
@@ -5946,7 +5946,7 @@ extra trees [stabla v2]: MAE = 213.2 (SD 4.9), R2 = 0.628</code></pre>
 <td>40.4</td>
 <td>0.562</td>
 <td>NaN</td>
-<td>0.7</td>
+<td>0.8</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Huber</th>
@@ -5958,7 +5958,7 @@ extra trees [stabla v2]: MAE = 213.2 (SD 4.9), R2 = 0.628</code></pre>
 <td>39.7</td>
 <td>0.525</td>
 <td>1.0</td>
-<td>0.9</td>
+<td>1.0</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">linearna regresija</th>
@@ -6083,7 +6083,7 @@ extra trees [stabla v2]: MAE = 213.2 (SD 4.9), R2 = 0.628</code></pre>
 </table>
 <p>SVR i ridge v2 su <strong>dva pojedinacna modela zasnovana na razlicitim algoritmima</strong> koje zadatak trazi. Po MAE nisu najbolji, ali su najbolji medju modelima koji nisu ansambli. <em>Extra trees</em> i boosting su ansambli i u zavrsnom poredjenju predstavljaju stranu ansambala. Lasso, Huber i linearna regresija se ne biraju jer su po MAE bliski ridge regresiji, a iste su vrste; jedno stablo i kNN ne biraju se jer su znatno slabiji. Izbor se zasniva samo na unakrsnoj validaciji na trening skupu. Ansambli u 5.10 ne grade se samo od ova cetiri modela, vec od svih 11 iz 5.8, jer model koji je sam slabiji moze ipak doprineti kombinaciji.</p>
 <p>Tabela ispod dopunjuje MAE dvema merama koje se lakse tumace: medijanom apsolutne greske i udelom oglasa kod kojih je greska manja od 10% stvarne cene. Obe su izracunate iz predvidjanja van delova (5.2), pa svaki oglas predvidja model koji ga nije video.</p>
-<div id="3ab0fca2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:50.604732Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:50.604587Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:50.616320Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:50.615744Z&quot;}}" data-execution_count="37">
+<div id="3ab0fca2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:21:47.219724Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:21:47.219577Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:21:47.230662Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:21:47.230096Z&quot;}}" data-execution_count="37">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>CHOSEN <span class="op">=</span> {  <span class="co"># naziv -&gt; (vrsta, naziv u cv_results)</span></span>
 <span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;SVR (RBF kernel)&quot;</span>: (<span class="st">&quot;zasnovan na rastojanju&quot;</span>, <span class="st">&quot;SVR (RBF kernel) [standardizovani + sprat]&quot;</span>),</span>
 <span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;ridge v2&quot;</span>: (<span class="st">&quot;linearni&quot;</span>, <span class="st">&quot;ridge [linearni v2]&quot;</span>),</span>
@@ -6176,7 +6176,7 @@ extra trees [stabla v2]: MAE = 213.2 (SD 4.9), R2 = 0.628</code></pre>
 </div>
 <p>MAE je kod svih modela veci od medijane apsolutne greske (npr. kod boosting-a 211 prema 135 USD po m2): vecina oglasa predvidja se tacnije od proseka, a manji broj oglasa sa velikom greskom povecava MAE. Boosting i <em>extra trees</em> pogadjaju cenu sa greskom manjom od 10% za oko 57-58% oglasa, a SVR i ridge za oko polovinu.</p>
 <p><strong>Sta greska znaci na jednom stanu.</strong> Za primer je izabran tipican stan iz trening skupa: povrsina od 55 do 65 m2 i cena po m2 najbliza medijani. Predvidjanja su van delova, pa je svaki model ovaj stan predvideo kao nov oglas.</p>
-<div id="9bad44ed" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:50.617634Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:50.617493Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:50.628490Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:50.627904Z&quot;}}" data-execution_count="38">
+<div id="9bad44ed" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:21:47.231916Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:21:47.231789Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:21:47.242168Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:21:47.241613Z&quot;}}" data-execution_count="38">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="co"># tipican stan iz trening skupa: povrsina 55-65 m2, cena po m2 najbliza medijani (bez test skupa)</span></span>
 <span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>typical <span class="op">=</span> y_train[X_train[<span class="st">&quot;area&quot;</span>].between(<span class="dv">55</span>, <span class="dv">65</span>)]</span>
 <span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>example <span class="op">=</span> (typical <span class="op">-</span> y_train.median()).<span class="bu">abs</span>().sort_values(kind<span class="op">=</span><span class="st">&quot;stable&quot;</span>).index[<span class="dv">0</span>]</span>
@@ -6279,7 +6279,7 @@ Stvarna cena: 1615 USD po m2, ukupno 104,975 USD
 <li>udeo oglasa na kojima jedan model gresi manje od drugog: ako je blizu 50%, ni jedan model nije bolji na vecini oglasa, pa se njihove prednosti mogu kombinovati.</li>
 </ul>
 <p>Ova analiza je samo istrazivacka i sluzi za izbor kombinacija. Sami ansambli se obucavaju i ocenjuju unutar istih <code>CV_SPLITS</code>, kao i svi ostali modeli.</p>
-<div id="846f061b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:50.629845Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:50.629709Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:56:50.723817Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:56:50.723036Z&quot;}}" data-execution_count="39">
+<div id="846f061b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:21:47.243607Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:21:47.243455Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:21:47.334060Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:21:47.333259Z&quot;}}" data-execution_count="39">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>POOL <span class="op">=</span> {  <span class="co"># kratak naziv -&gt; naziv u cv_results; svi modeli iz poredjenja u 5.8</span></span>
 <span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;linearna regresija&quot;</span>: <span class="st">&quot;linearna regresija [standardizovani + sprat]&quot;</span>,</span>
 <span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;ridge&quot;</span>: <span class="st">&quot;ridge [standardizovani + sprat]&quot;</span>,</span>
@@ -6307,359 +6307,359 @@ Stvarna cena: 1615 USD po m2, ukupno 104,975 USD
 </div>
 <div class="cell-output cell-output-display">
 <style type="text/css">
-#T_87996_row0_col0, #T_87996_row0_col1, #T_87996_row1_col0, #T_87996_row1_col1, #T_87996_row2_col2, #T_87996_row3_col3, #T_87996_row4_col4, #T_87996_row5_col5, #T_87996_row6_col6, #T_87996_row7_col7, #T_87996_row8_col8, #T_87996_row9_col9, #T_87996_row10_col10 {
+#T_a26bd_row0_col0, #T_a26bd_row0_col1, #T_a26bd_row1_col0, #T_a26bd_row1_col1, #T_a26bd_row2_col2, #T_a26bd_row3_col3, #T_a26bd_row4_col4, #T_a26bd_row5_col5, #T_a26bd_row6_col6, #T_a26bd_row7_col7, #T_a26bd_row8_col8, #T_a26bd_row9_col9, #T_a26bd_row10_col10 {
 background-color: #08306b;
 color: #f1f1f1;
 }
-#T_87996_row0_col2, #T_87996_row1_col2, #T_87996_row2_col0, #T_87996_row2_col1 {
+#T_a26bd_row0_col2, #T_a26bd_row1_col2, #T_a26bd_row2_col0, #T_a26bd_row2_col1 {
 background-color: #083e81;
 color: #f1f1f1;
 }
-#T_87996_row0_col3, #T_87996_row3_col0 {
+#T_a26bd_row0_col3, #T_a26bd_row3_col0 {
 background-color: #084c95;
 color: #f1f1f1;
 }
-#T_87996_row0_col4, #T_87996_row1_col4, #T_87996_row4_col0, #T_87996_row4_col1 {
+#T_a26bd_row0_col4, #T_a26bd_row1_col4, #T_a26bd_row4_col0, #T_a26bd_row4_col1 {
 background-color: #083471;
 color: #f1f1f1;
 }
-#T_87996_row0_col5, #T_87996_row5_col0 {
+#T_a26bd_row0_col5, #T_a26bd_row5_col0 {
 background-color: #61a7d2;
 color: #f1f1f1;
 }
-#T_87996_row0_col6, #T_87996_row0_col10, #T_87996_row6_col0, #T_87996_row10_col0 {
+#T_a26bd_row0_col6, #T_a26bd_row0_col10, #T_a26bd_row6_col0, #T_a26bd_row10_col0 {
 background-color: #2b7bba;
 color: #f1f1f1;
 }
-#T_87996_row0_col7, #T_87996_row7_col0 {
+#T_a26bd_row0_col7, #T_a26bd_row7_col0 {
 background-color: #ebf3fb;
 color: #000000;
 }
-#T_87996_row0_col8, #T_87996_row8_col0 {
+#T_a26bd_row0_col8, #T_a26bd_row8_col0 {
 background-color: #3d8dc4;
 color: #f1f1f1;
 }
-#T_87996_row0_col9, #T_87996_row9_col0 {
+#T_a26bd_row0_col9, #T_a26bd_row9_col0 {
 background-color: #539ecd;
 color: #f1f1f1;
 }
-#T_87996_row1_col3, #T_87996_row3_col1 {
+#T_a26bd_row1_col3, #T_a26bd_row3_col1 {
 background-color: #084a91;
 color: #f1f1f1;
 }
-#T_87996_row1_col5, #T_87996_row5_col1 {
+#T_a26bd_row1_col5, #T_a26bd_row5_col1 {
 background-color: #5da5d1;
 color: #f1f1f1;
 }
-#T_87996_row1_col6, #T_87996_row6_col1 {
+#T_a26bd_row1_col6, #T_a26bd_row6_col1 {
 background-color: #2979b9;
 color: #f1f1f1;
 }
-#T_87996_row1_col7, #T_87996_row7_col1 {
+#T_a26bd_row1_col7, #T_a26bd_row7_col1 {
 background-color: #eaf2fb;
 color: #000000;
 }
-#T_87996_row1_col8, #T_87996_row8_col1 {
+#T_a26bd_row1_col8, #T_a26bd_row8_col1 {
 background-color: #3a8ac2;
 color: #f1f1f1;
 }
-#T_87996_row1_col9, #T_87996_row9_col1 {
+#T_a26bd_row1_col9, #T_a26bd_row9_col1 {
 background-color: #529dcc;
 color: #f1f1f1;
 }
-#T_87996_row1_col10, #T_87996_row10_col1 {
+#T_a26bd_row1_col10, #T_a26bd_row10_col1 {
 background-color: #2a7ab9;
 color: #f1f1f1;
 }
-#T_87996_row2_col3, #T_87996_row3_col2 {
+#T_a26bd_row2_col3, #T_a26bd_row3_col2 {
 background-color: #084285;
 color: #f1f1f1;
 }
-#T_87996_row2_col4, #T_87996_row4_col2 {
+#T_a26bd_row2_col4, #T_a26bd_row4_col2 {
 background-color: #084387;
 color: #f1f1f1;
 }
-#T_87996_row2_col5, #T_87996_row5_col2, #T_87996_row5_col8, #T_87996_row8_col5 {
+#T_a26bd_row2_col5, #T_a26bd_row5_col2, #T_a26bd_row5_col8, #T_a26bd_row8_col5 {
 background-color: #60a7d2;
 color: #f1f1f1;
 }
-#T_87996_row2_col6, #T_87996_row3_col8, #T_87996_row6_col2, #T_87996_row6_col10, #T_87996_row8_col3, #T_87996_row10_col6 {
+#T_a26bd_row2_col6, #T_a26bd_row3_col8, #T_a26bd_row6_col2, #T_a26bd_row6_col10, #T_a26bd_row8_col3, #T_a26bd_row10_col6 {
 background-color: #2676b8;
 color: #f1f1f1;
 }
-#T_87996_row2_col7, #T_87996_row7_col2 {
+#T_a26bd_row2_col7, #T_a26bd_row7_col2 {
 background-color: #e3eef9;
 color: #000000;
 }
-#T_87996_row2_col8, #T_87996_row8_col2 {
+#T_a26bd_row2_col8, #T_a26bd_row8_col2 {
 background-color: #3383be;
 color: #f1f1f1;
 }
-#T_87996_row2_col9, #T_87996_row3_col5, #T_87996_row5_col3, #T_87996_row9_col2 {
+#T_a26bd_row2_col9, #T_a26bd_row3_col5, #T_a26bd_row5_col3, #T_a26bd_row9_col2 {
 background-color: #4d99ca;
 color: #f1f1f1;
 }
-#T_87996_row2_col10, #T_87996_row3_col6, #T_87996_row6_col3, #T_87996_row10_col2 {
+#T_a26bd_row2_col10, #T_a26bd_row3_col6, #T_a26bd_row6_col3, #T_a26bd_row10_col2 {
 background-color: #2373b6;
 color: #f1f1f1;
 }
-#T_87996_row3_col4, #T_87996_row4_col3 {
+#T_a26bd_row3_col4, #T_a26bd_row4_col3 {
 background-color: #08509b;
 color: #f1f1f1;
 }
-#T_87996_row3_col7, #T_87996_row7_col3 {
+#T_a26bd_row3_col7, #T_a26bd_row7_col3 {
 background-color: #e2edf8;
 color: #000000;
 }
-#T_87996_row3_col9, #T_87996_row9_col3 {
+#T_a26bd_row3_col9, #T_a26bd_row9_col3 {
 background-color: #4b98ca;
 color: #f1f1f1;
 }
-#T_87996_row3_col10, #T_87996_row5_col6, #T_87996_row6_col5, #T_87996_row10_col3 {
+#T_a26bd_row3_col10, #T_a26bd_row5_col6, #T_a26bd_row6_col5, #T_a26bd_row10_col3 {
 background-color: #2f7fbc;
 color: #f1f1f1;
 }
-#T_87996_row4_col5, #T_87996_row5_col4 {
+#T_a26bd_row4_col5, #T_a26bd_row5_col4 {
 background-color: #69add5;
 color: #f1f1f1;
 }
-#T_87996_row4_col6, #T_87996_row4_col10, #T_87996_row6_col4, #T_87996_row10_col4 {
+#T_a26bd_row4_col6, #T_a26bd_row4_col10, #T_a26bd_row6_col4, #T_a26bd_row10_col4 {
 background-color: #2e7ebc;
 color: #f1f1f1;
 }
-#T_87996_row4_col7, #T_87996_row7_col4 {
+#T_a26bd_row4_col7, #T_a26bd_row7_col4 {
 background-color: #eef5fc;
 color: #000000;
 }
-#T_87996_row4_col8, #T_87996_row8_col4 {
+#T_a26bd_row4_col8, #T_a26bd_row8_col4 {
 background-color: #3f8fc5;
 color: #f1f1f1;
 }
-#T_87996_row4_col9, #T_87996_row9_col4 {
+#T_a26bd_row4_col9, #T_a26bd_row9_col4 {
 background-color: #58a1cf;
 color: #f1f1f1;
 }
-#T_87996_row5_col7, #T_87996_row7_col5 {
+#T_a26bd_row5_col7, #T_a26bd_row7_col5 {
 background-color: #f1f7fd;
 color: #000000;
 }
-#T_87996_row5_col9, #T_87996_row9_col5 {
+#T_a26bd_row5_col9, #T_a26bd_row9_col5 {
 background-color: #85bcdc;
 color: #000000;
 }
-#T_87996_row5_col10, #T_87996_row10_col5 {
+#T_a26bd_row5_col10, #T_a26bd_row10_col5 {
 background-color: #72b2d8;
 color: #f1f1f1;
 }
-#T_87996_row6_col7, #T_87996_row7_col6 {
+#T_a26bd_row6_col7, #T_a26bd_row7_col6 {
 background-color: #d6e6f4;
 color: #000000;
 }
-#T_87996_row6_col8, #T_87996_row8_col6 {
+#T_a26bd_row6_col8, #T_a26bd_row8_col6 {
 background-color: #2d7dbb;
 color: #f1f1f1;
 }
-#T_87996_row6_col9, #T_87996_row9_col6 {
+#T_a26bd_row6_col9, #T_a26bd_row9_col6 {
 background-color: #4191c6;
 color: #f1f1f1;
 }
-#T_87996_row7_col8, #T_87996_row8_col7 {
+#T_a26bd_row7_col8, #T_a26bd_row8_col7 {
 background-color: #95c5df;
 color: #000000;
 }
-#T_87996_row7_col9, #T_87996_row9_col7 {
+#T_a26bd_row7_col9, #T_a26bd_row9_col7 {
 background-color: #afd1e7;
 color: #000000;
 }
-#T_87996_row7_col10, #T_87996_row10_col7 {
+#T_a26bd_row7_col10, #T_a26bd_row10_col7 {
 background-color: #c8dcf0;
 color: #000000;
 }
-#T_87996_row8_col9, #T_87996_row9_col8 {
+#T_a26bd_row8_col9, #T_a26bd_row9_col8 {
 background-color: #125da6;
 color: #f1f1f1;
 }
-#T_87996_row8_col10, #T_87996_row10_col8 {
+#T_a26bd_row8_col10, #T_a26bd_row10_col8 {
 background-color: #1966ad;
 color: #f1f1f1;
 }
-#T_87996_row9_col10, #T_87996_row10_col9 {
+#T_a26bd_row9_col10, #T_a26bd_row10_col9 {
 background-color: #2070b4;
 color: #f1f1f1;
 }
 </style>
 
-<table id="T_87996" class="caption-top table table-sm table-striped small">
+<table id="T_a26bd" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th class="blank level0" data-quarto-table-cell-role="th"> </th>
-<th id="T_87996_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">linearna regresija</th>
-<th id="T_87996_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">ridge</th>
-<th id="T_87996_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">ridge v2</th>
-<th id="T_87996_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">lasso</th>
-<th id="T_87996_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Huber</th>
-<th id="T_87996_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">kNN</th>
-<th id="T_87996_level0_col6" class="col_heading level0 col6" data-quarto-table-cell-role="th">SVR</th>
-<th id="T_87996_level0_col7" class="col_heading level0 col7" data-quarto-table-cell-role="th">decision tree</th>
-<th id="T_87996_level0_col8" class="col_heading level0 col8" data-quarto-table-cell-role="th">random forest</th>
-<th id="T_87996_level0_col9" class="col_heading level0 col9" data-quarto-table-cell-role="th">extra trees</th>
-<th id="T_87996_level0_col10" class="col_heading level0 col10" data-quarto-table-cell-role="th">boosting v2</th>
+<th id="T_a26bd_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">linearna regresija</th>
+<th id="T_a26bd_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">ridge</th>
+<th id="T_a26bd_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">ridge v2</th>
+<th id="T_a26bd_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">lasso</th>
+<th id="T_a26bd_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Huber</th>
+<th id="T_a26bd_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">kNN</th>
+<th id="T_a26bd_level0_col6" class="col_heading level0 col6" data-quarto-table-cell-role="th">SVR</th>
+<th id="T_a26bd_level0_col7" class="col_heading level0 col7" data-quarto-table-cell-role="th">decision tree</th>
+<th id="T_a26bd_level0_col8" class="col_heading level0 col8" data-quarto-table-cell-role="th">random forest</th>
+<th id="T_a26bd_level0_col9" class="col_heading level0 col9" data-quarto-table-cell-role="th">extra trees</th>
+<th id="T_a26bd_level0_col10" class="col_heading level0 col10" data-quarto-table-cell-role="th">boosting v2</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<th id="T_87996_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">linearna regresija</th>
-<td id="T_87996_row0_col0" class="data row0 col0">1.00</td>
-<td id="T_87996_row0_col1" class="data row0 col1">1.00</td>
-<td id="T_87996_row0_col2" class="data row0 col2">0.97</td>
-<td id="T_87996_row0_col3" class="data row0 col3">0.95</td>
-<td id="T_87996_row0_col4" class="data row0 col4">0.99</td>
-<td id="T_87996_row0_col5" class="data row0 col5">0.77</td>
-<td id="T_87996_row0_col6" class="data row0 col6">0.86</td>
-<td id="T_87996_row0_col7" class="data row0 col7">0.53</td>
-<td id="T_87996_row0_col8" class="data row0 col8">0.82</td>
-<td id="T_87996_row0_col9" class="data row0 col9">0.79</td>
-<td id="T_87996_row0_col10" class="data row0 col10">0.86</td>
+<th id="T_a26bd_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">linearna regresija</th>
+<td id="T_a26bd_row0_col0" class="data row0 col0">1.00</td>
+<td id="T_a26bd_row0_col1" class="data row0 col1">1.00</td>
+<td id="T_a26bd_row0_col2" class="data row0 col2">0.97</td>
+<td id="T_a26bd_row0_col3" class="data row0 col3">0.95</td>
+<td id="T_a26bd_row0_col4" class="data row0 col4">0.99</td>
+<td id="T_a26bd_row0_col5" class="data row0 col5">0.77</td>
+<td id="T_a26bd_row0_col6" class="data row0 col6">0.86</td>
+<td id="T_a26bd_row0_col7" class="data row0 col7">0.53</td>
+<td id="T_a26bd_row0_col8" class="data row0 col8">0.82</td>
+<td id="T_a26bd_row0_col9" class="data row0 col9">0.79</td>
+<td id="T_a26bd_row0_col10" class="data row0 col10">0.86</td>
 </tr>
 <tr class="even">
-<th id="T_87996_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">ridge</th>
-<td id="T_87996_row1_col0" class="data row1 col0">1.00</td>
-<td id="T_87996_row1_col1" class="data row1 col1">1.00</td>
-<td id="T_87996_row1_col2" class="data row1 col2">0.97</td>
-<td id="T_87996_row1_col3" class="data row1 col3">0.95</td>
-<td id="T_87996_row1_col4" class="data row1 col4">0.99</td>
-<td id="T_87996_row1_col5" class="data row1 col5">0.77</td>
-<td id="T_87996_row1_col6" class="data row1 col6">0.86</td>
-<td id="T_87996_row1_col7" class="data row1 col7">0.53</td>
-<td id="T_87996_row1_col8" class="data row1 col8">0.83</td>
-<td id="T_87996_row1_col9" class="data row1 col9">0.79</td>
-<td id="T_87996_row1_col10" class="data row1 col10">0.86</td>
+<th id="T_a26bd_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">ridge</th>
+<td id="T_a26bd_row1_col0" class="data row1 col0">1.00</td>
+<td id="T_a26bd_row1_col1" class="data row1 col1">1.00</td>
+<td id="T_a26bd_row1_col2" class="data row1 col2">0.97</td>
+<td id="T_a26bd_row1_col3" class="data row1 col3">0.95</td>
+<td id="T_a26bd_row1_col4" class="data row1 col4">0.99</td>
+<td id="T_a26bd_row1_col5" class="data row1 col5">0.77</td>
+<td id="T_a26bd_row1_col6" class="data row1 col6">0.86</td>
+<td id="T_a26bd_row1_col7" class="data row1 col7">0.53</td>
+<td id="T_a26bd_row1_col8" class="data row1 col8">0.83</td>
+<td id="T_a26bd_row1_col9" class="data row1 col9">0.79</td>
+<td id="T_a26bd_row1_col10" class="data row1 col10">0.86</td>
 </tr>
 <tr class="odd">
-<th id="T_87996_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">ridge v2</th>
-<td id="T_87996_row2_col0" class="data row2 col0">0.97</td>
-<td id="T_87996_row2_col1" class="data row2 col1">0.97</td>
-<td id="T_87996_row2_col2" class="data row2 col2">1.00</td>
-<td id="T_87996_row2_col3" class="data row2 col3">0.96</td>
-<td id="T_87996_row2_col4" class="data row2 col4">0.96</td>
-<td id="T_87996_row2_col5" class="data row2 col5">0.77</td>
-<td id="T_87996_row2_col6" class="data row2 col6">0.86</td>
-<td id="T_87996_row2_col7" class="data row2 col7">0.55</td>
-<td id="T_87996_row2_col8" class="data row2 col8">0.84</td>
-<td id="T_87996_row2_col9" class="data row2 col9">0.80</td>
-<td id="T_87996_row2_col10" class="data row2 col10">0.87</td>
+<th id="T_a26bd_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">ridge v2</th>
+<td id="T_a26bd_row2_col0" class="data row2 col0">0.97</td>
+<td id="T_a26bd_row2_col1" class="data row2 col1">0.97</td>
+<td id="T_a26bd_row2_col2" class="data row2 col2">1.00</td>
+<td id="T_a26bd_row2_col3" class="data row2 col3">0.96</td>
+<td id="T_a26bd_row2_col4" class="data row2 col4">0.96</td>
+<td id="T_a26bd_row2_col5" class="data row2 col5">0.77</td>
+<td id="T_a26bd_row2_col6" class="data row2 col6">0.86</td>
+<td id="T_a26bd_row2_col7" class="data row2 col7">0.55</td>
+<td id="T_a26bd_row2_col8" class="data row2 col8">0.84</td>
+<td id="T_a26bd_row2_col9" class="data row2 col9">0.80</td>
+<td id="T_a26bd_row2_col10" class="data row2 col10">0.87</td>
 </tr>
 <tr class="even">
-<th id="T_87996_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">lasso</th>
-<td id="T_87996_row3_col0" class="data row3 col0">0.95</td>
-<td id="T_87996_row3_col1" class="data row3 col1">0.95</td>
-<td id="T_87996_row3_col2" class="data row3 col2">0.96</td>
-<td id="T_87996_row3_col3" class="data row3 col3">1.00</td>
-<td id="T_87996_row3_col4" class="data row3 col4">0.94</td>
-<td id="T_87996_row3_col5" class="data row3 col5">0.80</td>
-<td id="T_87996_row3_col6" class="data row3 col6">0.87</td>
-<td id="T_87996_row3_col7" class="data row3 col7">0.55</td>
-<td id="T_87996_row3_col8" class="data row3 col8">0.86</td>
-<td id="T_87996_row3_col9" class="data row3 col9">0.80</td>
-<td id="T_87996_row3_col10" class="data row3 col10">0.85</td>
+<th id="T_a26bd_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">lasso</th>
+<td id="T_a26bd_row3_col0" class="data row3 col0">0.95</td>
+<td id="T_a26bd_row3_col1" class="data row3 col1">0.95</td>
+<td id="T_a26bd_row3_col2" class="data row3 col2">0.96</td>
+<td id="T_a26bd_row3_col3" class="data row3 col3">1.00</td>
+<td id="T_a26bd_row3_col4" class="data row3 col4">0.94</td>
+<td id="T_a26bd_row3_col5" class="data row3 col5">0.80</td>
+<td id="T_a26bd_row3_col6" class="data row3 col6">0.87</td>
+<td id="T_a26bd_row3_col7" class="data row3 col7">0.55</td>
+<td id="T_a26bd_row3_col8" class="data row3 col8">0.86</td>
+<td id="T_a26bd_row3_col9" class="data row3 col9">0.80</td>
+<td id="T_a26bd_row3_col10" class="data row3 col10">0.85</td>
 </tr>
 <tr class="odd">
-<th id="T_87996_level0_row4" class="row_heading level0 row4" data-quarto-table-cell-role="th">Huber</th>
-<td id="T_87996_row4_col0" class="data row4 col0">0.99</td>
-<td id="T_87996_row4_col1" class="data row4 col1">0.99</td>
-<td id="T_87996_row4_col2" class="data row4 col2">0.96</td>
-<td id="T_87996_row4_col3" class="data row4 col3">0.94</td>
-<td id="T_87996_row4_col4" class="data row4 col4">1.00</td>
-<td id="T_87996_row4_col5" class="data row4 col5">0.75</td>
-<td id="T_87996_row4_col6" class="data row4 col6">0.85</td>
-<td id="T_87996_row4_col7" class="data row4 col7">0.53</td>
-<td id="T_87996_row4_col8" class="data row4 col8">0.82</td>
-<td id="T_87996_row4_col9" class="data row4 col9">0.78</td>
-<td id="T_87996_row4_col10" class="data row4 col10">0.85</td>
+<th id="T_a26bd_level0_row4" class="row_heading level0 row4" data-quarto-table-cell-role="th">Huber</th>
+<td id="T_a26bd_row4_col0" class="data row4 col0">0.99</td>
+<td id="T_a26bd_row4_col1" class="data row4 col1">0.99</td>
+<td id="T_a26bd_row4_col2" class="data row4 col2">0.96</td>
+<td id="T_a26bd_row4_col3" class="data row4 col3">0.94</td>
+<td id="T_a26bd_row4_col4" class="data row4 col4">1.00</td>
+<td id="T_a26bd_row4_col5" class="data row4 col5">0.75</td>
+<td id="T_a26bd_row4_col6" class="data row4 col6">0.85</td>
+<td id="T_a26bd_row4_col7" class="data row4 col7">0.53</td>
+<td id="T_a26bd_row4_col8" class="data row4 col8">0.82</td>
+<td id="T_a26bd_row4_col9" class="data row4 col9">0.78</td>
+<td id="T_a26bd_row4_col10" class="data row4 col10">0.85</td>
 </tr>
 <tr class="even">
-<th id="T_87996_level0_row5" class="row_heading level0 row5" data-quarto-table-cell-role="th">kNN</th>
-<td id="T_87996_row5_col0" class="data row5 col0">0.77</td>
-<td id="T_87996_row5_col1" class="data row5 col1">0.77</td>
-<td id="T_87996_row5_col2" class="data row5 col2">0.77</td>
-<td id="T_87996_row5_col3" class="data row5 col3">0.80</td>
-<td id="T_87996_row5_col4" class="data row5 col4">0.75</td>
-<td id="T_87996_row5_col5" class="data row5 col5">1.00</td>
-<td id="T_87996_row5_col6" class="data row5 col6">0.85</td>
-<td id="T_87996_row5_col7" class="data row5 col7">0.52</td>
-<td id="T_87996_row5_col8" class="data row5 col8">0.77</td>
-<td id="T_87996_row5_col9" class="data row5 col9">0.72</td>
-<td id="T_87996_row5_col10" class="data row5 col10">0.74</td>
+<th id="T_a26bd_level0_row5" class="row_heading level0 row5" data-quarto-table-cell-role="th">kNN</th>
+<td id="T_a26bd_row5_col0" class="data row5 col0">0.77</td>
+<td id="T_a26bd_row5_col1" class="data row5 col1">0.77</td>
+<td id="T_a26bd_row5_col2" class="data row5 col2">0.77</td>
+<td id="T_a26bd_row5_col3" class="data row5 col3">0.80</td>
+<td id="T_a26bd_row5_col4" class="data row5 col4">0.75</td>
+<td id="T_a26bd_row5_col5" class="data row5 col5">1.00</td>
+<td id="T_a26bd_row5_col6" class="data row5 col6">0.85</td>
+<td id="T_a26bd_row5_col7" class="data row5 col7">0.52</td>
+<td id="T_a26bd_row5_col8" class="data row5 col8">0.77</td>
+<td id="T_a26bd_row5_col9" class="data row5 col9">0.72</td>
+<td id="T_a26bd_row5_col10" class="data row5 col10">0.74</td>
 </tr>
 <tr class="odd">
-<th id="T_87996_level0_row6" class="row_heading level0 row6" data-quarto-table-cell-role="th">SVR</th>
-<td id="T_87996_row6_col0" class="data row6 col0">0.86</td>
-<td id="T_87996_row6_col1" class="data row6 col1">0.86</td>
-<td id="T_87996_row6_col2" class="data row6 col2">0.86</td>
-<td id="T_87996_row6_col3" class="data row6 col3">0.87</td>
-<td id="T_87996_row6_col4" class="data row6 col4">0.85</td>
-<td id="T_87996_row6_col5" class="data row6 col5">0.85</td>
-<td id="T_87996_row6_col6" class="data row6 col6">1.00</td>
-<td id="T_87996_row6_col7" class="data row6 col7">0.58</td>
-<td id="T_87996_row6_col8" class="data row6 col8">0.85</td>
-<td id="T_87996_row6_col9" class="data row6 col9">0.81</td>
-<td id="T_87996_row6_col10" class="data row6 col10">0.86</td>
+<th id="T_a26bd_level0_row6" class="row_heading level0 row6" data-quarto-table-cell-role="th">SVR</th>
+<td id="T_a26bd_row6_col0" class="data row6 col0">0.86</td>
+<td id="T_a26bd_row6_col1" class="data row6 col1">0.86</td>
+<td id="T_a26bd_row6_col2" class="data row6 col2">0.86</td>
+<td id="T_a26bd_row6_col3" class="data row6 col3">0.87</td>
+<td id="T_a26bd_row6_col4" class="data row6 col4">0.85</td>
+<td id="T_a26bd_row6_col5" class="data row6 col5">0.85</td>
+<td id="T_a26bd_row6_col6" class="data row6 col6">1.00</td>
+<td id="T_a26bd_row6_col7" class="data row6 col7">0.58</td>
+<td id="T_a26bd_row6_col8" class="data row6 col8">0.85</td>
+<td id="T_a26bd_row6_col9" class="data row6 col9">0.81</td>
+<td id="T_a26bd_row6_col10" class="data row6 col10">0.86</td>
 </tr>
 <tr class="even">
-<th id="T_87996_level0_row7" class="row_heading level0 row7" data-quarto-table-cell-role="th">decision tree</th>
-<td id="T_87996_row7_col0" class="data row7 col0">0.53</td>
-<td id="T_87996_row7_col1" class="data row7 col1">0.53</td>
-<td id="T_87996_row7_col2" class="data row7 col2">0.55</td>
-<td id="T_87996_row7_col3" class="data row7 col3">0.55</td>
-<td id="T_87996_row7_col4" class="data row7 col4">0.53</td>
-<td id="T_87996_row7_col5" class="data row7 col5">0.52</td>
-<td id="T_87996_row7_col6" class="data row7 col6">0.58</td>
-<td id="T_87996_row7_col7" class="data row7 col7">1.00</td>
-<td id="T_87996_row7_col8" class="data row7 col8">0.70</td>
-<td id="T_87996_row7_col9" class="data row7 col9">0.66</td>
-<td id="T_87996_row7_col10" class="data row7 col10">0.62</td>
+<th id="T_a26bd_level0_row7" class="row_heading level0 row7" data-quarto-table-cell-role="th">decision tree</th>
+<td id="T_a26bd_row7_col0" class="data row7 col0">0.53</td>
+<td id="T_a26bd_row7_col1" class="data row7 col1">0.53</td>
+<td id="T_a26bd_row7_col2" class="data row7 col2">0.55</td>
+<td id="T_a26bd_row7_col3" class="data row7 col3">0.55</td>
+<td id="T_a26bd_row7_col4" class="data row7 col4">0.53</td>
+<td id="T_a26bd_row7_col5" class="data row7 col5">0.52</td>
+<td id="T_a26bd_row7_col6" class="data row7 col6">0.58</td>
+<td id="T_a26bd_row7_col7" class="data row7 col7">1.00</td>
+<td id="T_a26bd_row7_col8" class="data row7 col8">0.70</td>
+<td id="T_a26bd_row7_col9" class="data row7 col9">0.66</td>
+<td id="T_a26bd_row7_col10" class="data row7 col10">0.62</td>
 </tr>
 <tr class="odd">
-<th id="T_87996_level0_row8" class="row_heading level0 row8" data-quarto-table-cell-role="th">random forest</th>
-<td id="T_87996_row8_col0" class="data row8 col0">0.82</td>
-<td id="T_87996_row8_col1" class="data row8 col1">0.83</td>
-<td id="T_87996_row8_col2" class="data row8 col2">0.84</td>
-<td id="T_87996_row8_col3" class="data row8 col3">0.86</td>
-<td id="T_87996_row8_col4" class="data row8 col4">0.82</td>
-<td id="T_87996_row8_col5" class="data row8 col5">0.77</td>
-<td id="T_87996_row8_col6" class="data row8 col6">0.85</td>
-<td id="T_87996_row8_col7" class="data row8 col7">0.70</td>
-<td id="T_87996_row8_col8" class="data row8 col8">1.00</td>
-<td id="T_87996_row8_col9" class="data row8 col9">0.91</td>
-<td id="T_87996_row8_col10" class="data row8 col10">0.90</td>
+<th id="T_a26bd_level0_row8" class="row_heading level0 row8" data-quarto-table-cell-role="th">random forest</th>
+<td id="T_a26bd_row8_col0" class="data row8 col0">0.82</td>
+<td id="T_a26bd_row8_col1" class="data row8 col1">0.83</td>
+<td id="T_a26bd_row8_col2" class="data row8 col2">0.84</td>
+<td id="T_a26bd_row8_col3" class="data row8 col3">0.86</td>
+<td id="T_a26bd_row8_col4" class="data row8 col4">0.82</td>
+<td id="T_a26bd_row8_col5" class="data row8 col5">0.77</td>
+<td id="T_a26bd_row8_col6" class="data row8 col6">0.85</td>
+<td id="T_a26bd_row8_col7" class="data row8 col7">0.70</td>
+<td id="T_a26bd_row8_col8" class="data row8 col8">1.00</td>
+<td id="T_a26bd_row8_col9" class="data row8 col9">0.91</td>
+<td id="T_a26bd_row8_col10" class="data row8 col10">0.90</td>
 </tr>
 <tr class="even">
-<th id="T_87996_level0_row9" class="row_heading level0 row9" data-quarto-table-cell-role="th">extra trees</th>
-<td id="T_87996_row9_col0" class="data row9 col0">0.79</td>
-<td id="T_87996_row9_col1" class="data row9 col1">0.79</td>
-<td id="T_87996_row9_col2" class="data row9 col2">0.80</td>
-<td id="T_87996_row9_col3" class="data row9 col3">0.80</td>
-<td id="T_87996_row9_col4" class="data row9 col4">0.78</td>
-<td id="T_87996_row9_col5" class="data row9 col5">0.72</td>
-<td id="T_87996_row9_col6" class="data row9 col6">0.81</td>
-<td id="T_87996_row9_col7" class="data row9 col7">0.66</td>
-<td id="T_87996_row9_col8" class="data row9 col8">0.91</td>
-<td id="T_87996_row9_col9" class="data row9 col9">1.00</td>
-<td id="T_87996_row9_col10" class="data row9 col10">0.88</td>
+<th id="T_a26bd_level0_row9" class="row_heading level0 row9" data-quarto-table-cell-role="th">extra trees</th>
+<td id="T_a26bd_row9_col0" class="data row9 col0">0.79</td>
+<td id="T_a26bd_row9_col1" class="data row9 col1">0.79</td>
+<td id="T_a26bd_row9_col2" class="data row9 col2">0.80</td>
+<td id="T_a26bd_row9_col3" class="data row9 col3">0.80</td>
+<td id="T_a26bd_row9_col4" class="data row9 col4">0.78</td>
+<td id="T_a26bd_row9_col5" class="data row9 col5">0.72</td>
+<td id="T_a26bd_row9_col6" class="data row9 col6">0.81</td>
+<td id="T_a26bd_row9_col7" class="data row9 col7">0.66</td>
+<td id="T_a26bd_row9_col8" class="data row9 col8">0.91</td>
+<td id="T_a26bd_row9_col9" class="data row9 col9">1.00</td>
+<td id="T_a26bd_row9_col10" class="data row9 col10">0.88</td>
 </tr>
 <tr class="odd">
-<th id="T_87996_level0_row10" class="row_heading level0 row10" data-quarto-table-cell-role="th">boosting v2</th>
-<td id="T_87996_row10_col0" class="data row10 col0">0.86</td>
-<td id="T_87996_row10_col1" class="data row10 col1">0.86</td>
-<td id="T_87996_row10_col2" class="data row10 col2">0.87</td>
-<td id="T_87996_row10_col3" class="data row10 col3">0.85</td>
-<td id="T_87996_row10_col4" class="data row10 col4">0.85</td>
-<td id="T_87996_row10_col5" class="data row10 col5">0.74</td>
-<td id="T_87996_row10_col6" class="data row10 col6">0.86</td>
-<td id="T_87996_row10_col7" class="data row10 col7">0.62</td>
-<td id="T_87996_row10_col8" class="data row10 col8">0.90</td>
-<td id="T_87996_row10_col9" class="data row10 col9">0.88</td>
-<td id="T_87996_row10_col10" class="data row10 col10">1.00</td>
+<th id="T_a26bd_level0_row10" class="row_heading level0 row10" data-quarto-table-cell-role="th">boosting v2</th>
+<td id="T_a26bd_row10_col0" class="data row10 col0">0.86</td>
+<td id="T_a26bd_row10_col1" class="data row10 col1">0.86</td>
+<td id="T_a26bd_row10_col2" class="data row10 col2">0.87</td>
+<td id="T_a26bd_row10_col3" class="data row10 col3">0.85</td>
+<td id="T_a26bd_row10_col4" class="data row10 col4">0.85</td>
+<td id="T_a26bd_row10_col5" class="data row10 col5">0.74</td>
+<td id="T_a26bd_row10_col6" class="data row10 col6">0.86</td>
+<td id="T_a26bd_row10_col7" class="data row10 col7">0.62</td>
+<td id="T_a26bd_row10_col8" class="data row10 col8">0.90</td>
+<td id="T_a26bd_row10_col9" class="data row10 col9">0.88</td>
+<td id="T_a26bd_row10_col10" class="data row10 col10">1.00</td>
 </tr>
 </tbody>
 </table>
@@ -6669,471 +6669,471 @@ color: #f1f1f1;
 </div>
 <div class="cell-output cell-output-display" data-execution_count="39">
 <style type="text/css">
-#T_21880_row0_col0, #T_21880_row1_col1, #T_21880_row2_col2, #T_21880_row3_col3, #T_21880_row4_col4, #T_21880_row5_col5, #T_21880_row6_col6, #T_21880_row7_col7, #T_21880_row8_col8, #T_21880_row9_col9, #T_21880_row10_col10 {
+#T_26099_row0_col0, #T_26099_row1_col1, #T_26099_row2_col2, #T_26099_row3_col3, #T_26099_row4_col4, #T_26099_row5_col5, #T_26099_row6_col6, #T_26099_row7_col7, #T_26099_row8_col8, #T_26099_row9_col9, #T_26099_row10_col10 {
 background-color: #000000;
 color: #f1f1f1;
 }
-#T_21880_row0_col1, #T_21880_row6_col0, #T_21880_row6_col1, #T_21880_row6_col3 {
+#T_26099_row0_col1, #T_26099_row6_col0, #T_26099_row6_col1, #T_26099_row6_col3 {
 background-color: #f0f4f6;
 color: #000000;
 }
-#T_21880_row0_col2, #T_21880_row8_col9 {
+#T_26099_row0_col2, #T_26099_row8_col9 {
 background-color: #fae9df;
 color: #000000;
 }
-#T_21880_row0_col3, #T_21880_row1_col3 {
+#T_26099_row0_col3, #T_26099_row1_col3 {
 background-color: #f7f6f6;
 color: #000000;
 }
-#T_21880_row0_col4 {
+#T_26099_row0_col4 {
 background-color: #fbe6da;
 color: #000000;
 }
-#T_21880_row0_col5 {
+#T_26099_row0_col5 {
 background-color: #aed3e6;
 color: #000000;
 }
-#T_21880_row0_col6, #T_21880_row1_col0, #T_21880_row1_col6, #T_21880_row3_col6 {
+#T_26099_row0_col6, #T_26099_row1_col0, #T_26099_row1_col6, #T_26099_row3_col6 {
 background-color: #f8f2ef;
 color: #000000;
 }
-#T_21880_row0_col7 {
+#T_26099_row0_col7 {
 background-color: #d8e9f1;
 color: #000000;
 }
-#T_21880_row0_col8 {
+#T_26099_row0_col8 {
 background-color: #fddbc7;
 color: #000000;
 }
-#T_21880_row0_col9, #T_21880_row4_col9 {
+#T_26099_row0_col9, #T_26099_row4_col9 {
 background-color: #fcd3bc;
 color: #000000;
 }
-#T_21880_row0_col10 {
+#T_26099_row0_col10 {
 background-color: #f9c6ac;
 color: #000000;
 }
-#T_21880_row1_col2, #T_21880_row5_col7 {
+#T_26099_row1_col2, #T_26099_row5_col7 {
 background-color: #fae8de;
 color: #000000;
 }
-#T_21880_row1_col4 {
+#T_26099_row1_col4 {
 background-color: #fbe4d6;
 color: #000000;
 }
-#T_21880_row1_col5 {
+#T_26099_row1_col5 {
 background-color: #b1d5e7;
 color: #000000;
 }
-#T_21880_row1_col7, #T_21880_row8_col4 {
+#T_26099_row1_col7, #T_26099_row8_col4 {
 background-color: #d7e8f1;
 color: #000000;
 }
-#T_21880_row1_col8 {
+#T_26099_row1_col8 {
 background-color: #fcd7c2;
 color: #000000;
 }
-#T_21880_row1_col9, #T_21880_row3_col8 {
+#T_26099_row1_col9, #T_26099_row3_col8 {
 background-color: #fbd0b9;
 color: #000000;
 }
-#T_21880_row1_col10, #T_21880_row6_col9 {
+#T_26099_row1_col10, #T_26099_row6_col9 {
 background-color: #fac8af;
 color: #000000;
 }
-#T_21880_row2_col0, #T_21880_row7_col5, #T_21880_row9_col8 {
+#T_26099_row2_col0, #T_26099_row7_col5, #T_26099_row9_col8 {
 background-color: #e4eef4;
 color: #000000;
 }
-#T_21880_row2_col1 {
+#T_26099_row2_col1 {
 background-color: #e3edf3;
 color: #000000;
 }
-#T_21880_row2_col3, #T_21880_row9_col10 {
+#T_26099_row2_col3, #T_26099_row9_col10 {
 background-color: #e6eff4;
 color: #000000;
 }
-#T_21880_row2_col4, #T_21880_row2_col6, #T_21880_row4_col6, #T_21880_row10_col8 {
+#T_26099_row2_col4, #T_26099_row2_col6, #T_26099_row4_col6, #T_26099_row10_col8 {
 background-color: #f5f6f7;
 color: #000000;
 }
-#T_21880_row2_col5 {
+#T_26099_row2_col5 {
 background-color: #9dcbe1;
 color: #000000;
 }
-#T_21880_row2_col7, #T_21880_row6_col7 {
+#T_26099_row2_col7, #T_26099_row6_col7 {
 background-color: #d4e6f1;
 color: #000000;
 }
-#T_21880_row2_col8, #T_21880_row7_col4 {
+#T_26099_row2_col8, #T_26099_row7_col4 {
 background-color: #fdd9c4;
 color: #000000;
 }
-#T_21880_row2_col9, #T_21880_row4_col10 {
+#T_26099_row2_col9, #T_26099_row4_col10 {
 background-color: #fcd5bf;
 color: #000000;
 }
-#T_21880_row2_col10 {
+#T_26099_row2_col10 {
 background-color: #fbccb4;
 color: #000000;
 }
-#T_21880_row3_col0, #T_21880_row3_col1 {
+#T_26099_row3_col0, #T_26099_row3_col1 {
 background-color: #f6f7f7;
 color: #000000;
 }
-#T_21880_row3_col2, #T_21880_row10_col9 {
+#T_26099_row3_col2, #T_26099_row10_col9 {
 background-color: #faeae1;
 color: #000000;
 }
-#T_21880_row3_col4 {
+#T_26099_row3_col4 {
 background-color: #f9ede5;
 color: #000000;
 }
-#T_21880_row3_col5 {
+#T_26099_row3_col5 {
 background-color: #98c8e0;
 color: #000000;
 }
-#T_21880_row3_col7 {
+#T_26099_row3_col7 {
 background-color: #dae9f2;
 color: #000000;
 }
-#T_21880_row3_col9, #T_21880_row6_col10 {
+#T_26099_row3_col9, #T_26099_row6_col10 {
 background-color: #facab1;
 color: #000000;
 }
-#T_21880_row3_col10 {
+#T_26099_row3_col10 {
 background-color: #f9c2a7;
 color: #000000;
 }
-#T_21880_row4_col0 {
+#T_26099_row4_col0 {
 background-color: #e0ecf3;
 color: #000000;
 }
-#T_21880_row4_col1 {
+#T_26099_row4_col1 {
 background-color: #ddebf2;
 color: #000000;
 }
-#T_21880_row4_col2, #T_21880_row6_col2, #T_21880_row6_col4, #T_21880_row8_col10 {
+#T_26099_row4_col2, #T_26099_row6_col2, #T_26099_row6_col4, #T_26099_row8_col10 {
 background-color: #f7f5f4;
 color: #000000;
 }
-#T_21880_row4_col3 {
+#T_26099_row4_col3 {
 background-color: #e9f0f4;
 color: #000000;
 }
-#T_21880_row4_col5, #T_21880_row10_col7 {
+#T_26099_row4_col5, #T_26099_row10_col7 {
 background-color: #a5cee3;
 color: #000000;
 }
-#T_21880_row4_col7, #T_21880_row8_col2 {
+#T_26099_row4_col7, #T_26099_row8_col2 {
 background-color: #cfe4ef;
 color: #000000;
 }
-#T_21880_row4_col8, #T_21880_row7_col1 {
+#T_26099_row4_col8, #T_26099_row7_col1 {
 background-color: #fcdfcf;
 color: #000000;
 }
-#T_21880_row5_col0 {
+#T_26099_row5_col0 {
 background-color: #f8bda1;
 color: #000000;
 }
-#T_21880_row5_col1 {
+#T_26099_row5_col1 {
 background-color: #f8bfa4;
 color: #000000;
 }
-#T_21880_row5_col2 {
+#T_26099_row5_col2 {
 background-color: #f6af8e;
 color: #000000;
 }
-#T_21880_row5_col3 {
+#T_26099_row5_col3 {
 background-color: #f5aa89;
 color: #000000;
 }
-#T_21880_row5_col4, #T_21880_row7_col10 {
+#T_26099_row5_col4, #T_26099_row7_col10 {
 background-color: #f7b596;
 color: #000000;
 }
-#T_21880_row5_col6 {
+#T_26099_row5_col6 {
 background-color: #ef9979;
 color: #000000;
 }
-#T_21880_row5_col8 {
+#T_26099_row5_col8 {
 background-color: #de735c;
 color: #f1f1f1;
 }
-#T_21880_row5_col9 {
+#T_26099_row5_col9 {
 background-color: #da6853;
 color: #f1f1f1;
 }
-#T_21880_row5_col10 {
+#T_26099_row5_col10 {
 background-color: #e27b62;
 color: #f1f1f1;
 }
-#T_21880_row6_col5 {
+#T_26099_row6_col5 {
 background-color: #84bcd9;
 color: #000000;
 }
-#T_21880_row6_col8 {
+#T_26099_row6_col8 {
 background-color: #fddcc9;
 color: #000000;
 }
-#T_21880_row7_col0 {
+#T_26099_row7_col0 {
 background-color: #fce0d0;
 color: #000000;
 }
-#T_21880_row7_col2, #T_21880_row7_col6 {
+#T_26099_row7_col2, #T_26099_row7_col6 {
 background-color: #fdddcb;
 color: #000000;
 }
-#T_21880_row7_col3 {
+#T_26099_row7_col3 {
 background-color: #fce2d2;
 color: #000000;
 }
-#T_21880_row7_col8 {
+#T_26099_row7_col8 {
 background-color: #f7b99c;
 color: #000000;
 }
-#T_21880_row7_col9 {
+#T_26099_row7_col9 {
 background-color: #f6b191;
 color: #000000;
 }
-#T_21880_row8_col0 {
+#T_26099_row8_col0 {
 background-color: #d1e5f0;
 color: #000000;
 }
-#T_21880_row8_col1 {
+#T_26099_row8_col1 {
 background-color: #cce2ef;
 color: #000000;
 }
-#T_21880_row8_col3, #T_21880_row9_col1 {
+#T_26099_row8_col3, #T_26099_row9_col1 {
 background-color: #c5dfec;
 color: #000000;
 }
-#T_21880_row8_col5 {
+#T_26099_row8_col5 {
 background-color: #59a1ca;
 color: #f1f1f1;
 }
-#T_21880_row8_col6 {
+#T_26099_row8_col6 {
 background-color: #d2e6f0;
 color: #000000;
 }
-#T_21880_row8_col7 {
+#T_26099_row8_col7 {
 background-color: #a9d1e5;
 color: #000000;
 }
-#T_21880_row9_col0, #T_21880_row9_col4 {
+#T_26099_row9_col0, #T_26099_row9_col4 {
 background-color: #c7e0ed;
 color: #000000;
 }
-#T_21880_row9_col2, #T_21880_row10_col4 {
+#T_26099_row9_col2, #T_26099_row10_col4 {
 background-color: #cae1ee;
 color: #000000;
 }
-#T_21880_row9_col3, #T_21880_row10_col6 {
+#T_26099_row9_col3, #T_26099_row10_col6 {
 background-color: #bddbea;
 color: #000000;
 }
-#T_21880_row9_col5 {
+#T_26099_row9_col5 {
 background-color: #4c99c6;
 color: #f1f1f1;
 }
-#T_21880_row9_col6, #T_21880_row10_col1 {
+#T_26099_row9_col6, #T_26099_row10_col1 {
 background-color: #bbdaea;
 color: #000000;
 }
-#T_21880_row9_col7 {
+#T_26099_row9_col7 {
 background-color: #a2cde3;
 color: #000000;
 }
-#T_21880_row10_col0 {
+#T_26099_row10_col0 {
 background-color: #b8d8e9;
 color: #000000;
 }
-#T_21880_row10_col2 {
+#T_26099_row10_col2 {
 background-color: #c0dceb;
 color: #000000;
 }
-#T_21880_row10_col3 {
+#T_26099_row10_col3 {
 background-color: #b3d6e8;
 color: #000000;
 }
-#T_21880_row10_col5 {
+#T_26099_row10_col5 {
 background-color: #62a7ce;
 color: #f1f1f1;
 }
 </style>
 
-<table id="T_21880" class="caption-top table table-sm table-striped small">
+<table id="T_26099" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th class="blank level0" data-quarto-table-cell-role="th"> </th>
-<th id="T_21880_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">linearna regresija</th>
-<th id="T_21880_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">ridge</th>
-<th id="T_21880_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">ridge v2</th>
-<th id="T_21880_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">lasso</th>
-<th id="T_21880_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Huber</th>
-<th id="T_21880_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">kNN</th>
-<th id="T_21880_level0_col6" class="col_heading level0 col6" data-quarto-table-cell-role="th">SVR</th>
-<th id="T_21880_level0_col7" class="col_heading level0 col7" data-quarto-table-cell-role="th">decision tree</th>
-<th id="T_21880_level0_col8" class="col_heading level0 col8" data-quarto-table-cell-role="th">random forest</th>
-<th id="T_21880_level0_col9" class="col_heading level0 col9" data-quarto-table-cell-role="th">extra trees</th>
-<th id="T_21880_level0_col10" class="col_heading level0 col10" data-quarto-table-cell-role="th">boosting v2</th>
+<th id="T_26099_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">linearna regresija</th>
+<th id="T_26099_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">ridge</th>
+<th id="T_26099_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">ridge v2</th>
+<th id="T_26099_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">lasso</th>
+<th id="T_26099_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Huber</th>
+<th id="T_26099_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">kNN</th>
+<th id="T_26099_level0_col6" class="col_heading level0 col6" data-quarto-table-cell-role="th">SVR</th>
+<th id="T_26099_level0_col7" class="col_heading level0 col7" data-quarto-table-cell-role="th">decision tree</th>
+<th id="T_26099_level0_col8" class="col_heading level0 col8" data-quarto-table-cell-role="th">random forest</th>
+<th id="T_26099_level0_col9" class="col_heading level0 col9" data-quarto-table-cell-role="th">extra trees</th>
+<th id="T_26099_level0_col10" class="col_heading level0 col10" data-quarto-table-cell-role="th">boosting v2</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<th id="T_21880_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">linearna regresija</th>
-<td id="T_21880_row0_col0" class="data row0 col0"></td>
-<td id="T_21880_row0_col1" class="data row0 col1">51</td>
-<td id="T_21880_row0_col2" class="data row0 col2">47</td>
-<td id="T_21880_row0_col3" class="data row0 col3">50</td>
-<td id="T_21880_row0_col4" class="data row0 col4">46</td>
-<td id="T_21880_row0_col5" class="data row0 col5">59</td>
-<td id="T_21880_row0_col6" class="data row0 col6">49</td>
-<td id="T_21880_row0_col7" class="data row0 col7">55</td>
-<td id="T_21880_row0_col8" class="data row0 col8">44</td>
-<td id="T_21880_row0_col9" class="data row0 col9">43</td>
-<td id="T_21880_row0_col10" class="data row0 col10">42</td>
+<th id="T_26099_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">linearna regresija</th>
+<td id="T_26099_row0_col0" class="data row0 col0"></td>
+<td id="T_26099_row0_col1" class="data row0 col1">51</td>
+<td id="T_26099_row0_col2" class="data row0 col2">47</td>
+<td id="T_26099_row0_col3" class="data row0 col3">50</td>
+<td id="T_26099_row0_col4" class="data row0 col4">46</td>
+<td id="T_26099_row0_col5" class="data row0 col5">59</td>
+<td id="T_26099_row0_col6" class="data row0 col6">49</td>
+<td id="T_26099_row0_col7" class="data row0 col7">55</td>
+<td id="T_26099_row0_col8" class="data row0 col8">44</td>
+<td id="T_26099_row0_col9" class="data row0 col9">43</td>
+<td id="T_26099_row0_col10" class="data row0 col10">42</td>
 </tr>
 <tr class="even">
-<th id="T_21880_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">ridge</th>
-<td id="T_21880_row1_col0" class="data row1 col0">49</td>
-<td id="T_21880_row1_col1" class="data row1 col1"></td>
-<td id="T_21880_row1_col2" class="data row1 col2">47</td>
-<td id="T_21880_row1_col3" class="data row1 col3">50</td>
-<td id="T_21880_row1_col4" class="data row1 col4">46</td>
-<td id="T_21880_row1_col5" class="data row1 col5">59</td>
-<td id="T_21880_row1_col6" class="data row1 col6">49</td>
-<td id="T_21880_row1_col7" class="data row1 col7">55</td>
-<td id="T_21880_row1_col8" class="data row1 col8">44</td>
-<td id="T_21880_row1_col9" class="data row1 col9">43</td>
-<td id="T_21880_row1_col10" class="data row1 col10">42</td>
+<th id="T_26099_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">ridge</th>
+<td id="T_26099_row1_col0" class="data row1 col0">49</td>
+<td id="T_26099_row1_col1" class="data row1 col1"></td>
+<td id="T_26099_row1_col2" class="data row1 col2">47</td>
+<td id="T_26099_row1_col3" class="data row1 col3">50</td>
+<td id="T_26099_row1_col4" class="data row1 col4">46</td>
+<td id="T_26099_row1_col5" class="data row1 col5">59</td>
+<td id="T_26099_row1_col6" class="data row1 col6">49</td>
+<td id="T_26099_row1_col7" class="data row1 col7">55</td>
+<td id="T_26099_row1_col8" class="data row1 col8">44</td>
+<td id="T_26099_row1_col9" class="data row1 col9">43</td>
+<td id="T_26099_row1_col10" class="data row1 col10">42</td>
 </tr>
 <tr class="odd">
-<th id="T_21880_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">ridge v2</th>
-<td id="T_21880_row2_col0" class="data row2 col0">53</td>
-<td id="T_21880_row2_col1" class="data row2 col1">53</td>
-<td id="T_21880_row2_col2" class="data row2 col2"></td>
-<td id="T_21880_row2_col3" class="data row2 col3">53</td>
-<td id="T_21880_row2_col4" class="data row2 col4">50</td>
-<td id="T_21880_row2_col5" class="data row2 col5">61</td>
-<td id="T_21880_row2_col6" class="data row2 col6">50</td>
-<td id="T_21880_row2_col7" class="data row2 col7">56</td>
-<td id="T_21880_row2_col8" class="data row2 col8">44</td>
-<td id="T_21880_row2_col9" class="data row2 col9">43</td>
-<td id="T_21880_row2_col10" class="data row2 col10">42</td>
+<th id="T_26099_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">ridge v2</th>
+<td id="T_26099_row2_col0" class="data row2 col0">53</td>
+<td id="T_26099_row2_col1" class="data row2 col1">53</td>
+<td id="T_26099_row2_col2" class="data row2 col2"></td>
+<td id="T_26099_row2_col3" class="data row2 col3">53</td>
+<td id="T_26099_row2_col4" class="data row2 col4">50</td>
+<td id="T_26099_row2_col5" class="data row2 col5">61</td>
+<td id="T_26099_row2_col6" class="data row2 col6">50</td>
+<td id="T_26099_row2_col7" class="data row2 col7">56</td>
+<td id="T_26099_row2_col8" class="data row2 col8">44</td>
+<td id="T_26099_row2_col9" class="data row2 col9">43</td>
+<td id="T_26099_row2_col10" class="data row2 col10">42</td>
 </tr>
 <tr class="even">
-<th id="T_21880_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">lasso</th>
-<td id="T_21880_row3_col0" class="data row3 col0">50</td>
-<td id="T_21880_row3_col1" class="data row3 col1">50</td>
-<td id="T_21880_row3_col2" class="data row3 col2">47</td>
-<td id="T_21880_row3_col3" class="data row3 col3"></td>
-<td id="T_21880_row3_col4" class="data row3 col4">48</td>
-<td id="T_21880_row3_col5" class="data row3 col5">61</td>
-<td id="T_21880_row3_col6" class="data row3 col6">49</td>
-<td id="T_21880_row3_col7" class="data row3 col7">55</td>
-<td id="T_21880_row3_col8" class="data row3 col8">43</td>
-<td id="T_21880_row3_col9" class="data row3 col9">42</td>
-<td id="T_21880_row3_col10" class="data row3 col10">41</td>
+<th id="T_26099_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">lasso</th>
+<td id="T_26099_row3_col0" class="data row3 col0">50</td>
+<td id="T_26099_row3_col1" class="data row3 col1">50</td>
+<td id="T_26099_row3_col2" class="data row3 col2">47</td>
+<td id="T_26099_row3_col3" class="data row3 col3"></td>
+<td id="T_26099_row3_col4" class="data row3 col4">48</td>
+<td id="T_26099_row3_col5" class="data row3 col5">61</td>
+<td id="T_26099_row3_col6" class="data row3 col6">49</td>
+<td id="T_26099_row3_col7" class="data row3 col7">55</td>
+<td id="T_26099_row3_col8" class="data row3 col8">43</td>
+<td id="T_26099_row3_col9" class="data row3 col9">42</td>
+<td id="T_26099_row3_col10" class="data row3 col10">41</td>
 </tr>
 <tr class="odd">
-<th id="T_21880_level0_row4" class="row_heading level0 row4" data-quarto-table-cell-role="th">Huber</th>
-<td id="T_21880_row4_col0" class="data row4 col0">54</td>
-<td id="T_21880_row4_col1" class="data row4 col1">54</td>
-<td id="T_21880_row4_col2" class="data row4 col2">50</td>
-<td id="T_21880_row4_col3" class="data row4 col3">52</td>
-<td id="T_21880_row4_col4" class="data row4 col4"></td>
-<td id="T_21880_row4_col5" class="data row4 col5">60</td>
-<td id="T_21880_row4_col6" class="data row4 col6">50</td>
-<td id="T_21880_row4_col7" class="data row4 col7">56</td>
-<td id="T_21880_row4_col8" class="data row4 col8">45</td>
-<td id="T_21880_row4_col9" class="data row4 col9">43</td>
-<td id="T_21880_row4_col10" class="data row4 col10">43</td>
+<th id="T_26099_level0_row4" class="row_heading level0 row4" data-quarto-table-cell-role="th">Huber</th>
+<td id="T_26099_row4_col0" class="data row4 col0">54</td>
+<td id="T_26099_row4_col1" class="data row4 col1">54</td>
+<td id="T_26099_row4_col2" class="data row4 col2">50</td>
+<td id="T_26099_row4_col3" class="data row4 col3">52</td>
+<td id="T_26099_row4_col4" class="data row4 col4"></td>
+<td id="T_26099_row4_col5" class="data row4 col5">60</td>
+<td id="T_26099_row4_col6" class="data row4 col6">50</td>
+<td id="T_26099_row4_col7" class="data row4 col7">56</td>
+<td id="T_26099_row4_col8" class="data row4 col8">45</td>
+<td id="T_26099_row4_col9" class="data row4 col9">43</td>
+<td id="T_26099_row4_col10" class="data row4 col10">43</td>
 </tr>
 <tr class="even">
-<th id="T_21880_level0_row5" class="row_heading level0 row5" data-quarto-table-cell-role="th">kNN</th>
-<td id="T_21880_row5_col0" class="data row5 col0">41</td>
-<td id="T_21880_row5_col1" class="data row5 col1">41</td>
-<td id="T_21880_row5_col2" class="data row5 col2">39</td>
-<td id="T_21880_row5_col3" class="data row5 col3">39</td>
-<td id="T_21880_row5_col4" class="data row5 col4">40</td>
-<td id="T_21880_row5_col5" class="data row5 col5"></td>
-<td id="T_21880_row5_col6" class="data row5 col6">37</td>
-<td id="T_21880_row5_col7" class="data row5 col7">47</td>
-<td id="T_21880_row5_col8" class="data row5 col8">34</td>
-<td id="T_21880_row5_col9" class="data row5 col9">33</td>
-<td id="T_21880_row5_col10" class="data row5 col10">34</td>
+<th id="T_26099_level0_row5" class="row_heading level0 row5" data-quarto-table-cell-role="th">kNN</th>
+<td id="T_26099_row5_col0" class="data row5 col0">41</td>
+<td id="T_26099_row5_col1" class="data row5 col1">41</td>
+<td id="T_26099_row5_col2" class="data row5 col2">39</td>
+<td id="T_26099_row5_col3" class="data row5 col3">39</td>
+<td id="T_26099_row5_col4" class="data row5 col4">40</td>
+<td id="T_26099_row5_col5" class="data row5 col5"></td>
+<td id="T_26099_row5_col6" class="data row5 col6">37</td>
+<td id="T_26099_row5_col7" class="data row5 col7">47</td>
+<td id="T_26099_row5_col8" class="data row5 col8">34</td>
+<td id="T_26099_row5_col9" class="data row5 col9">33</td>
+<td id="T_26099_row5_col10" class="data row5 col10">34</td>
 </tr>
 <tr class="odd">
-<th id="T_21880_level0_row6" class="row_heading level0 row6" data-quarto-table-cell-role="th">SVR</th>
-<td id="T_21880_row6_col0" class="data row6 col0">51</td>
-<td id="T_21880_row6_col1" class="data row6 col1">51</td>
-<td id="T_21880_row6_col2" class="data row6 col2">50</td>
-<td id="T_21880_row6_col3" class="data row6 col3">51</td>
-<td id="T_21880_row6_col4" class="data row6 col4">50</td>
-<td id="T_21880_row6_col5" class="data row6 col5">63</td>
-<td id="T_21880_row6_col6" class="data row6 col6"></td>
-<td id="T_21880_row6_col7" class="data row6 col7">56</td>
-<td id="T_21880_row6_col8" class="data row6 col8">44</td>
-<td id="T_21880_row6_col9" class="data row6 col9">42</td>
-<td id="T_21880_row6_col10" class="data row6 col10">42</td>
+<th id="T_26099_level0_row6" class="row_heading level0 row6" data-quarto-table-cell-role="th">SVR</th>
+<td id="T_26099_row6_col0" class="data row6 col0">51</td>
+<td id="T_26099_row6_col1" class="data row6 col1">51</td>
+<td id="T_26099_row6_col2" class="data row6 col2">50</td>
+<td id="T_26099_row6_col3" class="data row6 col3">51</td>
+<td id="T_26099_row6_col4" class="data row6 col4">50</td>
+<td id="T_26099_row6_col5" class="data row6 col5">63</td>
+<td id="T_26099_row6_col6" class="data row6 col6"></td>
+<td id="T_26099_row6_col7" class="data row6 col7">56</td>
+<td id="T_26099_row6_col8" class="data row6 col8">44</td>
+<td id="T_26099_row6_col9" class="data row6 col9">42</td>
+<td id="T_26099_row6_col10" class="data row6 col10">42</td>
 </tr>
 <tr class="even">
-<th id="T_21880_level0_row7" class="row_heading level0 row7" data-quarto-table-cell-role="th">decision tree</th>
-<td id="T_21880_row7_col0" class="data row7 col0">45</td>
-<td id="T_21880_row7_col1" class="data row7 col1">45</td>
-<td id="T_21880_row7_col2" class="data row7 col2">44</td>
-<td id="T_21880_row7_col3" class="data row7 col3">45</td>
-<td id="T_21880_row7_col4" class="data row7 col4">44</td>
-<td id="T_21880_row7_col5" class="data row7 col5">53</td>
-<td id="T_21880_row7_col6" class="data row7 col6">44</td>
-<td id="T_21880_row7_col7" class="data row7 col7"></td>
-<td id="T_21880_row7_col8" class="data row7 col8">40</td>
-<td id="T_21880_row7_col9" class="data row7 col9">39</td>
-<td id="T_21880_row7_col10" class="data row7 col10">40</td>
+<th id="T_26099_level0_row7" class="row_heading level0 row7" data-quarto-table-cell-role="th">decision tree</th>
+<td id="T_26099_row7_col0" class="data row7 col0">45</td>
+<td id="T_26099_row7_col1" class="data row7 col1">45</td>
+<td id="T_26099_row7_col2" class="data row7 col2">44</td>
+<td id="T_26099_row7_col3" class="data row7 col3">45</td>
+<td id="T_26099_row7_col4" class="data row7 col4">44</td>
+<td id="T_26099_row7_col5" class="data row7 col5">53</td>
+<td id="T_26099_row7_col6" class="data row7 col6">44</td>
+<td id="T_26099_row7_col7" class="data row7 col7"></td>
+<td id="T_26099_row7_col8" class="data row7 col8">40</td>
+<td id="T_26099_row7_col9" class="data row7 col9">39</td>
+<td id="T_26099_row7_col10" class="data row7 col10">40</td>
 </tr>
 <tr class="odd">
-<th id="T_21880_level0_row8" class="row_heading level0 row8" data-quarto-table-cell-role="th">random forest</th>
-<td id="T_21880_row8_col0" class="data row8 col0">56</td>
-<td id="T_21880_row8_col1" class="data row8 col1">56</td>
-<td id="T_21880_row8_col2" class="data row8 col2">56</td>
-<td id="T_21880_row8_col3" class="data row8 col3">57</td>
-<td id="T_21880_row8_col4" class="data row8 col4">55</td>
-<td id="T_21880_row8_col5" class="data row8 col5">66</td>
-<td id="T_21880_row8_col6" class="data row8 col6">56</td>
-<td id="T_21880_row8_col7" class="data row8 col7">60</td>
-<td id="T_21880_row8_col8" class="data row8 col8"></td>
-<td id="T_21880_row8_col9" class="data row8 col9">47</td>
-<td id="T_21880_row8_col10" class="data row8 col10">50</td>
+<th id="T_26099_level0_row8" class="row_heading level0 row8" data-quarto-table-cell-role="th">random forest</th>
+<td id="T_26099_row8_col0" class="data row8 col0">56</td>
+<td id="T_26099_row8_col1" class="data row8 col1">56</td>
+<td id="T_26099_row8_col2" class="data row8 col2">56</td>
+<td id="T_26099_row8_col3" class="data row8 col3">57</td>
+<td id="T_26099_row8_col4" class="data row8 col4">55</td>
+<td id="T_26099_row8_col5" class="data row8 col5">66</td>
+<td id="T_26099_row8_col6" class="data row8 col6">56</td>
+<td id="T_26099_row8_col7" class="data row8 col7">60</td>
+<td id="T_26099_row8_col8" class="data row8 col8"></td>
+<td id="T_26099_row8_col9" class="data row8 col9">47</td>
+<td id="T_26099_row8_col10" class="data row8 col10">50</td>
 </tr>
 <tr class="even">
-<th id="T_21880_level0_row9" class="row_heading level0 row9" data-quarto-table-cell-role="th">extra trees</th>
-<td id="T_21880_row9_col0" class="data row9 col0">57</td>
-<td id="T_21880_row9_col1" class="data row9 col1">57</td>
-<td id="T_21880_row9_col2" class="data row9 col2">57</td>
-<td id="T_21880_row9_col3" class="data row9 col3">58</td>
-<td id="T_21880_row9_col4" class="data row9 col4">57</td>
-<td id="T_21880_row9_col5" class="data row9 col5">67</td>
-<td id="T_21880_row9_col6" class="data row9 col6">58</td>
-<td id="T_21880_row9_col7" class="data row9 col7">61</td>
-<td id="T_21880_row9_col8" class="data row9 col8">53</td>
-<td id="T_21880_row9_col9" class="data row9 col9"></td>
-<td id="T_21880_row9_col10" class="data row9 col10">53</td>
+<th id="T_26099_level0_row9" class="row_heading level0 row9" data-quarto-table-cell-role="th">extra trees</th>
+<td id="T_26099_row9_col0" class="data row9 col0">57</td>
+<td id="T_26099_row9_col1" class="data row9 col1">57</td>
+<td id="T_26099_row9_col2" class="data row9 col2">57</td>
+<td id="T_26099_row9_col3" class="data row9 col3">58</td>
+<td id="T_26099_row9_col4" class="data row9 col4">57</td>
+<td id="T_26099_row9_col5" class="data row9 col5">67</td>
+<td id="T_26099_row9_col6" class="data row9 col6">58</td>
+<td id="T_26099_row9_col7" class="data row9 col7">61</td>
+<td id="T_26099_row9_col8" class="data row9 col8">53</td>
+<td id="T_26099_row9_col9" class="data row9 col9"></td>
+<td id="T_26099_row9_col10" class="data row9 col10">53</td>
 </tr>
 <tr class="odd">
-<th id="T_21880_level0_row10" class="row_heading level0 row10" data-quarto-table-cell-role="th">boosting v2</th>
-<td id="T_21880_row10_col0" class="data row10 col0">58</td>
-<td id="T_21880_row10_col1" class="data row10 col1">58</td>
-<td id="T_21880_row10_col2" class="data row10 col2">58</td>
-<td id="T_21880_row10_col3" class="data row10 col3">59</td>
-<td id="T_21880_row10_col4" class="data row10 col4">57</td>
-<td id="T_21880_row10_col5" class="data row10 col5">66</td>
-<td id="T_21880_row10_col6" class="data row10 col6">58</td>
-<td id="T_21880_row10_col7" class="data row10 col7">60</td>
-<td id="T_21880_row10_col8" class="data row10 col8">50</td>
-<td id="T_21880_row10_col9" class="data row10 col9">47</td>
-<td id="T_21880_row10_col10" class="data row10 col10"></td>
+<th id="T_26099_level0_row10" class="row_heading level0 row10" data-quarto-table-cell-role="th">boosting v2</th>
+<td id="T_26099_row10_col0" class="data row10 col0">58</td>
+<td id="T_26099_row10_col1" class="data row10 col1">58</td>
+<td id="T_26099_row10_col2" class="data row10 col2">58</td>
+<td id="T_26099_row10_col3" class="data row10 col3">59</td>
+<td id="T_26099_row10_col4" class="data row10 col4">57</td>
+<td id="T_26099_row10_col5" class="data row10 col5">66</td>
+<td id="T_26099_row10_col6" class="data row10 col6">58</td>
+<td id="T_26099_row10_col7" class="data row10 col7">60</td>
+<td id="T_26099_row10_col8" class="data row10 col8">50</td>
+<td id="T_26099_row10_col9" class="data row10 col9">47</td>
+<td id="T_26099_row10_col10" class="data row10 col10"></td>
 </tr>
 </tbody>
 </table>
@@ -7213,7 +7213,7 @@ color: #f1f1f1;
 </table>
 <p>Uz to se proverava <em>stacking</em> samo <em>extra trees</em> i boosting-a (nenegativne tezine), da bi se naucene tezine uporedile sa prostim prosekom istog para.</p>
 <p><strong>Izbor iz biblioteke modela</strong> (<em>ensemble selection</em>) <strong><em>[Caruana et al. 2004, odelj. 1]</em></strong>: polazi se od praznog ansambla i u svakom koraku u prosek se dodaje model koji najvise smanjuje gresku na skupu za izbor; posle zadatog broja koraka zadrzava se ansambl iz koraka sa najmanjom greskom. Model moze biti dodat vise puta (<em>selection with replacement</em>), sto smanjuje <em>overfitting</em> skupu za izbor <strong><em>[Caruana et al. 2004, odelj. 2.1]</em></strong>, a tezina modela je udeo koraka u kojima je izabran. Za razliku od linearnog meta-modela, tezine su nenegativne, zbir im je 1, nema slobodnog clana, a biraju se direktno po MAE. Skup za izbor su ista predvidjanja van unutrasnjih delova kao kod <em>stacking</em>-a, pa je metod implementiran kao meta-model u <code>StackingRegressor</code> (klasa <code>GreedySelection</code>, najvise 50 koraka). Caruana et al. biraju iz biblioteke od oko 2000 modela i zato dodatno koriste sortiranu inicijalizaciju i <em>bagging</em> biblioteke <strong><em>[Caruana et al. 2004, odelj. 2.2-2.3]</em></strong>; sa 11 modela to ovde nije uradjeno.</p>
-<div id="fb33fd8f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:56:50.725803Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:56:50.725645Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:59:34.112575Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:59:34.111791Z&quot;}}" data-execution_count="40">
+<div id="fb33fd8f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:21:47.336001Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:21:47.335812Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:24:41.523673Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:24:41.522938Z&quot;}}" data-execution_count="40">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.base <span class="im">import</span> BaseEstimator, RegressorMixin</span>
 <span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> StackingRegressor, VotingRegressor</span>
 <span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> RidgeCV</span>
@@ -7287,7 +7287,7 @@ stacking: extra trees + boosting, nenegativne tezine: MAE = 207.1 (SD 3.7), R2 =
 izbor iz biblioteke (Caruana): svih 11: MAE = 206.1 (SD 3.6), R2 = 0.668</code></pre>
 </div>
 </div>
-<div id="94d3d155" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:59:34.114020Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:59:34.113888Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-27T23:59:44.208403Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-27T23:59:44.207787Z&quot;}}" data-execution_count="41">
+<div id="94d3d155" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:24:41.525365Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:24:41.525217Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:24:52.852878Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:24:52.852058Z&quot;}}" data-execution_count="41">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> cross_val_predict</span>
 <span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a>best_single <span class="op">=</span> POOL[<span class="st">&quot;boosting v2&quot;</span>]</span>
@@ -7356,7 +7356,7 @@ izbor iz biblioteke (Caruana): svih 11: MAE = 206.1 (SD 3.6), R2 = 0.668</code><
 <td>11.5</td>
 <td>49.3</td>
 <td>0.667</td>
-<td>4.3</td>
+<td>4.6</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">izbor iz biblioteke (Caruana): svih 11</th>
@@ -7367,7 +7367,7 @@ izbor iz biblioteke (Caruana): svih 11: MAE = 206.1 (SD 3.6), R2 = 0.668</code><
 <td>11.5</td>
 <td>49.1</td>
 <td>0.668</td>
-<td>26.8</td>
+<td>31.4</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">stacking: extra trees + boosting, nenegativne tezine</th>
@@ -7378,7 +7378,7 @@ izbor iz biblioteke (Caruana): svih 11: MAE = 206.1 (SD 3.6), R2 = 0.668</code><
 <td>11.7</td>
 <td>48.9</td>
 <td>0.673</td>
-<td>12.3</td>
+<td>14.2</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">stacking: svih 11, nenegativne tezine</th>
@@ -7389,7 +7389,7 @@ izbor iz biblioteke (Caruana): svih 11: MAE = 206.1 (SD 3.6), R2 = 0.668</code><
 <td>11.7</td>
 <td>48.8</td>
 <td>0.672</td>
-<td>25.4</td>
+<td>25.8</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">stacking: svih 11, ridge</th>
@@ -7400,7 +7400,7 @@ izbor iz biblioteke (Caruana): svih 11: MAE = 206.1 (SD 3.6), R2 = 0.668</code><
 <td>11.7</td>
 <td>48.8</td>
 <td>0.673</td>
-<td>25.5</td>
+<td>26.6</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">stacking: svih 11, linearna regresija</th>
@@ -7411,7 +7411,7 @@ izbor iz biblioteke (Caruana): svih 11: MAE = 206.1 (SD 3.6), R2 = 0.668</code><
 <td>11.7</td>
 <td>48.7</td>
 <td>0.674</td>
-<td>27.5</td>
+<td>27.0</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">prosek: extra trees + boosting + SVR</th>
@@ -7422,7 +7422,7 @@ izbor iz biblioteke (Caruana): svih 11: MAE = 206.1 (SD 3.6), R2 = 0.668</code><
 <td>11.7</td>
 <td>48.3</td>
 <td>0.662</td>
-<td>3.7</td>
+<td>3.6</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">boosting: v2 (kategorije bez one-hot + sprat + oblik stana, bez zamene nedostajucih)</th>
@@ -7444,7 +7444,7 @@ izbor iz biblioteke (Caruana): svih 11: MAE = 206.1 (SD 3.6), R2 = 0.668</code><
 <td>12.0</td>
 <td>47.7</td>
 <td>0.657</td>
-<td>25.9</td>
+<td>29.1</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">extra trees [stabla v2]</th>
@@ -7477,7 +7477,7 @@ izbor iz biblioteke (Caruana): svih 11: MAE = 206.1 (SD 3.6), R2 = 0.668</code><
 <td>12.2</td>
 <td>45.8</td>
 <td>0.630</td>
-<td>9.5</td>
+<td>9.3</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">SVR (RBF kernel) [standardizovani + sprat]</th>
@@ -7501,174 +7501,174 @@ Tezine meta-modela (obucavanje na celom trening skupu):</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="41">
 <style type="text/css">
-#T_6308a_row0_col0, #T_6308a_row2_col0 {
+#T_c2bc3_row0_col0, #T_c2bc3_row2_col0 {
 background-color: #053061;
 color: #f1f1f1;
 }
-#T_6308a_row0_col1, #T_6308a_row2_col1 {
+#T_c2bc3_row0_col1, #T_c2bc3_row2_col1 {
 background-color: #67001f;
 color: #f1f1f1;
 }
-#T_6308a_row0_col2 {
+#T_c2bc3_row0_col2 {
 background-color: #ecf2f5;
 color: #000000;
 }
-#T_6308a_row0_col3, #T_6308a_row3_col6, #T_6308a_row3_col8 {
+#T_c2bc3_row0_col3, #T_c2bc3_row3_col6, #T_c2bc3_row3_col8 {
 background-color: #eff3f5;
 color: #000000;
 }
-#T_6308a_row0_col4 {
+#T_c2bc3_row0_col4 {
 background-color: #fce0d0;
 color: #000000;
 }
-#T_6308a_row0_col5, #T_6308a_row2_col5 {
+#T_c2bc3_row0_col5, #T_c2bc3_row2_col5 {
 background-color: #f8f3f0;
 color: #000000;
 }
-#T_6308a_row0_col6 {
+#T_c2bc3_row0_col6 {
 background-color: #cfe4ef;
 color: #000000;
 }
-#T_6308a_row0_col7, #T_6308a_row1_col0, #T_6308a_row1_col1, #T_6308a_row1_col3, #T_6308a_row1_col4, #T_6308a_row1_col5, #T_6308a_row1_col7, #T_6308a_row2_col7, #T_6308a_row3_col0, #T_6308a_row3_col1, #T_6308a_row3_col2, #T_6308a_row3_col3, #T_6308a_row3_col4, #T_6308a_row3_col5 {
+#T_c2bc3_row0_col7, #T_c2bc3_row1_col0, #T_c2bc3_row1_col1, #T_c2bc3_row1_col3, #T_c2bc3_row1_col4, #T_c2bc3_row1_col5, #T_c2bc3_row1_col7, #T_c2bc3_row2_col7, #T_c2bc3_row3_col0, #T_c2bc3_row3_col1, #T_c2bc3_row3_col2, #T_c2bc3_row3_col3, #T_c2bc3_row3_col4, #T_c2bc3_row3_col5 {
 background-color: #f6f7f7;
 color: #000000;
 }
-#T_6308a_row0_col8, #T_6308a_row2_col8 {
+#T_c2bc3_row0_col8, #T_c2bc3_row2_col8 {
 background-color: #e1edf3;
 color: #000000;
 }
-#T_6308a_row0_col9 {
+#T_c2bc3_row0_col9 {
 background-color: #b1d5e7;
 color: #000000;
 }
-#T_6308a_row0_col10, #T_6308a_row2_col10, #T_6308a_row3_col10 {
+#T_c2bc3_row0_col10, #T_c2bc3_row2_col10, #T_c2bc3_row3_col10 {
 background-color: #81bad8;
 color: #000000;
 }
-#T_6308a_row1_col2 {
+#T_c2bc3_row1_col2 {
 background-color: #edf2f5;
 color: #000000;
 }
-#T_6308a_row1_col6 {
+#T_c2bc3_row1_col6 {
 background-color: #d8e9f1;
 color: #000000;
 }
-#T_6308a_row1_col8 {
+#T_c2bc3_row1_col8 {
 background-color: #e7f0f4;
 color: #000000;
 }
-#T_6308a_row1_col9 {
+#T_c2bc3_row1_col9 {
 background-color: #acd2e5;
 color: #000000;
 }
-#T_6308a_row1_col10, #T_6308a_row3_col9 {
+#T_c2bc3_row1_col10, #T_c2bc3_row3_col9 {
 background-color: #7bb6d6;
 color: #000000;
 }
-#T_6308a_row2_col2 {
+#T_c2bc3_row2_col2 {
 background-color: #e3edf3;
 color: #000000;
 }
-#T_6308a_row2_col3 {
+#T_c2bc3_row2_col3 {
 background-color: #f7f5f4;
 color: #000000;
 }
-#T_6308a_row2_col4 {
+#T_c2bc3_row2_col4 {
 background-color: #fbe5d8;
 color: #000000;
 }
-#T_6308a_row2_col6 {
+#T_c2bc3_row2_col6 {
 background-color: #d1e5f0;
 color: #000000;
 }
-#T_6308a_row2_col9 {
+#T_c2bc3_row2_col9 {
 background-color: #aed3e6;
 color: #000000;
 }
-#T_6308a_row3_col7 {
+#T_c2bc3_row3_col7 {
 background-color: #f3f5f6;
 color: #000000;
 }
 </style>
 
-<table id="T_6308a" class="caption-top table table-sm table-striped small">
+<table id="T_c2bc3" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th class="blank level0" data-quarto-table-cell-role="th"> </th>
-<th id="T_6308a_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">linearna regresija</th>
-<th id="T_6308a_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">ridge</th>
-<th id="T_6308a_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">ridge v2</th>
-<th id="T_6308a_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">lasso</th>
-<th id="T_6308a_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Huber</th>
-<th id="T_6308a_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">kNN</th>
-<th id="T_6308a_level0_col6" class="col_heading level0 col6" data-quarto-table-cell-role="th">SVR</th>
-<th id="T_6308a_level0_col7" class="col_heading level0 col7" data-quarto-table-cell-role="th">decision tree</th>
-<th id="T_6308a_level0_col8" class="col_heading level0 col8" data-quarto-table-cell-role="th">random forest</th>
-<th id="T_6308a_level0_col9" class="col_heading level0 col9" data-quarto-table-cell-role="th">extra trees</th>
-<th id="T_6308a_level0_col10" class="col_heading level0 col10" data-quarto-table-cell-role="th">boosting v2</th>
-<th id="T_6308a_level0_col11" class="col_heading level0 col11" data-quarto-table-cell-role="th">slobodni clan</th>
+<th id="T_c2bc3_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">linearna regresija</th>
+<th id="T_c2bc3_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">ridge</th>
+<th id="T_c2bc3_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">ridge v2</th>
+<th id="T_c2bc3_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">lasso</th>
+<th id="T_c2bc3_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Huber</th>
+<th id="T_c2bc3_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">kNN</th>
+<th id="T_c2bc3_level0_col6" class="col_heading level0 col6" data-quarto-table-cell-role="th">SVR</th>
+<th id="T_c2bc3_level0_col7" class="col_heading level0 col7" data-quarto-table-cell-role="th">decision tree</th>
+<th id="T_c2bc3_level0_col8" class="col_heading level0 col8" data-quarto-table-cell-role="th">random forest</th>
+<th id="T_c2bc3_level0_col9" class="col_heading level0 col9" data-quarto-table-cell-role="th">extra trees</th>
+<th id="T_c2bc3_level0_col10" class="col_heading level0 col10" data-quarto-table-cell-role="th">boosting v2</th>
+<th id="T_c2bc3_level0_col11" class="col_heading level0 col11" data-quarto-table-cell-role="th">slobodni clan</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<th id="T_6308a_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">stacking: svih 11, linearna regresija</th>
-<td id="T_6308a_row0_col0" class="data row0 col0">2.25</td>
-<td id="T_6308a_row0_col1" class="data row0 col1">-2.19</td>
-<td id="T_6308a_row0_col2" class="data row0 col2">0.06</td>
-<td id="T_6308a_row0_col3" class="data row0 col3">0.05</td>
-<td id="T_6308a_row0_col4" class="data row0 col4">-0.16</td>
-<td id="T_6308a_row0_col5" class="data row0 col5">-0.02</td>
-<td id="T_6308a_row0_col6" class="data row0 col6">0.20</td>
-<td id="T_6308a_row0_col7" class="data row0 col7">0.00</td>
-<td id="T_6308a_row0_col8" class="data row0 col8">0.12</td>
-<td id="T_6308a_row0_col9" class="data row0 col9">0.30</td>
-<td id="T_6308a_row0_col10" class="data row0 col10">0.44</td>
-<td id="T_6308a_row0_col11" class="data row0 col11">-66.5</td>
+<th id="T_c2bc3_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">stacking: svih 11, linearna regresija</th>
+<td id="T_c2bc3_row0_col0" class="data row0 col0">2.25</td>
+<td id="T_c2bc3_row0_col1" class="data row0 col1">-2.19</td>
+<td id="T_c2bc3_row0_col2" class="data row0 col2">0.06</td>
+<td id="T_c2bc3_row0_col3" class="data row0 col3">0.05</td>
+<td id="T_c2bc3_row0_col4" class="data row0 col4">-0.16</td>
+<td id="T_c2bc3_row0_col5" class="data row0 col5">-0.02</td>
+<td id="T_c2bc3_row0_col6" class="data row0 col6">0.20</td>
+<td id="T_c2bc3_row0_col7" class="data row0 col7">0.00</td>
+<td id="T_c2bc3_row0_col8" class="data row0 col8">0.12</td>
+<td id="T_c2bc3_row0_col9" class="data row0 col9">0.30</td>
+<td id="T_c2bc3_row0_col10" class="data row0 col10">0.44</td>
+<td id="T_c2bc3_row0_col11" class="data row0 col11">-66.5</td>
 </tr>
 <tr class="even">
-<th id="T_6308a_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">stacking: svih 11, nenegativne tezine</th>
-<td id="T_6308a_row1_col0" class="data row1 col0">0.00</td>
-<td id="T_6308a_row1_col1" class="data row1 col1">0.00</td>
-<td id="T_6308a_row1_col2" class="data row1 col2">0.05</td>
-<td id="T_6308a_row1_col3" class="data row1 col3">0.00</td>
-<td id="T_6308a_row1_col4" class="data row1 col4">0.00</td>
-<td id="T_6308a_row1_col5" class="data row1 col5">0.00</td>
-<td id="T_6308a_row1_col6" class="data row1 col6">0.16</td>
-<td id="T_6308a_row1_col7" class="data row1 col7">0.01</td>
-<td id="T_6308a_row1_col8" class="data row1 col8">0.08</td>
-<td id="T_6308a_row1_col9" class="data row1 col9">0.32</td>
-<td id="T_6308a_row1_col10" class="data row1 col10">0.46</td>
-<td id="T_6308a_row1_col11" class="data row1 col11">-98.5</td>
+<th id="T_c2bc3_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">stacking: svih 11, nenegativne tezine</th>
+<td id="T_c2bc3_row1_col0" class="data row1 col0">0.00</td>
+<td id="T_c2bc3_row1_col1" class="data row1 col1">0.00</td>
+<td id="T_c2bc3_row1_col2" class="data row1 col2">0.05</td>
+<td id="T_c2bc3_row1_col3" class="data row1 col3">0.00</td>
+<td id="T_c2bc3_row1_col4" class="data row1 col4">0.00</td>
+<td id="T_c2bc3_row1_col5" class="data row1 col5">0.00</td>
+<td id="T_c2bc3_row1_col6" class="data row1 col6">0.16</td>
+<td id="T_c2bc3_row1_col7" class="data row1 col7">0.01</td>
+<td id="T_c2bc3_row1_col8" class="data row1 col8">0.08</td>
+<td id="T_c2bc3_row1_col9" class="data row1 col9">0.32</td>
+<td id="T_c2bc3_row1_col10" class="data row1 col10">0.46</td>
+<td id="T_c2bc3_row1_col11" class="data row1 col11">-98.5</td>
 </tr>
 <tr class="odd">
-<th id="T_6308a_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">stacking: svih 11, ridge</th>
-<td id="T_6308a_row2_col0" class="data row2 col0">1.39</td>
-<td id="T_6308a_row2_col1" class="data row2 col1">-1.34</td>
-<td id="T_6308a_row2_col2" class="data row2 col2">0.10</td>
-<td id="T_6308a_row2_col3" class="data row2 col3">-0.01</td>
-<td id="T_6308a_row2_col4" class="data row2 col4">-0.13</td>
-<td id="T_6308a_row2_col5" class="data row2 col5">-0.02</td>
-<td id="T_6308a_row2_col6" class="data row2 col6">0.20</td>
-<td id="T_6308a_row2_col7" class="data row2 col7">0.00</td>
-<td id="T_6308a_row2_col8" class="data row2 col8">0.11</td>
-<td id="T_6308a_row2_col9" class="data row2 col9">0.31</td>
-<td id="T_6308a_row2_col10" class="data row2 col10">0.44</td>
-<td id="T_6308a_row2_col11" class="data row2 col11">-70.5</td>
+<th id="T_c2bc3_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">stacking: svih 11, ridge</th>
+<td id="T_c2bc3_row2_col0" class="data row2 col0">1.39</td>
+<td id="T_c2bc3_row2_col1" class="data row2 col1">-1.34</td>
+<td id="T_c2bc3_row2_col2" class="data row2 col2">0.10</td>
+<td id="T_c2bc3_row2_col3" class="data row2 col3">-0.01</td>
+<td id="T_c2bc3_row2_col4" class="data row2 col4">-0.13</td>
+<td id="T_c2bc3_row2_col5" class="data row2 col5">-0.02</td>
+<td id="T_c2bc3_row2_col6" class="data row2 col6">0.20</td>
+<td id="T_c2bc3_row2_col7" class="data row2 col7">0.00</td>
+<td id="T_c2bc3_row2_col8" class="data row2 col8">0.11</td>
+<td id="T_c2bc3_row2_col9" class="data row2 col9">0.31</td>
+<td id="T_c2bc3_row2_col10" class="data row2 col10">0.44</td>
+<td id="T_c2bc3_row2_col11" class="data row2 col11">-70.5</td>
 </tr>
 <tr class="even">
-<th id="T_6308a_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">izbor iz biblioteke (Caruana): svih 11</th>
-<td id="T_6308a_row3_col0" class="data row3 col0">0.00</td>
-<td id="T_6308a_row3_col1" class="data row3 col1">0.00</td>
-<td id="T_6308a_row3_col2" class="data row3 col2">0.00</td>
-<td id="T_6308a_row3_col3" class="data row3 col3">0.00</td>
-<td id="T_6308a_row3_col4" class="data row3 col4">0.00</td>
-<td id="T_6308a_row3_col5" class="data row3 col5">0.00</td>
-<td id="T_6308a_row3_col6" class="data row3 col6">0.04</td>
-<td id="T_6308a_row3_col7" class="data row3 col7">0.02</td>
-<td id="T_6308a_row3_col8" class="data row3 col8">0.04</td>
-<td id="T_6308a_row3_col9" class="data row3 col9">0.46</td>
-<td id="T_6308a_row3_col10" class="data row3 col10">0.44</td>
-<td id="T_6308a_row3_col11" class="data row3 col11">0.0</td>
+<th id="T_c2bc3_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">izbor iz biblioteke (Caruana): svih 11</th>
+<td id="T_c2bc3_row3_col0" class="data row3 col0">0.00</td>
+<td id="T_c2bc3_row3_col1" class="data row3 col1">0.00</td>
+<td id="T_c2bc3_row3_col2" class="data row3 col2">0.00</td>
+<td id="T_c2bc3_row3_col3" class="data row3 col3">0.00</td>
+<td id="T_c2bc3_row3_col4" class="data row3 col4">0.00</td>
+<td id="T_c2bc3_row3_col5" class="data row3 col5">0.00</td>
+<td id="T_c2bc3_row3_col6" class="data row3 col6">0.04</td>
+<td id="T_c2bc3_row3_col7" class="data row3 col7">0.02</td>
+<td id="T_c2bc3_row3_col8" class="data row3 col8">0.04</td>
+<td id="T_c2bc3_row3_col9" class="data row3 col9">0.46</td>
+<td id="T_c2bc3_row3_col10" class="data row3 col10">0.44</td>
+<td id="T_c2bc3_row3_col11" class="data row3 col11">0.0</td>
 </tr>
 </tbody>
 </table>
@@ -7719,7 +7719,7 @@ color: #000000;
 </section>
 <section id="podesavanje-hiperparametara" class="level3">
 <h3 class="anchored" data-anchor-id="podesavanje-hiperparametara">5.11 Podesavanje hiperparametara</h3>
-<p>Do sada su svi modeli koristili podrazumevane hiperparametre; menjani su samo atributi i pipeline-i (5.7). Ovde se podesavaju cetiri modela izabrana u 5.9, a zatim se sa podesenim modelima ponovo ocenjuju ansambli iz uzeg izbora (5.10). Pretraga koristi iste <code>CV_SPLITS</code> i istu metriku (MAE) kao sva dosadasnja poredjenja, a za svaku kombinaciju ceo pipeline, ukljucujuci pripremu podataka, ponovo se uci na trening delu svake podele.</p>
+<p>Cetiri modela izabrana u 5.9 do sada su koristila podrazumevane hiperparametre; menjani su samo atributi i pipeline-i (5.7). Ovde se ta cetiri modela podesavaju, a zatim se sa podesenim modelima ponovo ocenjuju ansambli iz uzeg izbora (5.10). Pretraga koristi iste <code>CV_SPLITS</code> i istu metriku (MAE) kao sva dosadasnja poredjenja, a za svaku kombinaciju ceo pipeline, ukljucujuci pripremu podataka, ponovo se uci na trening delu svake podele.</p>
 <p><strong>Nacin pretrage.</strong> Ridge ima jedan hiperparametar (<code>alpha</code>), pa se proverava cela mreza od 25 vrednosti na logaritamskoj skali (<code>GridSearchCV</code>) <strong><em>[Albon 2018, recept 12.1, str. 210-211]</em></strong>. Ostali modeli imaju po tri do pet hiperparametara, pa se koristi slucajna pretraga (<code>RandomizedSearchCV</code>): zadati broj kombinacija bira se slucajno iz zadatih raspodela, sto je efikasnije od pune mreze <strong><em>[Albon 2018, recept 12.2, str. 212-213; scikit-learn, “Randomized Parameter Optimization”]</em></strong>. Za hiperparametre cija se smislena vrednost proteze kroz vise redova velicine koristi se log-uniformna raspodela.</p>
 <p>Broj kombinacija prilagodjen je broju hiperparametara: 60 za SVR i <em>extra trees</em>, 100 za boosting. Veci broj nije nuzno bolji: MAE po delovima ima standardnu devijaciju od oko 3 do 5 USD po m2, pa sa vise kombinacija raste verovatnoca da najbolja bude izabrana zbog povoljnih delova, a ne zbog stvarno boljih hiperparametara.</p>
 <table class="caption-top table">
@@ -7796,7 +7796,7 @@ color: #000000;
 <td>boosting v2</td>
 <td><code>max_leaf_nodes</code></td>
 <td>8 do 63</td>
-<td>velicina svakog stabla, odnosno koliko interakcija atributa model moze da opise <strong><em>[James et al. 2023, odelj. 8.2.3, str. 349]</em></strong></td>
+<td>gornja granica velicine svakog stabla (broj listova); posredno ogranicava i slozenost interakcija atributa, slicno broju podela <span class="math inline">\(d\)</span> <strong><em>[James et al. 2023, odelj. 8.2.3, str. 349]</em></strong></td>
 </tr>
 <tr class="odd">
 <td>boosting v2</td>
@@ -7812,8 +7812,8 @@ color: #000000;
 </tr>
 </tbody>
 </table>
-<p>Za svaki model prvo se pretrazuje prostor, a zatim se model sa najboljim hiperparametrima ocenjuje funkcijom <code>evaluate</code>, kao i svi ostali modeli.</p>
-<div id="73109a0f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-27T23:59:44.210400Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-27T23:59:44.210263Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:04:00.950973Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:04:00.950047Z&quot;}}" data-execution_count="42">
+<p>Za svaki model prvo se pretrazuje prostor, a zatim se model sa najboljim hiperparametrima ocenjuje funkcijom <code>evaluate</code>, kao i svi ostali modeli. Podrazumevana kombinacija nije nuzno medju slucajno izabranim (npr. <code>max_features = 1,0</code> kod <em>extra trees</em> je granica opsega, a <code>l2_regularization = 0</code> kod boosting-a je van njega), ali se poredi posebno: to je rezultat “pre” u tabeli ispod.</p>
+<div id="73109a0f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:24:52.854668Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:24:52.854501Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:29:43.376357Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:29:43.375588Z&quot;}}" data-execution_count="42">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> loguniform, randint, uniform</span>
 <span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> GridSearchCV, RandomizedSearchCV</span>
 <span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
@@ -7855,17 +7855,17 @@ color: #000000;
 <span id="cb69-39"><a href="#cb69-39" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">len</span>(searches[name].cv_results_[<span class="st">&#39;params&#39;</span>])<span class="sc">}</span><span class="ss"> kombinacija, </span><span class="sc">{</span>time<span class="sc">.</span>perf_counter() <span class="op">-</span> start<span class="sc">:.0f}</span><span class="ss"> s&quot;</span>)</span>
 <span id="cb69-40"><a href="#cb69-40" aria-hidden="true" tabindex="-1"></a>    evaluate(<span class="ss">f&quot;</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> (podesen)&quot;</span>, BASE[name]().set_params(<span class="op">**</span>tuned_params[name]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>ridge v2: 25 kombinacija, 3 s
+<pre><code>ridge v2: 25 kombinacija, 4 s
 ridge v2 (podesen): MAE = 241.6 (SD 3.4), R2 = 0.562
-SVR: 60 kombinacija, 25 s
+SVR: 60 kombinacija, 32 s
 SVR (podesen): MAE = 230.8 (SD 2.1), R2 = 0.592
-extra trees: 60 kombinacija, 86 s
+extra trees: 60 kombinacija, 98 s
 extra trees (podesen): MAE = 211.9 (SD 4.3), R2 = 0.634
-boosting v2: 100 kombinacija, 126 s
+boosting v2: 100 kombinacija, 139 s
 boosting v2 (podesen): MAE = 206.9 (SD 5.3), R2 = 0.662</code></pre>
 </div>
 </div>
-<div id="47b0b007" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:04:00.952555Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:04:00.952406Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:04:00.964821Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:04:00.964388Z&quot;}}" data-execution_count="43">
+<div id="47b0b007" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:29:43.378110Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:29:43.377955Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:29:43.433353Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:29:43.432260Z&quot;}}" data-execution_count="43">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
 <span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> TUNING:</span>
 <span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>    before, after <span class="op">=</span> cv_results[POOL[name]], cv_results[<span class="ss">f&quot;</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> (podesen)&quot;</span>]</span>
@@ -7880,11 +7880,14 @@ boosting v2 (podesen): MAE = 206.9 (SD 5.3), R2 = 0.662</code></pre>
 <span id="cb71-12"><a href="#cb71-12" aria-hidden="true" tabindex="-1"></a>display(pd.DataFrame(rows).set_index(<span class="st">&quot;model&quot;</span>).<span class="bu">round</span>(<span class="dv">1</span>))</span>
 <span id="cb71-13"><a href="#cb71-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb71-14"><a href="#cb71-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Izabrani hiperparametri (podrazumevane vrednosti u zagradi):&quot;</span>)</span>
-<span id="cb71-15"><a href="#cb71-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, params <span class="kw">in</span> tuned_params.items():</span>
-<span id="cb71-16"><a href="#cb71-16" aria-hidden="true" tabindex="-1"></a>    defaults <span class="op">=</span> BASE[name]().get_params()</span>
-<span id="cb71-17"><a href="#cb71-17" aria-hidden="true" tabindex="-1"></a>    shown <span class="op">=</span> <span class="st">&quot;, &quot;</span>.join(<span class="ss">f&quot;</span><span class="sc">{</span>k<span class="sc">.</span>split(<span class="st">&#39;__&#39;</span>)[<span class="op">-</span><span class="dv">1</span>]<span class="sc">}</span><span class="ss"> = </span><span class="sc">{</span>v<span class="sc">:.3g}</span><span class="ss"> (</span><span class="sc">{</span>defaults[k]<span class="sc">}</span><span class="ss">)&quot;</span> <span class="cf">if</span> <span class="bu">isinstance</span>(v, <span class="bu">float</span>)</span>
-<span id="cb71-18"><a href="#cb71-18" aria-hidden="true" tabindex="-1"></a>                      <span class="cf">else</span> <span class="ss">f&quot;</span><span class="sc">{</span>k<span class="sc">.</span>split(<span class="st">&#39;__&#39;</span>)[<span class="op">-</span><span class="dv">1</span>]<span class="sc">}</span><span class="ss"> = </span><span class="sc">{</span>v<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>defaults[k]<span class="sc">}</span><span class="ss">)&quot;</span> <span class="cf">for</span> k, v <span class="kw">in</span> params.items())</span>
-<span id="cb71-19"><a href="#cb71-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;- </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>shown<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb71-15"><a href="#cb71-15" aria-hidden="true" tabindex="-1"></a><span class="co"># podrazumevano gamma = &quot;scale&quot; iznosi 1 / (broj atributa * varijansa svih vrednosti posle pripreme podataka)</span></span>
+<span id="cb71-16"><a href="#cb71-16" aria-hidden="true" tabindex="-1"></a>X_svr <span class="op">=</span> PIPELINES[<span class="st">&quot;standardizovani + sprat&quot;</span>]().fit_transform(X_train, np.log(y_train))</span>
+<span id="cb71-17"><a href="#cb71-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;(za SVR, gamma = &#39;scale&#39; ovde iznosi </span><span class="sc">{</span><span class="dv">1</span> <span class="op">/</span> (X_svr.shape[<span class="dv">1</span>] <span class="op">*</span> np.asarray(X_svr, dtype<span class="op">=</span><span class="bu">float</span>).var())<span class="sc">:.3g}</span><span class="ss">)&quot;</span>)</span>
+<span id="cb71-18"><a href="#cb71-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, params <span class="kw">in</span> tuned_params.items():</span>
+<span id="cb71-19"><a href="#cb71-19" aria-hidden="true" tabindex="-1"></a>    defaults <span class="op">=</span> BASE[name]().get_params()</span>
+<span id="cb71-20"><a href="#cb71-20" aria-hidden="true" tabindex="-1"></a>    shown <span class="op">=</span> <span class="st">&quot;, &quot;</span>.join(<span class="ss">f&quot;</span><span class="sc">{</span>k<span class="sc">.</span>split(<span class="st">&#39;__&#39;</span>)[<span class="op">-</span><span class="dv">1</span>]<span class="sc">}</span><span class="ss"> = </span><span class="sc">{</span>v<span class="sc">:.3g}</span><span class="ss"> (</span><span class="sc">{</span>defaults[k]<span class="sc">}</span><span class="ss">)&quot;</span> <span class="cf">if</span> <span class="bu">isinstance</span>(v, <span class="bu">float</span>)</span>
+<span id="cb71-21"><a href="#cb71-21" aria-hidden="true" tabindex="-1"></a>                      <span class="cf">else</span> <span class="ss">f&quot;</span><span class="sc">{</span>k<span class="sc">.</span>split(<span class="st">&#39;__&#39;</span>)[<span class="op">-</span><span class="dv">1</span>]<span class="sc">}</span><span class="ss"> = </span><span class="sc">{</span>v<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>defaults[k]<span class="sc">}</span><span class="ss">)&quot;</span> <span class="cf">for</span> k, v <span class="kw">in</span> params.items())</span>
+<span id="cb71-22"><a href="#cb71-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;- </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>shown<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -7960,6 +7963,7 @@ boosting v2 (podesen): MAE = 206.9 (SD 5.3), R2 = 0.662</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Izabrani hiperparametri (podrazumevane vrednosti u zagradi):
+(za SVR, gamma = &#39;scale&#39; ovde iznosi 0.0374)
 - ridge v2: alpha = 1 (1.0)
 - SVR: C = 10.4 (1.0), epsilon = 0.077 (0.1), gamma = 0.00388 (scale)
 - extra trees: max_features = 0.852 (1.0), min_samples_leaf = 1 (1), n_estimators = 491 (100)
@@ -7968,13 +7972,13 @@ boosting v2 (podesen): MAE = 206.9 (SD 5.3), R2 = 0.662</code></pre>
 </div>
 <p><strong>Zapazanja:</strong></p>
 <ul>
-<li><strong>SVR dobija najvise</strong> (oko 7 USD po m2, bolji u svih 5 delova). Izabrani su veci <code>C</code> (oko 10 umesto 1) i manji <code>gamma</code> od podrazumevanog: siri <em>kernel</em> daje glatkiju funkciju, a veci <code>C</code> joj dozvoljava da bolje prati podatke. Samo 4 od 60 kombinacija su u okviru jedne standardne devijacije od najbolje, pa izbor hiperparametara kod SVR zaista utice na rezultat.</li>
-<li><strong>Boosting dobija oko 4 USD po m2</strong> (5 od 5 delova): manja brzina ucenja (oko 0,04) sa vise stabala (oko 660), sto odgovara preporuci da mala brzina ucenja trazi veci broj stabala <strong><em>[James et al. 2023, odelj. 8.2.3, str. 349]</em></strong>. Ali cak 38 od 100 kombinacija je u okviru jedne standardne devijacije od najbolje: mnogo razlicitih podesavanja daje prakticno isti rezultat.</li>
-<li><strong><em>Extra trees</em></strong> dobija samo oko 1 USD po m2 (4 od 5 delova), uglavnom zbog veceg broja stabala, sto smanjuje varijansu samog ansambla. Podrazumevane vrednosti su vec bile dobre.</li>
-<li><strong>Ridge se ne menja:</strong> najbolji je bas podrazumevani <code>alpha = 1</code>, a 19 od 25 vrednosti je u okviru jedne standardne devijacije. Kazna je ovde malo vazna jer na 3.101 oglasu i oko 210 atributa (sa splajnovima) koeficijenti nisu nestabilni.</li>
+<li><strong>SVR dobija najvise</strong> (oko 7 USD po m2, bolji u svih 5 delova). Izabrani su veci <code>C</code> (oko 10 umesto 1) i oko 10 puta manji <code>gamma</code> od podrazumevanog (0,004 prema 0,037): siri <em>kernel</em> daje glatkiju funkciju, a veci <code>C</code> joj dozvoljava da bolje prati podatke. Samo 4 od 60 kombinacija imaju prosecan MAE u okviru jedne standardne devijacije po delovima od najbolje; ta granica je samo opisna (ne meri nesigurnost razlike dve kombinacije), ali pokazuje da je kod SVR izbor hiperparametara vazniji nego kod ostalih modela.</li>
+<li><strong>Boosting dobija oko 4 USD po m2</strong> (5 od 5 delova): manja brzina ucenja (oko 0,04) sa vise stabala (oko 660), sto odgovara preporuci da mala brzina ucenja trazi veci broj stabala <strong><em>[James et al. 2023, odelj. 8.2.3, str. 349]</em></strong>. Cak 38 od 100 kombinacija ima prosecan MAE u okviru jedne standardne devijacije od najbolje, pa mnogo razlicitih podesavanja daje slicne rezultate i razlika najbolje od njih delimicno moze biti slucajna.</li>
+<li><strong><em>Extra trees</em></strong> dobija samo oko 1 USD po m2 (4 od 5 delova). Promenjeni su i broj stabala (491 umesto 100) i udeo atributa po podeli (0,85 umesto 1,0), pa se dobitak ne moze pripisati samo jednom od njih. Podrazumevane vrednosti su vec bile dobre.</li>
+<li><strong>Ridge se ne menja:</strong> najbolji je bas podrazumevani <code>alpha = 1</code>, a 19 od 25 vrednosti je u okviru jedne standardne devijacije. Jedno moguce objasnjenje je da na 3.101 oglasu i oko 210 atributa (sa splajnovima) koeficijenti nisu toliko nestabilni da bi jaca kazna pomogla.</li>
 </ul>
 <p><strong>Koliko je procena posle podesavanja optimisticna?</strong> Hiperparametri su birani na istim delovima na kojima se ocenjuju, pa je rezultat “posle” optimistican: najbolja od 60 ili 100 kombinacija delimicno je najbolja i zbog slucajnosti <strong><em>[Albon 2018, recept 12.7, str. 220-221]</em></strong>. Nepristrasnu procenu daje ugnjezdena unakrsna validacija: pretraga se ponavlja unutar trening dela svake spoljne podele, a spoljni validacioni deo se koristi samo za ocenu <strong><em>[Albon 2018, recept 12.7, str. 220-221]</em></strong>. Ona se ovde radi za SVR, model sa najvecim dobitkom; za boosting i <em>extra trees</em> bila bi oko 5 puta sporija od njihove pretrage.</p>
-<div id="9b9a23af" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:04:00.966706Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:04:00.966532Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:05:24.782061Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:05:24.781128Z&quot;}}" data-execution_count="44">
+<div id="9b9a23af" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:29:43.435218Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:29:43.435080Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:31:12.607984Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:31:12.607124Z&quot;}}" data-execution_count="44">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ugnjezdena unakrsna validacija za SVR: ista pretraga ponavlja se unutar trening dela svake spoljne podele</span></span>
 <span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (5 unutrasnjih delova), pa validacioni deo spoljne podele ne utice na izbor hiperparametara.</span></span>
 <span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a>evaluate(<span class="st">&quot;SVR (podesen, ugnjezdena CV)&quot;</span>, search_for(<span class="st">&quot;SVR&quot;</span>, cv<span class="op">=</span>INNER_CV, refit<span class="op">=</span><span class="va">True</span>))</span>
@@ -7991,9 +7995,9 @@ podesen, ugnjezdena CV                231.8
 Name: MAE, dtype: float64</code></pre>
 </div>
 </div>
-<p>Ugnjezdena procena za SVR je samo oko 1 USD po m2 losija od procene na istim delovima, pa je dobitak od podesavanja SVR stvaran, a optimizam mali. Za boosting i <em>extra trees</em> optimizam nije izmeren; posto je kod njih optimum ravan (mnogo kombinacija sa slicnim rezultatom), mala razlika izmedju najbolje i podrazumevane kombinacije delimicno moze biti slucajna. Konacnu nepristrasnu procenu daje test skup.</p>
-<p><strong>Ansambli sa podesenim modelima.</strong> Ansambli iz uzeg izbora (5.10) grade se ponovo, sa istim clanovima, ali sa podesenim modelima (SVR, ridge v2, <em>extra trees</em> i boosting); ostalih 7 modela zadrzava podrazumevane hiperparametre. Hiperparametri su izabrani pre i nezavisno od ansambla, pa se tezine <em>stacking</em>-a i izbora iz biblioteke i dalje uce samo unutar trening dela svake podele.</p>
-<div id="ef7a1b41" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:05:24.783561Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:05:24.783422Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:08:55.004956Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:08:55.004345Z&quot;}}" data-execution_count="45">
+<p>Ugnjezdena procena za SVR je oko 1 USD po m2 losija od procene na istim delovima, a i dalje oko 6 USD po m2 bolja od SVR bez podesavanja. To podrzava dobitak od podesavanja za izabrani pipeline, ali ne meri ceo optimizam: i sam pipeline SVR izabran je ranije na istim delovima (5.7-5.8). Za boosting i <em>extra trees</em> optimizam nije izmeren; posto je kod njih optimum ravan (mnogo kombinacija sa slicnim rezultatom), mala razlika izmedju najbolje i podrazumevane kombinacije delimicno moze biti slucajna. Konacnu nepristrasnu procenu daje test skup.</p>
+<p><strong>Ansambli sa podesenim modelima.</strong> Ansambli iz uzeg izbora (5.10) grade se ponovo, sa istim clanovima, ali sa podesenim modelima (SVR, ridge v2, <em>extra trees</em> i boosting); ostalih 7 modela zadrzava podrazumevane hiperparametre. Tezine <em>stacking</em>-a i izbora iz biblioteke i dalje se uce samo unutar trening dela svake podele, ali su hiperparametri clanova izabrani na istim <code>CV_SPLITS</code> na kojima se ansambli sada ocenjuju. Rezultati ansambala su zato istrazivacke procene, optimisticne u istoj meri kao rezultati podesenih modela; nezavisnu procenu dala bi ugnjezdena CV sa podesavanjem clanova unutar svake spoljne podele, sto je ovde preskupo, pa se to proverava na test skupu, jednom, posle konacnog izbora.</p>
+<div id="ef7a1b41" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-28T00:31:12.609537Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-28T00:31:12.609405Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-28T00:34:21.924640Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-28T00:34:21.923931Z&quot;}}" data-execution_count="45">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>BASE_TUNED <span class="op">=</span> {n: (<span class="kw">lambda</span> n<span class="op">=</span>n: BASE[n]().set_params(<span class="op">**</span>tuned_params[n])) <span class="cf">if</span> n <span class="kw">in</span> tuned_params <span class="cf">else</span> BASE[n] <span class="cf">for</span> n <span class="kw">in</span> BASE}</span>
 <span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a>SHORTLIST <span class="op">=</span> {  <span class="co"># uzi izbor iz 5.10 -&gt; isti ansambl sa podesenim modelima</span></span>
 <span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;prosek: extra trees + boosting&quot;</span>: VotingRegressor([(n, BASE_TUNED[n]()) <span class="cf">for</span> n <span class="kw">in</span> (<span class="st">&quot;extra trees&quot;</span>, <span class="st">&quot;boosting v2&quot;</span>)]),</span>
@@ -8055,7 +8059,7 @@ stacking: svih 11, nenegativne tezine (podeseni modeli): MAE = 205.4 (SD 2.0), R
 <td>-2.4</td>
 <td>4.1</td>
 <td>5.0</td>
-<td>13.1</td>
+<td>13.2</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">izbor iz biblioteke (Caruana): svih 11</th>
@@ -8064,7 +8068,7 @@ stacking: svih 11, nenegativne tezine (podeseni modeli): MAE = 205.4 (SD 2.0), R
 <td>-2.6</td>
 <td>3.0</td>
 <td>5.0</td>
-<td>95.6</td>
+<td>88.2</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">stacking: svih 11, nenegativne tezine</th>
@@ -8073,7 +8077,7 @@ stacking: svih 11, nenegativne tezine (podeseni modeli): MAE = 205.4 (SD 2.0), R
 <td>-2.2</td>
 <td>2.0</td>
 <td>2.0</td>
-<td>101.6</td>
+<td>87.8</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">boosting v2 (podesen, referenca)</th>
@@ -8082,7 +8086,7 @@ stacking: svih 11, nenegativne tezine (podeseni modeli): MAE = 205.4 (SD 2.0), R
 <td>-4.4</td>
 <td>5.3</td>
 <td>NaN</td>
-<td>7.7</td>
+<td>8.5</td>
 </tr>
 </tbody>
 </table>
@@ -8094,10 +8098,10 @@ stacking: svih 11, nenegativne tezine (podeseni modeli): MAE = 205.4 (SD 2.0), R
 <ul>
 <li>Sva tri ansambla su bolja nego pre podesavanja, za oko 2 do 3 USD po m2: dobitak podesenih clanova se prenosi i na ansamble.</li>
 <li><strong>Prosek <em>extra trees</em> i boosting-a</strong> (203) i dalje je najbolji i najjednostavniji, i bolji je od podesenog boosting-a u svih 5 delova. <strong>Izbor iz biblioteke</strong> (204) je odmah iza njega, takodje u 5 od 5 delova.</li>
-<li><strong><em>Stacking</em> sa nenegativnim tezinama</strong> (205) bolji je od podesenog boosting-a samo u 2 od 5 delova: posle podesavanja boosting je sam po sebi blizi ansamblima (207 prema 203 do 205), pa je prednost <em>stacking</em>-a nesigurna.</li>
+<li><strong><em>Stacking</em> sa nenegativnim tezinama</strong> (205) ima i dalje manji prosecan MAE od podesenog boosting-a (207), ali je bolji samo u 2 od 5 delova: posle podesavanja boosting je sam po sebi blizi ansamblima, pa je prednost <em>stacking</em>-a nesigurna.</li>
 <li>Razlike medju ansamblima (1 do 2 USD po m2) manje su od standardne devijacije po delovima.</li>
 </ul>
-<p><strong>Kandidati za zavrsno poredjenje.</strong> Najbolji pojedinacni model je podeseni boosting (207). Za stranu ansambala ostaju prosek <em>extra trees</em> i boosting-a i izbor iz biblioteke; <em>stacking</em> se ne bira dalje jer vise nije pouzdano bolji od samog boosting-a. Pre zavrsnog poredjenja proverava se jos redukcija dimenzionalnosti (5.12), pa se konacan izbor dva modela za test skup donosi posle nje, i dalje samo na osnovu unakrsne validacije.</p>
+<p><strong>Kandidati za zavrsno poredjenje.</strong> Najbolji pojedinacni model je podeseni boosting (207). Za stranu ansambala ostaju prosek <em>extra trees</em> i boosting-a i izbor iz biblioteke; <em>stacking</em> se ne bira dalje: njegova prednost nad boosting-om je nesigurna, a prosek dva modela je bolji, jednostavniji i oko 7 puta brzi (vreme u tabeli). Pre zavrsnog poredjenja proverava se jos redukcija dimenzionalnosti (5.12), pa se konacan izbor dva modela za test skup donosi posle nje, i dalje samo na osnovu unakrsne validacije.</p>
 </section>
 </section>
 <section id="literatura" class="level2">
