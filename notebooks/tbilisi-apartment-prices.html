@@ -2859,7 +2859,7 @@ box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 <section id="sta-se-predvidja-i-zasto" class="level3">
 <h3 class="anchored" data-anchor-id="sta-se-predvidja-i-zasto">Sta se predvidja i zasto</h3>
 <p><strong>Pitanje:</strong> na osnovu karakteristika i lokacije novog oglasenog stana, kolika je uobicajena trazena cena po kvadratnom metru na trzistu Tbilisija?</p>
-<p><strong>Ciljna promenljiva:</strong> <code>price_per_m2_usd</code>, trazena cena po kvadratnom metru u americkim dolarima. Dakle, problem treba modelovati kao <strong>regresioni</strong>.</p>
+<p><strong>Ciljna promenljiva:</strong> <code>price_per_m2_usd</code>, trazena cena po kvadratnom metru u americkim dolarima. Dakle, problem treba modelovati kao <strong>regresiju</strong>.</p>
 <p><strong>Korisnost predvidjanja:</strong> model uobicajene cene po m2 moze da - predlozi realnu trazenu cenu kada prodavac postavlja oglas (mnozenjem sa povrsinom dobija se ukupna cena); - izdvoji oglase cija je cena znatno iznad ili ispod uporedivih stanova, sto pomaze kupcima i portalu da uoce precenjene ponude ili greske pri unosu; - pokaze koji aspekti lokacije (centar, metro, sadrzaji u okolini) i samog stana (stanje, tip gradnje) najvise uticu na cenu.</p>
 <p>Cena po m2 izabrana je umesto ukupne cene <code>price_usd</code> jer ukupnu cenu u najvecoj meri odredjuje povrsina stana, dok cena po m2 izdvaja uticaj lokacije i kvaliteta, sto je zanimljivije pitanje za skup podataka o gradovima. To je i ciljna promenljiva koju navodi autor skupa.</p>
 <p><strong>Ogranicenje:</strong> u pitanju su <em>trazene</em> cene sa jednog portala u toku jednog meseca, a ne konacne cene prodaje.</p>
